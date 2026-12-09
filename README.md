@@ -61,3 +61,16 @@ git add -A && git commit -m "THM Lernseite aktualisieren" && git push
 Die Seite läuft über GitHub Pages aus dem Branch `main` und dem Wurzelverzeichnis.
 Die Datei `.nojekyll` schaltet Jekyll ab. So werden alle Dateien unverändert
 ausgeliefert, auch Ordner mit Unterstrich im Namen wie `00_site/`.
+
+## Bekannte Grenzen
+
+- `01_vorlesungen/`, `02_uebungen/`, `00_site/`, `03_repo_material/` und `04_quellen/`
+  haben keine `index.html`. Eine Adresse wie `/01_vorlesungen/` liefert darum 404.
+  Die Links der Lernseite zeigen direkt auf Dateien und funktionieren.
+- Der Link `../03_repo_material/thm_wk-1208_softwaretechnik-uebungen/` zeigt auf
+  einen Ordner ohne `index.html`. Dieser eine Link liefert 404.
+- Die sechs Foliendateien unter `00_site/thm_wk-1208_softwaretechnik/v.../index.html`
+  laden ihre Assets über absolute Pfade wie `/thm_wk-1208_softwaretechnik/...`.
+  Auf GitHub Pages zeigt dieser Pfad auf die Domain Wurzel. Die Seiten erscheinen
+  darum ohne CSS und JavaScript. Die Ursache liegt in der Quelle, die Dateien wurden
+  unverändert übernommen.
