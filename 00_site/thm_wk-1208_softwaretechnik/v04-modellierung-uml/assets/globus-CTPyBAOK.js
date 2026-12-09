@@ -1,0 +1,1 @@
+var e=`/thm_wk-1208_softwaretechnik/v04-modellierung-uml/globus.png`;export{e as t};

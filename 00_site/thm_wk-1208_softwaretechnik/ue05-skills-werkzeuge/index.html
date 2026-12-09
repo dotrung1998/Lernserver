@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übung 5 — Skills und Werkzeuge für Agenten — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Übung</div>
+    <h1>Übung 5 — Skills und Werkzeuge für Agenten</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<p>Softwaretechnik · THM, Campus Friedberg, Fachbereich MND · Prof. Dr. Carsten Lucke</p>
+<!-- Der Name des Übungsrepositorys steht nur hier. -->
+<p><strong>Übungsrepository:</strong> <code>https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen</code> <a class="extern" href="https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen" target="_blank" rel="noopener" title="In neuem Fenster öffnen">↗</a></p>
+<p class="nur-github"><em>Diese Datei ist die Quelle des Übungsblatts.
+Maßgeblich ist die veröffentlichte Fassung auf der Seite der
+Veranstaltung.</em></p>
+<h2 id="worum-es-geht">Worum es geht</h2>
+<p>Der Exkurs zu KI-Agenten hat gezeigt, dass ein Agent mehr ist als sein
+Sprachmodell: Zum Modell kommt der Harness mit den Werkzeugen, den
+Anweisungen, dem Verlauf und den Leitplanken. Was ein Agent weiß und kann,
+lässt sich daher von außen erweitern, ohne das Modell zu wechseln. Diese
+Übung geht zwei solche Wege:</p>
+<ul>
+<li>Ein <strong>Skill</strong> gibt dem Agenten Wissen und Vorgehen für eine Art von
+Aufgabe mit, hier das Corporate Design der THM. Sie schreiben einen
+solchen Skill und bauen mit ihm das Steckbrief-Verzeichnis aus der
+Vorlesung nach (Aufgaben 1 und 2).</li>
+<li>Ein <strong>Werkzeug</strong> gibt dem Agenten eine Fähigkeit, d.h. Code, welchen er
+aufrufen kann. Sie schreiben in opencode einen eigenen Agenten, geben
+ihm ein Werkzeug und sehen, was sich dadurch ändert (Aufgabe 3).</li>
+</ul>
+<p>Skills kamen in der Vorlesung nicht vor. Was Sie dafür brauchen, steht im
+Abschnitt <a href="#skills-in-k%C3%BCrze">Skills in Kürze</a>; er gehört zur Übung.</p>
+<p>Sie beginnen in der Übung. Wer noch keinen lauffähigen Agenten hat, meldet
+sich dort gleich zu Beginn; die häufigsten Fehler stehen im
+<a href="https://carstenlucke.github.io/thm_wk-1208_softwaretechnik/ue04-coding-agent/#wenn-es-nicht-l%C3%A4uft">Übungsblatt 4</a>
+unter „Wenn es nicht läuft“. Was in der Übung nicht fertig wird, bearbeiten
+Sie zu Hause. Alle Aufgaben bearbeiten Sie allein.</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p><strong>Keine Einreichung — die Fragen folgen in der Vorlesung.</strong> Zu dieser
+Übung reichen Sie nichts ein, und für das Blatt gibt es keinen
+Bonuspunkt. Dafür werden in der nächsten Vorlesung Fragen zu diesem
+Übungsblatt gestellt; dort lassen sich Bonuspunkte sammeln. Die Fragen
+können alle Aufgaben betreffen, d.h. die Skills ebenso wie den eigenen
+Agenten und seine Werkzeuge. Vorbereitet ist, wer das Blatt bearbeitet
+hat und die Kontrollfragen aller Aufgaben beantworten kann.</p>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Inhalt</th>
+<th>Wie</th>
+<th>Zeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#aufgabe-0--vorbereiten">Aufgabe 0</a></td>
+<td>Auf den neuen Stand kommen, Branch anlegen</td>
+<td>Rechner und Browser</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="#skills-in-k%C3%BCrze">Skills in Kürze</a></td>
+<td>Was ein Skill ist, wie er aufgebaut ist und wo er liegt</td>
+<td>lesen</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-1--ein-skill-f%C3%BCr-das-corporate-design-der-thm">Aufgabe 1</a></td>
+<td>Einen Skill für das Corporate Design der THM schreiben, einrichten und erproben</td>
+<td>Rechner</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-2--das-steckbrief-verzeichnis-im-corporate-design">Aufgabe 2</a></td>
+<td>Das Steckbrief-Verzeichnis aus der Vorlesung nachbauen, mit dem Skill</td>
+<td>Rechner</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-3--ein-eigener-agent-und-sein-werkzeugkasten">Aufgabe 3</a></td>
+<td>Einen Agenten für opencode schreiben, ihm ein Werkzeug geben und ein eigenes entwerfen</td>
+<td>Rechner</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td><a href="#zu-hause-vertiefen">Zu Hause vertiefen</a></td>
+<td>Den Skill ausbauen, die Demo aus der Vorlesung ansehen</td>
+<td>zu Hause</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Jede Aufgabe schließt mit Kontrollfragen. Diese dienen der Selbstkontrolle:
+Wer sie beantworten kann, ohne nachzusehen, hat verstanden, worauf es in der
+Aufgabe ankam. Die Musterantworten erscheinen erst nach der nächsten
+Vorlesung auf dieser Seite, und zwar bei jeder Aufgabe im Kasten der
+Kontrollfragen.</p>
+<p>Das Blatt beschreibt wie bisher opencode. Wer mit einem anderen Agenten
+arbeitet, folgt den Aufgaben sinngemäß; wo sich die Agenten bei den Skills
+unterscheiden, steht es dabei. Aufgabe 3 setzt opencode voraus: Auch andere
+Agenten kennen Agentendateien, Ablageort und Kopf sehen dort jedoch anders
+aus.</p>
+<h2 id="aufgabe-0--vorbereiten">Aufgabe 0 — Vorbereiten</h2>
+<p class="angabe">Rechner und Browser, 5 Minuten</p>
+<ol>
+<li>
+<p>Bringen Sie Ihren Fork und Ihren Rechner auf den neuen Stand, wie im
+Übungsblatt 1 unter
+<a href="https://carstenlucke.github.io/thm_wk-1208_softwaretechnik/ue01-git-github/#vor-der-n%C3%A4chsten-%C3%BCbung--auf-den-neuen-stand-kommen">Vor der nächsten Übung</a>
+beschrieben, d.h. <strong>Sync fork</strong> im Browser, danach lokal <code>git switch main</code>
+und <code>git pull</code>. Unter <code>ue01/steckbriefe/</code> liegen danach die Steckbriefe
+aller, welche Sie in Aufgabe 2 brauchen.</p>
+</li>
+<li>
+<p>Legen Sie für diese Übung einen eigenen Branch an. Ersetzen Sie dabei
+<code>mmustermann</code> hier und in allen weiteren Schritten durch Ihren
+GitHub-Benutzernamen in Kleinbuchstaben.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-57" id="rk-57-1" value="Terminal" checked><label for="rk-57-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-57" id="rk-57-2" value="Visual Studio Code"><label for="rk-57-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git switch -c ue05-mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>unten links auf den Branchnamen klicken, <strong>Create new branch…</strong> wählen und <code>ue05-mmustermann</code> eingeben.</p></div></div></div>
+</li>
+</ol>
+<p>Was in dieser Übung im Übungsrepository entsteht, liegt in Ihrem Verzeichnis
+<code>ue05/mmustermann/</code>. Sie legen es in Aufgabe 1 mit der ersten Datei an.</p>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfrage</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-53" id="rk-53-1" value="Frage" checked><label for="rk-53-1">Frage</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-53" id="rk-53-2" value="Musterantwort"><label for="rk-53-2">Musterantwort</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Der Branch <code>ue05-mmustermann</code> wird nie eingereicht. Wozu legen Sie ihn
+trotzdem an?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Der Branch <code>ue05-mmustermann</code> wird nie eingereicht. Wozu legen Sie ihn
+trotzdem an?</div><code>main</code> Ihres Forks folgt allein dem Stand des Originalrepositorys; nur so
+lässt er sich vor der nächsten Übung abgleichen. Zudem verlangt die
+<code>AGENTS.md</code> des Übungsrepositorys vom Agenten, auf <code>main</code> nichts zu
+ändern. Auf dem Branch können Sie dagegen lokal committen — ohne Push
+bleibt alles auf Ihrem Rechner, und doch lässt sich jeder frühere Stand
+wiederherstellen, wenn der Agent etwas verdirbt.</li></ul></div></div>
+</aside>
+<h2 id="skills-in-kürze">Skills in Kürze</h2>
+<p class="angabe">Lesen, 10 Minuten</p>
+<h3 id="was-ein-skill-ist">Was ein Skill ist</h3>
+<p>Ein Skill ist ein Verzeichnis mit einer Datei <code>SKILL.md</code>. Darin steht, in
+gewöhnlichem Markdown, was ein Agent für eine bestimmte Art von Aufgabe
+wissen und wie er vorgehen soll, etwa wie in einem Projekt getestet wird,
+wie ein Bericht aufgebaut ist oder welche Farben ein Corporate Design
+vorschreibt. Neben der <code>SKILL.md</code> dürfen weitere Dateien liegen, auf welche
+sie verweist: Skripte (<code>scripts/</code>), Nachschlagetexte (<code>references/</code>),
+Vorlagen und Bilder (<code>assets/</code>).</p>
+<p>Das Format heißt <strong>Agent Skills</strong>. Es stammt von Anthropic, ist offen
+beschrieben (<a href="https://agentskills.io">https://agentskills.io</a>) und wird inzwischen von vielen
+Agenten gelesen, u.a. von opencode, Claude Code, Codex und GitHub Copilot.
+Ein Skill, welchen Sie einmal schreiben, lässt sich daher mit verschiedenen
+Agenten verwenden.</p>
+<h3 id="wie-ein-skill-in-den-kontext-kommt">Wie ein Skill in den Kontext kommt</h3>
+<p>Die Vorlesung hat gezeigt, dass alles, was der Agent wissen soll, im
+Kontextfenster stehen muss, und dass dieses begrenzt ist. Ein Skill geht
+damit sparsam um, denn er wird in Stufen geladen:</p>
+<ol>
+<li><strong>Beim Start</strong> liest der Agent von jedem Skill nur Name und
+Beschreibung, d.h. einige Dutzend Wörter. Sie gehen mit jeder Anfrage an
+das Modell.</li>
+<li><strong>Passt eine Aufgabe zur Beschreibung</strong>, lädt das Modell den Skill: Der
+Text der <code>SKILL.md</code> kommt in den Kontext. In opencode sehen Sie das als
+Aufruf des Werkzeugs <code>skill</code>.</li>
+<li><strong>Weitere Dateien</strong> des Skills liest der Agent erst, wenn die <code>SKILL.md</code>
+ihn dorthin schickt.</li>
+</ol>
+<p>Damit unterscheidet sich der Skill von den beiden anderen Mitteln, die Sie
+aus der Vorlesung kennen:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Was es ist</th>
+<th>Wann es im Kontext steht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>Anweisungen für dieses eine Repository</td>
+<td>ganz, bei jeder Anfrage</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>Wissen und Vorgehen für eine Art von Aufgabe</td>
+<td>Name und Beschreibung bei jeder Anfrage, der Rest erst, wenn die Aufgabe passt</td>
+</tr>
+<tr>
+<td>Werkzeug</td>
+<td>Code, den der Agent aufrufen kann</td>
+<td>Name, Beschreibung und Parameter bei jeder Anfrage; ausgeführt wird es außerhalb des Modells</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wie-eine-skillmd-aufgebaut-ist">Wie eine <code>SKILL.md</code> aufgebaut ist</h3>
+<p>Die Datei beginnt mit einem Kopf zwischen zwei Zeilen <code>---</code> (Frontmatter),
+darunter folgt die Anleitung. Das Beispiel zeigt einen Skill für
+Commit-Nachrichten:</p>
+<pre class="shiki thm" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">---</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">name</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> commit-nachricht</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">description</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> Formuliert Commit-Nachrichten für das Übungsrepository der</span></span>
+<span class="line"><span style="color:var(--code-token-string-expression)">  Veranstaltung Softwaretechnik. Verwenden, wenn ein Commit angelegt oder</span></span>
+<span class="line"><span style="color:var(--code-token-string-expression)">  eine Commit-Nachricht vorgeschlagen, geprüft oder verbessert werden soll.</span></span>
+<span class="line"><span style="color:var(--code-foreground)">---</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-foreground);font-weight:bold"># Commit-Nachrichten im Übungsrepository</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-foreground);font-weight:bold">## Regeln</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-foreground)">- Eine Zeile, höchstens 60 Zeichen, auf Deutsch, ohne Punkt am Ende.</span></span>
+<span class="line"><span style="color:var(--code-foreground)">- Die Nachricht nennt den Gegenstand der Änderung und endet mit dem Verb</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  im Infinitiv: „Steckbrief für mmustermann anlegen“.</span></span>
+<span class="line"><span style="color:var(--code-foreground)">- Allgemeine Nachrichten wie „Dateien geändert“ oder „Update“ sind nicht</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  zulässig: An ihnen lässt sich nicht ablesen, was im Commit steht.</span></span>
+<span class="line"><span style="color:var(--code-foreground)">- Der GitHub-Benutzername der Person steht in der Nachricht.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-foreground);font-weight:bold">## Vorgehen</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-foreground)">1. Mit </span><span style="color:var(--code-token-string)">`git diff --staged`</span><span style="color:var(--code-foreground)"> nachsehen, was im Commit steht.</span></span>
+<span class="line"><span style="color:var(--code-foreground)">2. Steht dort mehr als ein Anliegen, darauf hinweisen und vorschlagen,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">   den Commit zu teilen.</span></span>
+<span class="line"><span style="color:var(--code-foreground)">3. Die Nachricht vorschlagen und erst nach Zustimmung committen.</span></span></code></pre>
+<ul>
+<li><strong><code>name</code></strong> ist der Name des Skills: Kleinbuchstaben, Ziffern und
+Bindestriche, höchstens 64 Zeichen, und zwar genau so wie der Name des
+Verzeichnisses, in dem die <code>SKILL.md</code> liegt (hier <code>commit-nachricht/</code>).</li>
+<li><strong><code>description</code></strong> ist das Einzige, was das Modell vor dem Laden sieht,
+höchstens 1024 Zeichen. An ihr entscheidet es, ob der Skill zur Aufgabe
+passt. Sie sagt daher beides: was der Skill leistet und wann er zu
+verwenden ist, mit den Wörtern, welche in einer passenden Bitte
+vorkommen. „Hilft bei Commits.“ genügt dafür nicht.</li>
+<li><strong>Die Anleitung</strong> darunter ist frei. Bewährt haben sich klare Regeln,
+ein Vorgehen in Schritten, Beispiele und was der Agent lassen soll. Sie
+sollte kurz bleiben; als Richtwert nennt die Spezifikation höchstens
+500 Zeilen.</li>
+</ul>
+<h3 id="wo-skills-liegen">Wo Skills liegen</h3>
+<p>Jeder Agent sucht Skills in bestimmten Verzeichnissen, und zwar in einem
+persönlichen, welches für alle Ihre Projekte gilt, und in einem des
+Projekts, welches mit dem Repository weitergegeben wird. Jeder Skill hat
+dort sein eigenes Verzeichnis, z.B. <code>~/.agents/skills/commit-nachricht/SKILL.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Persönlich</th>
+<th>Im Projekt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opencode</td>
+<td><code>~/.config/opencode/skills/</code>, zudem <code>~/.agents/skills/</code> und <code>~/.claude/skills/</code></td>
+<td><code>.opencode/skills/</code>, zudem <code>.agents/skills/</code> und <code>.claude/skills/</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>~/.agents/skills/</code></td>
+<td><code>.agents/skills/</code></td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td><code>~/.copilot/skills/</code> oder <code>~/.agents/skills/</code></td>
+<td><code>.github/skills/</code>, zudem <code>.agents/skills/</code> und <code>.claude/skills/</code></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>~/.claude/skills/</code></td>
+<td><code>.claude/skills/</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>~</code> steht für Ihr Benutzerverzeichnis, d.h. <code>/Users/&lt;konto&gt;</code> unter macOS,
+<code>/home/&lt;konto&gt;</code> unter Linux und <code>C:\Users\&lt;konto&gt;</code> unter Windows. Die
+Tabelle gibt den Stand vom November 2026 wieder; maßgeblich ist die
+Dokumentation Ihres Agenten (siehe
+<a href="#zu-hause-vertiefen">Zu Hause vertiefen</a>).</p>
+<p>Für diese Übung genügt eine Regel: <strong><code>~/.agents/skills/</code> lesen alle außer
+Claude Code; wer mit Claude Code arbeitet, nimmt <code>~/.claude/skills/</code>.</strong></p>
+<h3 id="wie-ein-skill-ausgelöst-wird">Wie ein Skill ausgelöst wird</h3>
+<p>Im Normalfall von selbst: Das Modell lädt ihn, wenn die Aufgabe zur
+Beschreibung passt. Sie können ihn auch ausdrücklich verlangen, indem Sie
+ihn im Prompt nennen: in opencode mit <code>@thm-cd</code>, in Codex mit <code>$thm-cd</code>, in
+Claude Code und GitHub Copilot mit <code>/thm-cd</code> am Anfang der Eingabe.</p>
+<aside class="info"><p class="info-kopf">Hinweis</p>
+<p><strong>Ein fremder Skill ist eine fremde Anweisung.</strong> Was in einer <code>SKILL.md</code>
+steht, befolgt der Agent, und ein Skill kann Skripte mitbringen, welche
+er ausführt. Richten Sie daher nur Skills ein, deren Herkunft Sie kennen,
+und lesen Sie sie vorher — wie jedes Programm, welches Sie installieren.</p>
+</aside>
+<h2 id="aufgabe-1--ein-skill-für-das-corporate-design-der-thm">Aufgabe 1 — Ein Skill für das Corporate Design der THM</h2>
+<p class="angabe">Auf Ihrem Rechner, 30 Minuten</p>
+<p>Die THM hat ein Corporate Design; seine Farben sind im CD-Manual
+(3. Auflage, Januar 2019, <a href="https://go.thm.de/cd">https://go.thm.de/cd</a>) festgelegt:</p>
+<table>
+<thead>
+<tr>
+<th>Farbe</th>
+<th>Hex</th>
+<th>RGB</th>
+<th>Rolle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>THM Grün</td>
+<td><code>#80BA24</code></td>
+<td>128 / 186 / 36</td>
+<td>Hauptfarbe</td>
+</tr>
+<tr>
+<td>THM Grau</td>
+<td><code>#4A5C66</code></td>
+<td>74 / 92 / 102</td>
+<td>Hauptfarbe</td>
+</tr>
+<tr>
+<td>THM Rot</td>
+<td><code>#9C132E</code></td>
+<td>156 / 19 / 46</td>
+<td>Sekundärfarbe</td>
+</tr>
+<tr>
+<td>THM Gelb</td>
+<td><code>#F4AA00</code></td>
+<td>244 / 170 / 0</td>
+<td>Sekundärfarbe</td>
+</tr>
+<tr>
+<td>THM Hellblau</td>
+<td><code>#00B8E4</code></td>
+<td>0 / 184 / 228</td>
+<td>Sekundärfarbe</td>
+</tr>
+<tr>
+<td>THM Blau</td>
+<td><code>#002878</code></td>
+<td>0 / 40 / 120</td>
+<td>Sekundärfarbe</td>
+</tr>
+</tbody>
+</table>
+<p>Die beiden Hauptfarben prägen das Erscheinungsbild. Die Sekundärfarben
+dienen der Hervorhebung besonders wichtiger Informationen und sind für
+Infografiken vorgesehen. Für Webseiten kommt eine Regel der Lesbarkeit
+hinzu: THM Grün ist auf Weiß zu hell für Fließtext (Kontrast rund 2,3 : 1;
+als Untergrenze für lesbaren Text gelten 4,5 : 1), THM Grau trägt ihn
+dagegen gut (rund 7 : 1).</p>
+<p>Ein Sprachmodell kennt diese Werte nicht verlässlich. Sie geben sie Ihrem
+Agenten daher als Skill mit, und zwar so, dass er sie von selbst
+heranzieht, sobald eine Aufgabe nach dem Corporate Design der THM verlangt.</p>
+<ol>
+<li>
+<p><strong>Vorher fragen.</strong> Starten Sie opencode im Wurzelverzeichnis Ihres
+Klons und fragen Sie:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Welche Farben schreibt das Corporate Design der THM vor? Nenne die Hex-Werte.</code></pre>
+<p>Vergleichen Sie die Antwort mit der Tabelle: Was stimmt, was ist
+geraten, und woran hätten Sie das ohne die Tabelle erkannt? Beenden Sie
+opencode danach mit <code>/exit</code>.</p>
+</li>
+<li>
+<p><strong>Den Skill schreiben.</strong> Legen Sie die Datei
+<code>ue05/mmustermann/thm-cd/SKILL.md</code> an und schreiben Sie die erste
+Fassung selbst, ohne Agenten. Der Skill heißt <code>thm-cd</code>.</p>
+<div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>im Explorer <strong>New File…</strong> wählen und <code>ue05/mmustermann/thm-cd/SKILL.md</code> eingeben; die Verzeichnisse entstehen dabei mit.</p></div>
+<p>Was hineingehört, entscheiden Sie. Bedenken Sie dabei:</p>
+<ul>
+<li><strong>Wann soll der Skill greifen?</strong> Welche Wörter fallen in einer Bitte,
+bei der er gebraucht wird, und bei welcher Bitte soll er gerade nicht
+greifen? Daraus entsteht die <code>description</code>.</li>
+<li><strong>Was braucht der Agent, um nicht zu raten?</strong> Namen der Farben allein
+genügen nicht.</li>
+<li><strong>Wofür steht welche Farbe?</strong> Eine Webseite braucht Farben für Text,
+Hintergrund, Flächen, Links und Hervorhebungen. Welche der sechs
+Farben nimmt der Agent wofür, und welche Kombination schließen Sie
+aus?</li>
+<li><strong>In welcher Form</strong> soll der Agent die Farben in eine Seite schreiben,
+damit sie an einer Stelle stehen und sich prüfen lassen?</li>
+<li><strong>Was soll er lassen?</strong> Ein Modell greift von sich aus gern zu
+Farbverläufen, Schatten und weiteren Farbtönen.</li>
+</ul>
+</li>
+<li>
+<p><strong>Den Skill einrichten.</strong> Der Agent sucht Skills nicht in Ihrem
+Verzeichnis im Übungsrepository, sondern in Ihrem persönlichen
+Skill-Verzeichnis (siehe <a href="#wo-skills-liegen">Wo Skills liegen</a>). Legen
+Sie dort das Verzeichnis des Skills an und kopieren Sie die Datei
+hinein. Mit Claude Code steht in beiden Befehlen <code>~/.claude/skills/</code>
+statt <code>~/.agents/skills/</code>.</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>mkdir -p ~/.agents/skills/thm-cd</span>
+<span class="eingabe"><span class="prompt">$ </span>cp ue05/mmustermann/thm-cd/SKILL.md ~/.agents/skills/thm-cd/</span></code></pre>
+<p>Unter Windows (PowerShell) lautet der erste Befehl
+<code>mkdir -Force ~/.agents/skills/thm-cd</code>, der zweite bleibt.</p>
+<p>Die Fassung in Ihrem Verzeichnis ist die Quelle, die im persönlichen
+Verzeichnis die eingerichtete Kopie. <strong>Nach jeder Änderung an der
+<code>SKILL.md</code> wiederholen Sie daher den zweiten Befehl</strong> und beginnen eine
+neue Sitzung.</p>
+</li>
+<li>
+<p><strong>Prüfen, ob der Agent den Skill kennt.</strong> Starten Sie opencode neu und
+fragen Sie:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Welche Skills stehen dir zur Verfügung?</code></pre>
+<p>In der Antwort sollte <code>thm-cd</code> mit Ihrer Beschreibung stehen. Fehlt er,
+hilft der Abschnitt <a href="#wenn-der-skill-nicht-erscheint">Wenn der Skill nicht erscheint</a>.</p>
+</li>
+<li>
+<p><strong>Nachher fragen.</strong> Stellen Sie dieselbe Frage wie in Schritt 1. Lädt
+der Agent den Skill, ehe er antwortet? Stimmen die Werte jetzt?</p>
+</li>
+<li>
+<p><strong>Erproben, ob der Skill von selbst greift.</strong> Der folgende Prompt nennt
+den Skill nicht:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Erzeuge ue05/mmustermann/farbprobe.html (mein Benutzername ist mmustermann): eine Seite mit Überschrift, einem Absatz, einem Link, einer Schaltfläche und einer Tabelle im Corporate Design der THM. Nur diese eine Datei, ohne Bibliotheken aus dem Netz.</code></pre>
+<p>Öffnen Sie die Seite im Browser und die Datei in VS Code. Suchen Sie
+dort mit <strong>Edit → Find</strong> nach <code>#</code>: Kommen nur Farbwerte vor, welche Ihr
+Skill nennt? Steht der Text in einer Farbe, die sich lesen lässt? Hat
+der Agent etwas getan, was der Skill ausschließen sollte?</p>
+</li>
+<li>
+<p><strong>Nachschärfen.</strong> Verbessern Sie die <code>SKILL.md</code> dort, wo das Ergebnis
+von Ihrer Absicht abweicht, kopieren Sie sie erneut (Schritt 3) und
+wiederholen Sie Schritt 6 in einer neuen Sitzung. Jetzt darf der Agent
+beim Überarbeiten helfen, denn die Quelle liegt in Ihrem Verzeichnis.
+Zwei Durchgänge genügen.</p>
+</li>
+<li>
+<p><strong>Festhalten.</strong> Legen Sie einen Commit an. Übertragen wird er nicht.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-58" id="rk-58-1" value="Terminal" checked><label for="rk-58-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-58" id="rk-58-2" value="Visual Studio Code"><label for="rk-58-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue05/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Skill thm-cd mit Farbprobe für mmustermann anlegen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben Ihren Dateien klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+</li>
+</ol>
+<h3 id="wenn-der-skill-nicht-erscheint">Wenn der Skill nicht erscheint</h3>
+<ul>
+<li>Die Datei heißt genau <code>SKILL.md</code>, in Großbuchstaben, und liegt in einem
+Verzeichnis <code>thm-cd/</code>, nicht unmittelbar in <code>skills/</code>.</li>
+<li>Der Kopf beginnt in der ersten Zeile mit <code>---</code> und endet mit einer Zeile
+<code>---</code>; <code>name</code> und <code>description</code> stehen dazwischen, und <code>name</code> lautet wie
+das Verzeichnis.</li>
+<li>Die Kopie liegt im Verzeichnis, welches Ihr Agent liest (siehe
+<a href="#wo-skills-liegen">Wo Skills liegen</a>). <code>ls ~/.agents/skills/thm-cd</code>
+zeigt, ob sie dort angekommen ist.</li>
+<li>Der Agent wurde nach dem Kopieren neu gestartet.</li>
+<li>Lädt der Agent den Skill nicht von selbst, obwohl er ihn kennt, liegt es
+an der <code>description</code>. Zur Gegenprobe verlangen Sie ihn ausdrücklich
+(siehe <a href="#wie-ein-skill-ausgel%C3%B6st-wird">Wie ein Skill ausgelöst wird</a>).</li>
+</ul>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-54" id="rk-54-1" value="Fragen" checked><label for="rk-54-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-54" id="rk-54-2" value="Musterantworten"><label for="rk-54-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Der Skill liegt nicht im Übungsrepository, der Agent wird jedoch dort
+gestartet. Wieso kennt er ihn, und was genau kennt er, bevor er ihn
+lädt?</li>
+<li><code>AGENTS.md</code> und <code>SKILL.md</code> enthalten beide Anweisungen in Markdown. Wann
+gehört etwas in die eine, wann in die andere Datei?</li>
+<li>Ihr Skill greift bei „im Corporate Design der THM“, nicht aber bei „in
+den Farben unserer Hochschule“. Wo setzen Sie an?</li>
+<li>Warum nennt ein brauchbarer Skill <code>#80BA24</code> und nicht „das Grün der
+THM“?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Der Skill liegt nicht im Übungsrepository, der Agent wird jedoch dort
+gestartet. Wieso kennt er ihn, und was genau kennt er, bevor er ihn
+lädt?</div>Der Agent sucht Skills beim Start auch in Ihrem persönlichen
+Skill-Verzeichnis, gleich in welchem Projekt er gestartet wird. Vor dem
+Laden kennt das Modell nur Name und Beschreibung; diese gehen mit jeder
+Anfrage mit. Den Text der <code>SKILL.md</code> bekommt es erst zu sehen, wenn es
+den Skill lädt.</li><li><div class="frage-wdh"><code>AGENTS.md</code> und <code>SKILL.md</code> enthalten beide Anweisungen in Markdown. Wann
+gehört etwas in die eine, wann in die andere Datei?</div>In die <code>AGENTS.md</code> gehört, was in diesem Repository bei jeder Aufgabe
+gilt, etwa die Spielregeln des Übungsrepositorys; sie steht stets ganz
+im Kontext. In einen Skill gehört, was nur für eine Art von Aufgabe
+gebraucht wird, dafür aber in jedem Projekt. Er belastet den Kontext
+erst, wenn die Aufgabe passt. Das Corporate Design in der <code>AGENTS.md</code>
+kostete bei jeder Anfrage Platz, auch wenn es um einen Commit geht.</li><li><div class="frage-wdh">Ihr Skill greift bei „im Corporate Design der THM“, nicht aber bei „in
+den Farben unserer Hochschule“. Wo setzen Sie an?</div>An der <code>description</code>. Allein an ihr entscheidet das Modell, ob der Skill
+zur Aufgabe passt; der Text darunter spielt dafür keine Rolle, weil das
+Modell ihn noch nicht kennt. Die Beschreibung muss daher die Wörter
+enthalten, mit welchen jemand das Anliegen tatsächlich äußert
+(Hochschule, Farben, Design, THM).</li><li><div class="frage-wdh">Warum nennt ein brauchbarer Skill <code>#80BA24</code> und nicht „das Grün der
+THM“?</div>Ein Sprachmodell schätzt, was plausibel klingt. Aus „das Grün der THM“
+macht es irgendein Grün, womöglich jedes Mal ein anderes. Ein Hex-Wert
+lässt nichts zu schätzen, und er lässt sich im Ergebnis suchen und
+prüfen.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-2--das-steckbrief-verzeichnis-im-corporate-design">Aufgabe 2 — Das Steckbrief-Verzeichnis im Corporate Design</h2>
+<p class="angabe">Auf Ihrem Rechner, 20 Minuten</p>
+<p>In der Vorlesung hat opencode aus den Steckbriefen der Übung 1 ein
+Verzeichnis als Webseite erzeugt (Folie „Vom Wunsch zum Auftrag“ im
+<a href="https://carstenlucke.github.io/thm_wk-1208_softwaretechnik/v90-ki-agenten/">Foliensatz zum Exkurs</a>).
+Sie bauen das Verzeichnis nun selbst, mit einer Anforderung mehr: Es soll
+im Corporate Design der THM erscheinen, und zwar deshalb, weil der Agent
+Ihren Skill verwendet, nicht weil Sie die Farbwerte in den Auftrag
+schreiben.</p>
+<p>Der Auftrag aus der Vorlesung, mit dem Pfad dieser Übung:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Ziel: Erzeuge aus ue01/steckbriefe/ die Seite ue05/mmustermann/steckbriefe.html (mein Benutzername ist mmustermann): eine durchsuchbare Liste der Benutzernamen, daneben der gewählte Steckbrief mit Link aufs GitHub-Profil.
+
+Rahmen: Nur diese eine Datei, die Steckbriefe darin eingebettet, ohne Bibliotheken aus dem Netz; ändere nichts an den Steckbriefen.
+
+Fertig, wenn: jeder Steckbrief genau einmal in der Liste steht — ohne Vorlage und Beispiel —, die Suche nach Benutzername und Studiengang filtert und die Seite ohne Fehler im Browser öffnet.</code></pre>
+<ol>
+<li>
+<p><strong>Den Auftrag ergänzen.</strong> Kopieren Sie den Auftrag in einen Editor und
+ergänzen Sie ihn um das Corporate Design. Überlegen Sie, an welche der
+drei Stellen die Ergänzung gehört, und vor allem, wie sich „sieht nach
+THM aus“ unter „Fertig, wenn“ so fassen lässt, dass der Agent es selbst
+prüfen kann. Farbwerte stehen nicht im Auftrag.</p>
+</li>
+<li>
+<p><strong>Planen lassen.</strong> Starten Sie opencode im Wurzelverzeichnis Ihres
+Klons, schalten Sie mit <code>Umschalt + Tab</code> in den Modus <strong>Plan</strong> und
+schicken Sie den Auftrag ab. Lesen Sie den Plan: Hat der Agent den
+Skill geladen? Nennt er, welche Farbe wofür steht? Was er falsch
+verstanden hat, korrigieren Sie jetzt, nicht nach dem Bauen.</p>
+</li>
+<li>
+<p><strong>Bauen lassen.</strong> Schalten Sie mit <code>Umschalt + Tab</code> nach <strong>Build</strong> und
+lassen Sie den Plan umsetzen. Fragt der Agent, ob er einen Befehl
+ausführen darf, lesen Sie den Befehl, ehe Sie zustimmen.</p>
+</li>
+<li>
+<p><strong>Prüfen.</strong> Glauben Sie dem Bericht des Agenten nicht ungeprüft:</p>
+<ul>
+<li>
+<p>Öffnen Sie <code>steckbriefe.html</code> per Doppelklick im Browser. Steht Ihr
+eigener Steckbrief in der Liste, fehlen Vorlage und Beispiel, filtert
+die Suche?</p>
+</li>
+<li>
+<p>Suchen Sie in der Datei nach <code>#</code>. Kommen nur Farbwerte Ihres Skills
+vor?</p>
+</li>
+<li>
+<p>Sehen Sie nach, was sich geändert hat. Neu sein darf allein
+<code>ue05/mmustermann/steckbriefe.html</code>.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-59" id="rk-59-1" value="Terminal" checked><label for="rk-59-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-59" id="rk-59-2" value="Visual Studio Code"><label for="rk-59-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git status</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>die Ansicht <strong>Source Control</strong> öffnen; unter <strong>Changes</strong> steht nur <code>steckbriefe.html</code>.</p></div></div></div>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Nachbessern, und zwar an der richtigen Stelle.</strong> Weicht das Ergebnis
+ab, fragen Sie zuerst, woran es liegt: am Auftrag, am Skill oder am
+Agenten? Eine falsche Farbe ändern Sie nicht von Hand in der Seite.
+Fehlt die Regel im Skill, ergänzen Sie sie dort, richten ihn erneut ein
+(Aufgabe 1, Schritt 3) und lassen die Seite in einer neuen Sitzung
+überarbeiten.</p>
+</li>
+<li>
+<p><strong>Festhalten.</strong> Legen Sie einen Commit an; übertragen wird auch er
+nicht.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-60" id="rk-60-1" value="Terminal" checked><label for="rk-60-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-60" id="rk-60-2" value="Visual Studio Code"><label for="rk-60-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue05/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Steckbrief-Verzeichnis für mmustermann anlegen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben Ihren Dateien klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+</li>
+</ol>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-55" id="rk-55-1" value="Fragen" checked><label for="rk-55-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-55" id="rk-55-2" value="Musterantworten"><label for="rk-55-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>In Ihrem Auftrag steht kein Farbwert. Woher hat der Agent die Werte, und
+was hätte er ohne Skill getan?</li>
+<li>Wie wird aus „sieht nach THM aus“ ein Kriterium, welches der Agent
+selbst prüfen kann?</li>
+<li>Die Seite verwendet ein Grün, welches Ihr Skill nicht kennt. Wo beheben
+Sie das: in der Seite, im Auftrag oder im Skill?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">In Ihrem Auftrag steht kein Farbwert. Woher hat der Agent die Werte, und
+was hätte er ohne Skill getan?</div>Aus dem Skill: Die Wörter „Corporate Design der THM“ im Auftrag passen
+zu dessen Beschreibung, das Modell lädt ihn und findet die Werte in der
+<code>SKILL.md</code>. Ohne Skill hätte es Werte geschätzt, wie in Aufgabe 1 vor
+dem Skill, oder im Netz gesucht, sofern der Agent ein Werkzeug dafür
+hat. Im Auftrag selbst müssten die Werte sonst bei jeder Bitte dieser Art
+von Neuem stehen.</li><li><div class="frage-wdh">Wie wird aus „sieht nach THM aus“ ein Kriterium, welches der Agent
+selbst prüfen kann?</div>Indem das Kriterium etwas nennt, was sich an der Datei feststellen
+lässt, z.B. „in der Datei kommen ausschließlich Farbwerte vor, die der
+Skill nennt“ oder „alle Farben stehen als Variablen am Anfang der Datei,
+und im übrigen Stylesheet steht kein Hex-Wert“. Das kann der Agent
+nachzählen. „Sieht gut aus“ kann er nicht prüfen; es bliebe bei seiner
+Behauptung.</li><li><div class="frage-wdh">Die Seite verwendet ein Grün, welches Ihr Skill nicht kennt. Wo beheben
+Sie das: in der Seite, im Auftrag oder im Skill?</div>Im Skill, sofern dort die Regel fehlt, dass ausschließlich die genannten
+Werte gelten. Die Korrektur in der Seite behebt diesen einen Fall, der
+nächste Auftrag bringt denselben Fehler wieder. Steht die Regel bereits
+im Skill und der Agent hat sie übergangen, genügt der Hinweis in der
+Sitzung; häuft sich das, ist die Regel im Skill nicht deutlich genug.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-3--ein-eigener-agent-und-sein-werkzeugkasten">Aufgabe 3 — Ein eigener Agent und sein Werkzeugkasten</h2>
+<p class="angabe">Auf Ihrem Rechner, 30 Minuten</p>
+<p>In der Demo <em>The Counting Agents</em> aus der Vorlesung hatte jeder Agent seine
+Aufgabe und seinen Werkzeugkasten. Ein solcher Agent ist eine Textdatei: oben ein Kopf
+mit den Einstellungen, darunter der Prompt in normalem Deutsch. opencode
+kennt dieselbe Form. Sie schreiben nun einen Primzahl-Prüfer wie den der
+Demo, geben ihm zunächst kein Werkzeug und dann eines, und sehen, was sich
+ändert. Dafür brauchen Sie nur opencode.</p>
+<ol>
+<li>
+<p><strong>Die Agentendatei anlegen</strong>, und zwar in Ihrem Klon des
+Übungsrepositorys, auf dem Branch dieser Übung: Legen Sie die Datei
+<code>ue05/mmustermann/.opencode/agents/primzahl.md</code> an.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-61" id="rk-61-1" value="Terminal" checked><label for="rk-61-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-61" id="rk-61-2" value="Visual Studio Code"><label for="rk-61-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>mkdir -p ue05/mmustermann/.opencode/agents</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>im <strong>Explorer</strong> auf <strong>New File…</strong> klicken und <code>ue05/mmustermann/.opencode/agents/primzahl.md</code> eingeben; die Verzeichnisse entstehen dabei mit.</p></div></div></div>
+<p>Unter Windows (PowerShell) lautet der Befehl
+<code>mkdir -Force ue05/mmustermann/.opencode/agents</code>.</p>
+<p>Den Kopf übernehmen Sie:</p>
+<pre class="shiki thm" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">---</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">description</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> Prüft, ob eine Zahl eine Primzahl ist</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">mode</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> primary</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">permissions</span><span style="color:var(--code-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  - </span><span style="color:var(--code-token-keyword)">action</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> "*"</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    resource</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> "*"</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    effect</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> deny</span></span>
+<span class="line"><span style="color:var(--code-foreground)">---</span></span></code></pre>
+<ul>
+<li><strong><code>description</code></strong> sagt, wozu der Agent da ist.</li>
+<li><strong><code>mode: primary</code></strong> macht ihn wählbar wie <strong>Plan</strong> und <strong>Build</strong>.</li>
+<li><strong><code>permissions</code></strong> ist sein Werkzeugkasten, als Liste von Regeln; passen
+mehrere, gilt die letzte. Hier steht eine einzige: Alles ist
+verweigert (<code>deny</code>). Der Agent kann damit weder Dateien lesen oder
+ändern noch Befehle ausführen.</li>
+</ul>
+<p>Ein Modell nennt der Kopf nicht; der Agent rechnet mit dem Modell, das
+Sie in opencode gewählt haben.</p>
+</li>
+<li>
+<p><strong>Den Prompt schreiben, von Hand.</strong> Unter den Kopf kommt, was der Agent
+tun soll, in normalem Deutsch und in der Anrede „du“. Drei Teile
+genügen: wer der Agent ist, was er mit einer Zahl tut und wie seine
+Antwort aussieht, etwa eine einzige Zeile wie <code>7 ✓ prim</code> oder
+<code>8 ✗ nicht prim</code>. Wer ein Vorbild sucht, findet es im Primzahl-Agenten
+der Demo:
+<a href="https://github.com/carstenlucke/schnupper/blob/main/the-counting-agents/agents/prime.md"><code>agents/prime.md</code></a>.
+Den Bus, das Merken und den Neustart, von denen dort die Rede ist,
+brauchen Sie nicht. Schreiben Sie die knappe Form nur für die Antwort
+auf eine Zahl vor: Im nächsten Schritt stellen Sie dem Agenten auch
+eine Frage, und verbietet der Prompt wie in der Demo jede Erklärung und
+jeden Fließtext, kann er sie nicht beantworten.</p>
+</li>
+<li>
+<p><strong>Den Agenten ohne Werkzeug fragen.</strong> Starten Sie opencode im Verzeichnis
+<code>ue05/mmustermann/</code>; nur von dort aus findet es Ihre Agentendatei.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-62" id="rk-62-1" value="Terminal" checked><label for="rk-62-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-62" id="rk-62-2" value="Visual Studio Code"><label for="rk-62-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>cd ue05/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>opencode</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>im <strong>Explorer</strong> mit der rechten Maustaste auf <code>ue05/mmustermann</code> klicken, <strong>Open in Integrated Terminal</strong> wählen und dort <code>opencode</code> eingeben.</p></div></div></div>
+<p>Schalten Sie mit <code>Umschalt + Tab</code> weiter, bis unter dem Eingabefeld
+<strong>Primzahl</strong> steht. Geben Sie nacheinander ein: <code>91</code>, <code>97</code>, <code>8633</code>,
+<code>2147483647</code> und <code>10967535067</code>. Notieren Sie die Antworten. Fragen Sie
+ihn danach:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Welche Werkzeuge hast du? Nenne nur die Namen.</code></pre>
+<p>Stellen Sie dieselbe Frage dem Agenten <strong>Build</strong> und vergleichen Sie.</p>
+<p>Leer muss die Liste des Primzahl-Agenten nicht sein. Nennt er <code>skill</code>,
+das Werkzeug, mit dem ein Agent Skills lädt, dann bitten Sie ihn, Ihren
+Skill <code>thm-cd</code> zu laden, und sehen Sie zu, was geschieht. Manche Modelle
+nennen zudem Werkzeuge, welche nicht von opencode stammen, sondern zum
+Modell selbst gehören, bei Modellen von OpenAI etwa <code>parallel</code> oder
+<code>multi_tool_use.parallel</code>.</p>
+</li>
+<li>
+<p><strong>Dem Agenten ein Werkzeug geben.</strong> Beenden Sie opencode. Ergänzen Sie
+im Kopf unter der vorhandenen Regel eine zweite:</p>
+<pre class="shiki thm" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">permissions:</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  - action: "*"</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    resource: "*"</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    effect: deny</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  - action: shell</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    resource: "*"</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    effect: ask</span></span></code></pre>
+<p>Die Shell ist damit erlaubt, allerdings nur auf Nachfrage (<code>ask</code>).
+Ergänzen Sie außerdem im Prompt einen Satz, der sagt, wann der Agent
+sie benutzt, etwa: „Hast du ein Werkzeug, mit dem sich rechnen lässt,
+rechnest du nach, statt zu schätzen.“</p>
+</li>
+<li>
+<p><strong>Den Agenten mit Werkzeug fragen.</strong> Starten Sie opencode erneut, wählen
+Sie <strong>Primzahl</strong> und geben Sie dieselben fünf Zahlen ein. Der Agent
+will nun einen Befehl ausführen, und opencode fragt Sie vorher. Lesen
+Sie den Befehl, bevor Sie zustimmen: Das Modell hat ihn selbst
+geschrieben. Lehnen Sie bei einer der Zahlen ab und sehen Sie zu, was
+der Agent dann tut.</p>
+</li>
+<li>
+<p><strong>Vergleichen.</strong> Halten Sie für beide Fassungen fest:</p>
+<ul>
+<li>Wer hat entschieden, ob die Zahl prim ist?</li>
+<li>Woran können Sie erkennen, ob gerechnet oder geschätzt wurde?</li>
+<li>Wie viele Schritte brauchte der Agent bis zur Antwort?</li>
+<li>Was könnte der Agent mit seinem Werkzeugkasten außerdem tun?</li>
+</ul>
+</li>
+<li>
+<p><strong>Ein eigenes Werkzeug entwerfen, auf Papier.</strong> Die Shell ist ein
+allgemeines Werkzeug: Wer sie hat, kann fast alles. Die Demo gibt ihren
+Agenten deshalb eigene, enge Werkzeuge, wie die Tabelle der
+Werkzeugkästen in der Vorlesung gezeigt hat. Entwerfen Sie ein solches
+Werkzeug, welches eine Zahl prüft: gerade, ungerade, Primzahl. Bauen
+müssen Sie es nicht, denn ein eigenes Werkzeug ist Code, in opencode
+wie in der Demo. Halten Sie Ihre Entscheidungen in Stichworten fest;
+es gibt mehrere vertretbare Lösungen:</p>
+<ul>
+<li><strong>Ein Werkzeug oder mehrere?</strong> Ein Werkzeug, welches zu einer Zahl
+alle drei Eigenschaften nennt, oder je eines für gerade, ungerade und
+prim? Welcher Sammler der Demo bekäme dann was in seinen
+Werkzeugkasten, und was hieße das für den Grundsatz der Vorlesung,
+dass jeder Agent genau die Werkzeuge bekommt, die seine Aufgabe
+braucht?</li>
+<li><strong>Eine Zahl oder viele?</strong> Die Sammler für ungerade und gerade Zahlen
+verarbeiten alles Neue eines Durchlaufs auf einmal, der
+Primzahl-Agent eine Zahl je Durchlauf. Jeder Werkzeugaufruf ist eine
+weitere Anfrage an das Modell.</li>
+<li><strong>Was kommt zurück?</strong> Ja oder nein, die Zahl mit ihren Eigenschaften,
+oder gleich nur die Zahlen, welche der Sammler behalten soll? Was
+bleibt danach noch für das Modell zu tun?</li>
+<li><strong>Name und Beschreibung.</strong> Wie heißt das Werkzeug, und was muss in
+seiner Beschreibung stehen, damit das Modell es zur richtigen Zeit
+von selbst aufruft?</li>
+<li><strong>Die Ränder.</strong> Was gilt für 1, für 0, für negative Zahlen, für 2,5?</li>
+</ul>
+</li>
+<li>
+<p><strong>Festhalten.</strong> Legen Sie für die Agentendatei einen Commit an; er
+bleibt wie die übrigen lokal. Beenden Sie dazu opencode. Ihr Terminal
+steht seit Schritt 3 in <code>ue05/mmustermann/</code>; gehen Sie zuerst zurück in
+das Hauptverzeichnis Ihres Klons.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-63" id="rk-63-1" value="Terminal" checked><label for="rk-63-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-63" id="rk-63-2" value="Visual Studio Code"><label for="rk-63-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>cd ../..</span>
+<span class="eingabe"><span class="prompt">$ </span>git add ue05/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Primzahl-Agent für mmustermann anlegen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben <code>primzahl.md</code> klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+</li>
+</ol>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-56" id="rk-56-1" value="Fragen" checked><label for="rk-56-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-56" id="rk-56-2" value="Musterantworten"><label for="rk-56-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>In welcher Programmiersprache haben Sie Ihren Agenten geschrieben?</li>
+<li>Aus welchen zwei Teilen besteht Ihre Agentendatei, und wer liest
+welchen?</li>
+<li>Ohne Werkzeug antwortet der Agent trotzdem, und oft richtig. Warum
+belegt das nicht, dass er gerechnet hat?</li>
+<li>Was unterscheidet die Regel <code>effect: deny</code> von dem Satz „Benutze keine
+Shell“ im Prompt?</li>
+<li>Mit der Shell kann Ihr Agent rechnen. Was kann er damit außerdem, und
+was folgt daraus für den Werkzeugkasten eines Agenten?</li>
+<li>Mit Werkzeug braucht eine Antwort mehr Anfragen an das Modell als ohne.
+Warum?</li>
+<li>Für wen ist die Beschreibung eines Werkzeugs geschrieben, und was
+geschieht, wenn sie ungenau ist?</li>
+<li>Nach welchem Kriterium gehört eine Aufgabe in ein Werkzeug, und welche
+bleibt besser beim Modell?</li>
+<li>In Aufgabe 1 haben Sie einen Skill geschrieben, hier haben Sie einem
+Agenten ein Werkzeug gegeben. Beides erweitert einen Agenten. Worin
+liegt der Unterschied?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">In welcher Programmiersprache haben Sie Ihren Agenten geschrieben?</div>In keiner. Der Agent ist eine Textdatei in Markdown: Der Kopf nennt
+Einstellungen, der Prompt beschreibt die Aufgabe in normalem Deutsch.
+Programmiert ist erst das, womit er arbeitet: opencode selbst und die
+Werkzeuge. So sind auch die Agenten der Demo aus der Vorlesung gebaut.</li><li><div class="frage-wdh">Aus welchen zwei Teilen besteht Ihre Agentendatei, und wer liest
+welchen?</div>Aus dem Kopf (Frontmatter) und dem Prompt. Den Kopf liest opencode: Es
+entnimmt ihm, wie der Agent heißt, wie er wählbar ist und welche
+Werkzeuge er bekommt. Den Prompt liest das Modell, und zwar bei jeder
+Anfrage als seine Anweisung.</li><li><div class="frage-wdh">Ohne Werkzeug antwortet der Agent trotzdem, und oft richtig. Warum
+belegt das nicht, dass er gerechnet hat?</div>Das Modell erzeugt die Antwort, die am plausibelsten klingt, und bei
+bekannten Zahlen ist das meist die richtige. Der Antwort ist nicht
+anzusehen, wie sie zustande kam. Von den fünf Zahlen sind nur 97 und
+2147483647 prim; 91 = 7 · 13, 8633 = 89 · 97 und
+10967535067 = 104723 · 104729. Mit Werkzeug stehen Befehl und Ergebnis
+in der Sitzung, die Antwort lässt sich nachprüfen.</li><li><div class="frage-wdh">Was unterscheidet die Regel <code>effect: deny</code> von dem Satz „Benutze keine
+Shell“ im Prompt?</div>Die Regel setzt opencode durch: Ein verweigertes Werkzeug bietet es dem
+Modell gar nicht erst an, oder es lehnt den Aufruf ab, wie es in
+Schritt 3 beim Werkzeug <code>skill</code> geschehen kann. In beiden Fällen kommt der Aufruf
+nicht zustande, was immer das Modell will. Der Satz im Prompt ist eine
+Anweisung an das Modell, die es befolgen oder übergehen kann. Was nicht
+geschehen darf, gehört in den Werkzeugkasten, nicht in den Prompt.</li><li><div class="frage-wdh">Mit der Shell kann Ihr Agent rechnen. Was kann er damit außerdem, und
+was folgt daraus für den Werkzeugkasten eines Agenten?</div>Alles, was sich als Befehl schreiben lässt: Dateien löschen, Programme
+starten, ins Netz gehen. Ein allgemeines Werkzeug gibt dem Agenten mehr,
+als seine Aufgabe braucht. Deshalb fragt opencode hier nach (<code>ask</code>), und
+deshalb gibt die Demo ihren Agenten statt der Shell eigene Werkzeuge,
+welche genau einen Handgriff erledigen.</li><li><div class="frage-wdh">Mit Werkzeug braucht eine Antwort mehr Anfragen an das Modell als ohne.
+Warum?</div>Das Modell führt nichts selbst aus. In der ersten Anfrage antwortet es
+mit dem Wunsch, ein Werkzeug zu benutzen; opencode führt den Befehl aus
+und schickt das Ergebnis in einer weiteren Anfrage zurück. Erst darauf
+folgt die Antwort an Sie. Jeder Werkzeugaufruf ist somit mindestens eine
+Anfrage mehr.</li><li><div class="frage-wdh">Für wen ist die Beschreibung eines Werkzeugs geschrieben, und was
+geschieht, wenn sie ungenau ist?</div>Für das Modell, nicht für Menschen. An ihr erkennt es, wozu das Werkzeug
+da ist, wann es passt und was zurückkommt. Ist sie ungenau, ruft das
+Modell das Werkzeug zur falschen Zeit, mit falschen Angaben oder gar
+nicht auf, oder es erledigt selbst, was das Werkzeug schon tut.</li><li><div class="frage-wdh">Nach welchem Kriterium gehört eine Aufgabe in ein Werkzeug, und welche
+bleibt besser beim Modell?</div>Hat eine Aufgabe genau eine richtige Antwort, die sich nach festen
+Regeln berechnen lässt, gehört sie in Code: Er rechnet fehlerfrei,
+schnell und ohne Anfrage an ein Modell. Beim Modell bleibt, was Sprache,
+Urteil und Unschärfe verlangt, etwa eine E-Mail als Beschwerde oder
+Bestellung einzuordnen.</li><li><div class="frage-wdh">In Aufgabe 1 haben Sie einen Skill geschrieben, hier haben Sie einem
+Agenten ein Werkzeug gegeben. Beides erweitert einen Agenten. Worin
+liegt der Unterschied?</div>Ein Skill ist Text: Wissen und Vorgehen, welche in den Kontext kommen,
+wenn die Aufgabe passt; die Arbeit macht weiterhin das Modell. Ein
+Werkzeug ist Code, der außerhalb des Modells läuft; das Modell sieht nur
+Name, Beschreibung, Parameter und das Ergebnis. Der Skill ändert, was
+der Agent weiß, das Werkzeug, was er kann.</li></ul></div></div>
+</aside>
+<h2 id="zu-hause-vertiefen">Zu Hause vertiefen</h2>
+<p class="angabe">Zu Hause, nach Belieben</p>
+<ul>
+<li><strong>Den Skill ausbauen.</strong> Das Corporate Design der THM regelt mehr als
+Farben, u.a. Schrift und Logo (<a href="https://go.thm.de/cd">https://go.thm.de/cd</a>). Wächst der Skill,
+lagern Sie Einzelheiten in Dateien unter <code>references/</code> aus und lassen
+die <code>SKILL.md</code> darauf verweisen; so bleibt sie kurz. Passt zu Aufgabe 1.</li>
+<li><strong>Die Spezifikation und die Dokumentation der Agenten lesen:</strong>
+<a href="https://agentskills.io/specification">Agent Skills</a>,
+<a href="https://opencode.ai/v2/docs/skills/">opencode</a>,
+<a href="https://code.claude.com/docs/en/skills">Claude Code</a>,
+<a href="https://developers.openai.com/codex/skills">Codex</a> und
+<a href="https://docs.github.com/en/copilot/concepts/agents/about-agent-skills">GitHub Copilot</a>.
+Dort steht auch, was ein Skill über die <code>SKILL.md</code> hinaus mitbringen
+kann. Passt zu „Skills in Kürze“.</li>
+<li><strong>Nachlesen, was der Kopf einer Agentendatei noch regeln kann:</strong> die
+Dokumentation von opencode zu
+<a href="https://opencode.ai/docs/agents/">Agenten</a> und
+<a href="https://opencode.ai/docs/permissions/">Berechtigungen</a>, u.a. ein
+eigenes Modell je Agent und Regeln für einzelne Dateien oder Befehle.
+Passt zu Aufgabe 3.</li>
+<li><strong>The Counting Agents ansehen.</strong> Die Demo aus der Vorlesung liegt im
+Repository <a href="https://github.com/carstenlucke/schnupper">https://github.com/carstenlucke/schnupper</a> unter
+<code>the-counting-agents/</code>. Ihre fünf Agenten sind Markdown-Dateien wie
+Ihrer (<code>agents/</code>); <code>docs/pi-custom-tools_de.md</code> beschreibt, wie ihre
+Werkzeuge gebaut sind und wie man eines ergänzt — dort ließe sich Ihr
+Entwurf aus Aufgabe 3 umsetzen. Zum Lesen brauchen Sie nichts weiter.
+Zum Starten braucht die Demo die pi CLI, einen anderen Coding Agent als
+opencode; <code>readme_de.md</code> beschreibt die Einrichtung. Passt zu Aufgabe 3.</li>
+</ul>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

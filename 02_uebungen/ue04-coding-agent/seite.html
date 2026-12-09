@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übung 4 — Einen Coding Agent einrichten — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Übung</div>
+    <h1>Übung 4 — Einen Coding Agent einrichten</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<p>Softwaretechnik · THM, Campus Friedberg, Fachbereich MND · Prof. Dr. Carsten Lucke</p>
+<!-- Der Name des Übungsrepositorys steht hier und im Abschnitt „Ausweg
+     unter Windows: WSL“ (Schritt 5). Ändert er sich, an beiden Stellen
+     anpassen. -->
+<p><strong>Übungsrepository:</strong> <code>https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen</code> <a class="extern" href="https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen" target="_blank" rel="noopener" title="In neuem Fenster öffnen">↗</a></p>
+<p class="nur-github"><em>Diese Datei ist die Quelle des Übungsblatts. Die
+animierte Abbildung erscheint nur in der veröffentlichten Fassung auf der
+Seite der Veranstaltung.</em></p>
+<h2 id="worum-es-geht">Worum es geht</h2>
+<p>Ein Coding Agent ist ein Programm, welches ein Sprachmodell nicht nur
+antworten, sondern auch handeln lässt: Er liest Dateien, führt Befehle aus und
+ändert Dateien in Ihrem Projekt. In der Übung 5 arbeiten Sie mit einem solchen
+Agenten an Ihren Anforderungen aus Übung 3. Damit diese Übung nicht mit der
+Installation beginnt, richten Sie den Agenten jetzt ein und setzen ihn einmal
+in Ihrem lokalen Repository ein.</p>
+<p>Als Werkzeug beschreibt das Blatt <strong>opencode</strong>; wer schon mit einem anderen
+Agenten arbeitet, darf bei ihm bleiben (siehe den Kasten in Aufgabe 0).
+Den Zugang zu einem Sprachmodell
+bringen Sie selbst mit; welche Zugänge in Frage kommen, steht in
+<a href="#aufgabe-0--einrichten">Aufgabe 0</a>. Am Ende liegen in Ihrem Verzeichnis im
+Übungsrepository zwei Dateien, welche Sie als Pull Request einreichen.</p>
+<p>Sie beginnen in der Übung. Was dort nicht fertig wird, bearbeiten Sie zu
+Hause bis zur Frist im Moodle-Kurs. Alle Aufgaben bearbeiten Sie allein.</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p><strong>Bonuspunkt.</strong> Für diese Übung gibt es <strong>1 Bonuspunkt</strong> (1 Prozentpunkt
+auf das Klausurergebnis). Diesen erhält nur, wer <strong>bis zur Frist im
+Moodle-Kurs</strong> selbst einen Pull Request mit Inhalten gestellt hat; wie,
+steht in <a href="#aufgabe-3--einreichen">Aufgabe 3</a>. Läuft opencode bei Ihnen
+nicht, reichen Sie trotzdem ein und beschreiben, woran es scheitert; wie,
+steht am Ende von <a href="#4-pr%C3%BCfen">Aufgabe 0</a>.</p>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Inhalt</th>
+<th>Wie</th>
+<th>Zeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#aufgabe-0--einrichten">Aufgabe 0</a></td>
+<td>Modellzugang wählen, opencode installieren und anmelden</td>
+<td>Rechner</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-1--auf-den-neuen-stand-kommen">Aufgabe 1</a></td>
+<td>Auf den neuen Stand kommen, Branch und Verzeichnis anlegen</td>
+<td>Rechner und Browser</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-2--erster-kontakt-im-eigenen-repository">Aufgabe 2</a></td>
+<td>Den Agenten im eigenen Repository fragen, was dort liegt, und die Sitzung exportieren</td>
+<td>Rechner</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-3--einreichen">Aufgabe 3</a></td>
+<td>Transkript durchsehen, Ergebnis einreichen</td>
+<td>Rechner und Browser</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#wenn-es-nicht-l%C3%A4uft">Wenn es nicht läuft</a></td>
+<td>Häufige Fehler und der Ausweg über WSL</td>
+<td>nach Bedarf</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Jede Aufgabe schließt mit Kontrollfragen. Diese dienen der Selbstkontrolle:
+Wer sie beantworten kann, ohne nachzusehen, hat verstanden, worauf es in der
+Aufgabe ankam.</p>
+<p>Wie ein Coding Agent arbeitet, d.h. wie Sprachmodell, Werkzeuge und Kontext
+zusammenspielen, behandelt erst der Exkurs zu KI-Agenten in der nächsten
+Vorlesung. Diese Übung setzt davon nichts voraus; Sie richten das Werkzeug
+ein und sehen ihm einmal bei der Arbeit zu.</p>
+<h2 id="aufgabe-0--einrichten">Aufgabe 0 — Einrichten</h2>
+<p class="angabe">Auf Ihrem Rechner, 30 Minuten</p>
+<p>opencode läuft im Terminal. Unter macOS und Linux arbeiten Sie im Terminal
+von VS Code, unter Windows ebenfalls, und zwar nativ — Git für Windows,
+VS Code und Ihr Klon aus Übung 1 bleiben, wie sie sind. Gelingt die
+Einrichtung unter Windows nicht, gibt es mit
+<a href="#ausweg-unter-windows-wsl">WSL</a> einen Ausweg.</p>
+<p>Das Blatt geht durchweg vom Terminal in VS Code aus, weil Sie dort Terminal
+und Dateien nebeneinander sehen. Sie dürfen jedoch jedes Terminal Ihrer Wahl
+verwenden, etwa „Terminal“ unter macOS oder „Windows Terminal“; wichtig ist
+nur, dass Sie opencode in Aufgabe 2 im Wurzelverzeichnis Ihres Repositorys
+starten.</p>
+<h3 id="1-modellzugang-wählen">1. Modellzugang wählen</h3>
+<p>opencode ist das Werkzeug; das Sprachmodell, mit dem es arbeitet, kommt von
+einem Anbieter. Wählen Sie einen der folgenden Zugänge.</p>
+<ul>
+<li><strong>GitHub Copilot über das Student Developer Pack.</strong> Für Studierende
+kostenlos, aber im Umfang begrenzt; aufwendige Modelle verbrauchen das
+Kontingent schneller. Wie Sie das Pack beantragen, steht im
+<a href="https://carstenlucke.github.io/thm_wk-1208_softwaretechnik/ue01-git-github/#1-konto-bei-github-anlegen">Übungsblatt 1</a>
+unter „GitHub Education“. Die Prüfung dauert einige Tage — beantragen Sie
+es daher jetzt und nehmen Sie bis zur Freischaltung den Übergang über
+OpenCode Zen. Copilot ist hier der Modellzugang für opencode; dass es
+auch selbst ein Agent ist, steht im Kasten unten.</li>
+<li><strong>Ein vorhandenes Abo</strong>, etwa ChatGPT Plus. Die Nutzung in opencode zählt
+dann auf das Kontingent Ihres Abos; zusätzliche Kosten entstehen nicht.</li>
+<li><strong>Übergang ohne Abo: die kostenlosen Modelle von OpenCode Zen.</strong> Sie
+stehen in opencode ohne Anmeldung bereit. Was dabei zu beachten ist,
+steht im Kasten unten. Ein Modellzugang fehlt damit niemandem.</li>
+</ul>
+<p>Ein <strong>Claude-Abo</strong> (Pro oder Max) lässt sich in opencode nicht verwenden,
+obwohl opencode die Modelle von Anthropic kennt: Anthropic untersagt, das
+Abo in fremden Werkzeugen zu verwenden. Es bliebe nur ein API-Schlüssel, und
+dann kostet jede Anfrage Geld.</p>
+<aside class="info"><p class="info-kopf">Hinweis</p>
+<p><strong>Sie arbeiten schon mit einem anderen Coding Agent?</strong> Das Blatt
+beschreibt durchweg opencode, schreibt es aber nicht vor. Sie dürfen in
+dieser und den nachfolgenden Übungen mit jedem Agenten arbeiten, ob im
+Terminal wie Claude Code, Codex oder die Copilot CLI, als Erweiterung in
+VS Code oder in einer Desktop-App, sofern er in Ihrem Klon des
+Übungsrepositorys arbeitet; in VS Code heißt das, Sie haben den Klon als
+Ordner geöffnet. Auch <strong>GitHub Copilot</strong> ist nicht nur ein Modellzugang:
+In der Chat-Ansicht von VS Code bringt es mit dem Modus <strong>Agent</strong> einen
+eigenen Agenten mit. Folgen Sie den Aufgaben sinngemäß: In Aufgabe 2
+stellen Sie dieselbe Frage im Wurzelverzeichnis und sichern die Sitzung
+als <code>sitzung.md</code>. Viele Agenten haben dafür einen Befehl, in Claude Code
+und Codex etwa <code>/export</code>; meist legt er die Sitzung in die
+Zwischenablage oder schreibt sie direkt in eine Datei. Gibt es keinen,
+sichern Sie sie so, wie Ihr Werkzeug es erlaubt. In <code>einrichtung.md</code> tragen Sie unter
+„Werkzeug“ ein, womit Sie arbeiten. Wer ein <strong>ChatGPT-Abo</strong> oder
+<strong>GitHub Copilot</strong> hat, sollte die Gelegenheit trotzdem nutzen und
+opencode einrichten: Es läuft mit demselben Zugang, und Sie lernen neben
+Codex bzw. Copilot einen zweiten Agenten kennen. Mit einem <strong>Claude-Abo</strong>
+geht das nicht; dort bleiben Sie bei Claude Code.</p>
+</aside>
+<aside class="info"><p class="info-kopf">Hinweis</p>
+<p><strong>OpenCode Zen als Übergang.</strong> Zen ist der Modelldienst der Leute hinter
+opencode. Einige Modelle sind dort kostenlos, jedoch nur auf Zeit; welche
+es sind, wechselt. Im Oktober 2026 waren es u.a. <em>GLM-5.3-Flash Free</em> und
+<em>DeepSeek V4.1 Flash Free</em>, deren Anbieter Ihre Eingaben weder speichern
+noch zum Training verwenden. Bei anderen kostenlosen Modellen, etwa <em>Big
+Pickle</em> oder <em>MiMo-V2.6-Flash Free</em>, dürfen die Daten während der
+kostenlosen Zeit zur Verbesserung des Modells verwendet werden. Welche
+Regel für welches Modell gilt, steht in der
+<a href="https://opencode.ai/v2/docs/console/models">Liste der Modelle</a> im
+Abschnitt „Privacy“.</p>
+</aside>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p><strong>Was im Prompt steht, geht an den Anbieter.</strong> Das gilt für alles, was Sie
+eintippen, und ebenso für alles, was der Agent liest — Dateien,
+Ausgaben von Befehlen, die Historie des Repositorys. Geben Sie ihm daher
+nichts, was Sie nicht auch dem Anbieter geben würden: keine Passwörter,
+keine Zugangsdaten und keine personenbezogenen Daten anderer. Ob der
+Anbieter Ihre Eingaben speichert oder zum Training verwendet, regeln
+seine Bedingungen und bei manchen Abos Ihre Einstellungen dort.</p>
+</aside>
+<h3 id="2-opencode-installieren">2. opencode installieren</h3>
+<p>Diese Übung setzt <strong>opencode 2</strong> voraus. Von opencode gibt es derzeit zwei
+Versionen nebeneinander; beide heißen im Terminal <code>opencode</code> und lassen
+sich nicht zugleich installieren. Die Anleitung unter
+<a href="https://opencode.ai/docs">https://opencode.ai/docs</a> installiert opencode 1. Nehmen Sie daher die
+folgenden Befehle bzw. die Anleitung unter <a href="https://opencode.ai/v2/docs">https://opencode.ai/v2/docs</a>.</p>
+<ul>
+<li>
+<p><strong>macOS und Linux:</strong> im Terminal von VS Code</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>curl -fsSL https://opencode.ai/v2/install | bash</span></code></pre>
+<p>Wer unter macOS Homebrew verwendet, kann stattdessen
+<code>brew install anomalyco/tap/opencode-v2</code> eingeben. Wer nicht weiß, was
+Homebrew ist, hat es aller Wahrscheinlichkeit nach nicht installiert —
+dann nehmen Sie einfach den Befehl darüber und vergessen diesen Satz.</p>
+</li>
+<li>
+<p><strong>Windows:</strong> opencode wird hier über npm installiert, die Paketverwaltung
+von Node.js. Laden Sie zuerst Node.js in der Fassung „LTS“ von
+<a href="https://nodejs.org">https://nodejs.org</a> und installieren Sie es mit den vorgeschlagenen
+Einstellungen. Starten Sie VS Code danach neu und geben Sie im Terminal
+von VS Code ein:</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>npm install -g @opencode/cli</span></code></pre>
+</li>
+</ul>
+<p>Öffnen Sie danach ein neues Terminal (<strong>Terminal → New Terminal</strong>), damit es
+den Befehl <code>opencode</code> findet.</p>
+<h3 id="3-anmelden">3. Anmelden</h3>
+<p>Mit der Anmeldung verbinden Sie opencode mit Ihrem Modellzugang. Wer bis
+auf Weiteres die kostenlosen Modelle von Zen verwendet, überspringt diesen
+Schritt.</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>opencode auth login</span></code></pre>
+<p>opencode zeigt eine Liste der Anbieter; wählen Sie Ihren mit den Pfeiltasten
+und bestätigen Sie mit der Eingabetaste.</p>
+<ul>
+<li><strong>GitHub Copilot:</strong> <strong>GitHub<wbr>.com</strong> wählen, nicht Enterprise. opencode
+zeigt einen Code; öffnen Sie <a href="https://github.com/login/device">https://github.com/login/device</a>, geben Sie
+den Code ein und erlauben Sie den Zugriff.</li>
+<li><strong>ChatGPT:</strong> <strong>OpenAI</strong> und danach <strong>Sign in with ChatGPT</strong> wählen. Im
+Browser melden Sie sich mit Ihrem ChatGPT-Konto an.</li>
+</ul>
+<p><code>opencode auth list</code> zeigt danach, womit opencode verbunden ist. Dieselbe
+Anmeldung erreichen Sie in opencode selbst mit <code>/connect</code>.</p>
+<h3 id="4-prüfen">4. Prüfen</h3>
+<p>Prüfen Sie zuerst die Version. Die Nummer darf abweichen, sie muss jedoch
+mit 2 beginnen.</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>opencode --version</span>
+<span class="ausgabe">opencode v2.2.4</span></code></pre>
+<p>Starten Sie danach opencode und schicken Sie ihm einen ersten Prompt:</p>
+<ol>
+<li>
+<p>Geben Sie im Terminal <code>opencode</code> ein. opencode füllt das Terminal aus;
+unten steht das Eingabefeld.</p>
+</li>
+<li>
+<p>Geben Sie <code>/models</code> ein und wählen Sie ein Modell Ihres Zugangs. Die
+kostenlosen Modelle von Zen stehen unter <strong>OpenCode</strong>, rechts mit dem
+Vermerk „Free“. Fragt opencode danach mit <strong>Select variant</strong> nach einer
+Variante, schließen Sie die Auswahl mit <code>Esc</code>.</p>
+</li>
+<li>
+<p>Schreiben Sie in das Eingabefeld und schicken Sie es mit der Eingabetaste
+ab:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Sag Hallo und nenne dein Modell.</code></pre>
+<p>Die Antwort sollte nach wenigen Sekunden erscheinen. Festhalten müssen
+Sie sie nicht.</p>
+</li>
+<li>
+<p>Beenden Sie opencode mit <code>/exit</code>.</p>
+</li>
+</ol>
+<p>Erscheint statt der Antwort eine Fehlermeldung, hilft der Abschnitt
+<a href="#wenn-es-nicht-l%C3%A4uft">Wenn es nicht läuft</a> weiter.</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p><strong>Läuft opencode nicht, reichen Sie trotzdem ein — mit Beleg.</strong> Versuchen
+Sie zuerst, was unter <a href="#wenn-es-nicht-l%C3%A4uft">Wenn es nicht läuft</a> steht.
+Hilft das nicht, machen Sie mit Aufgabe 1 weiter, denn sie braucht kein
+opencode. Tragen Sie dort in <code>einrichtung.md</code> bei „Läuft der Agent?“
+<em>nein</em> oder <em>teilweise</em> ein und halten Sie unter „Wenn es nicht läuft“
+fest:</p>
+<ul>
+<li>an welchem Schritt es scheitert,</li>
+<li>den Befehl, der scheitert, samt seiner Ausgabe, <strong>wörtlich</strong> aus dem
+Terminal kopiert,</li>
+<li>was Sie aus „Wenn es nicht läuft“ bereits versucht haben.</li>
+</ul>
+<p>Aufgabe 2 lassen Sie aus; in Aufgabe 3 reichen Sie nur
+<code>einrichtung.md</code> ein. Mit Beleg erhalten Sie auch so den Bonuspunkt.</p>
+</aside>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-44" id="rk-44-1" value="Fragen" checked><label for="rk-44-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-44" id="rk-44-2" value="Musterantworten"><label for="rk-44-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Was prüft <code>opencode --version</code>, was prüft „Sag Hallo und nenne dein
+Modell.“ — und warum genügt das eine nicht ohne das andere?</li>
+<li>Warum lässt sich opencode mit Modellen ganz verschiedener Anbieter
+betreiben?</li>
+<li>Wer ein Claude-Abo hat, kann damit in opencode nicht arbeiten. Was spräche
+dagegen, stattdessen einen API-Schlüssel zu nehmen?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Was prüft <code>opencode --version</code>, was prüft „Sag Hallo und nenne dein
+Modell.“ — und warum genügt das eine nicht ohne das andere?</div><code>opencode --version</code> prüft, ob das Programm installiert ist, ob das
+Terminal es findet und ob es die richtige Version ist. Der Prompt prüft
+den ganzen Weg: Anmeldung, Verbindung zum Anbieter und Modell. Ein
+installiertes opencode ohne gültigen Modellzugang tut nichts; umgekehrt
+nützt der Zugang nichts, wenn das Terminal <code>opencode</code> nicht findet.</li><li><div class="frage-wdh">Warum lässt sich opencode mit Modellen ganz verschiedener Anbieter
+betreiben?</div>opencode ist nur das Werkzeug, welches dem Modell Dateien und Befehle
+zugänglich macht; das Modell selbst läuft beim Anbieter. Werkzeug und
+Modell sind getrennt, und opencode spricht mit vielen Anbietern. Daher
+kann das Blatt ein Werkzeug für alle beschreiben, gleich welchen Zugang
+sie mitbringen.</li><li><div class="frage-wdh">Wer ein Claude-Abo hat, kann damit in opencode nicht arbeiten. Was spräche
+dagegen, stattdessen einen API-Schlüssel zu nehmen?</div>Mit einem API-Schlüssel wird jede Anfrage einzeln abgerechnet. Ein Agent
+schickt bei einer einzigen Bitte oft viele Anfragen, denn jeder gelesene
+Dateiinhalt und jede Ausgabe eines Befehls geht mit. Die Kosten lassen
+sich so vorab kaum abschätzen; ein Abo oder ein kostenloses Kontingent
+begrenzt sie dagegen.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-1--auf-den-neuen-stand-kommen">Aufgabe 1 — Auf den neuen Stand kommen</h2>
+<p class="angabe">Rechner und Browser, 5 Minuten</p>
+<ol>
+<li>
+<p>Bringen Sie Ihren Fork und Ihren Rechner auf den neuen Stand, wie im
+Übungsblatt 1 unter
+<a href="https://carstenlucke.github.io/thm_wk-1208_softwaretechnik/ue01-git-github/#vor-der-n%C3%A4chsten-%C3%BCbung--auf-den-neuen-stand-kommen">Vor der nächsten Übung</a>
+beschrieben, d.h. <strong>Sync fork</strong> im Browser, danach lokal <code>git switch main</code>
+und <code>git pull</code>. Anschließend gibt es bei Ihnen das Verzeichnis <code>ue04/</code>
+und an der Wurzel die Datei <code>AGENTS.md</code>.</p>
+</li>
+<li>
+<p>Legen Sie für diese Übung einen eigenen Branch an. Ersetzen Sie dabei
+<code>mmustermann</code> hier und in allen weiteren Schritten durch Ihren
+GitHub-Benutzernamen in Kleinbuchstaben.</p>
+<!-- Übergang im Wintersemester 2026/27, solange Ü01–Ü03 noch mit
+     Kürzel eingereicht sind. Im nächsten Durchlauf entfernen. -->
+<aside class="info"><p class="info-kopf">Hinweis</p>
+<p>Bis Übung 3 trugen Ihre Dateien und Branches ein selbst gewähltes
+Kürzel. Ab dieser Übung nehmen Sie Ihren GitHub-Benutzernamen, denn
+manche Kürzel waren mehrfach vergeben. Ihre bisherigen Dateien bleiben,
+wie sie sind.</p>
+</aside>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-48" id="rk-48-1" value="Terminal" checked><label for="rk-48-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-48" id="rk-48-2" value="Visual Studio Code"><label for="rk-48-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git switch -c ue04-mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>unten links auf den Branchnamen klicken, <strong>Create new branch…</strong> wählen und <code>ue04-mmustermann</code> eingeben.</p></div></div></div>
+</li>
+<li>
+<p>Kopieren Sie das Verzeichnis <code>ue04/_vorlage</code> nach <code>ue04/mmustermann</code>. Die Vorlage
+selbst bleibt unverändert.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-49" id="rk-49-1" value="Terminal" checked><label for="rk-49-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-49" id="rk-49-2" value="Visual Studio Code"><label for="rk-49-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>cp -r ue04/_vorlage ue04/mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>im Explorer den Ordner <code>_vorlage</code> kopieren, in <code>ue04</code> einfügen (<strong>Copy</strong>, <strong>Paste</strong>) und die Kopie in <code>mmustermann</code> umbenennen (<strong>Rename…</strong>).</p></div></div></div>
+</li>
+</ol>
+<p>In <code>ue04/mmustermann/</code> liegt nun <code>einrichtung.md</code>. Füllen Sie dort gleich die
+Tabelle unter der Überschrift „Aufbau“ aus. In der ersten Zeile, „Läuft
+der Agent?“, steht <em>ja</em>, <em>teilweise</em> oder <em>nein</em>: <em>teilweise</em> heißt, dass
+opencode startet, aber ein Schritt danach scheitert, etwa die Anmeldung oder
+der Export. Bei <em>teilweise</em> und <em>nein</em> belegen Sie zudem unter der
+Überschrift „Wenn es nicht läuft“, woran es scheitert, wie am Ende von
+Aufgabe 0 beschrieben. Die zweite Datei,
+<code>sitzung.md</code>, entsteht erst in Aufgabe 2.</p>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfrage</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-45" id="rk-45-1" value="Frage" checked><label for="rk-45-1">Frage</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-45" id="rk-45-2" value="Musterantwort"><label for="rk-45-2">Musterantwort</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Warum legen Sie den Branch erst nach dem Abgleich an und nicht vorher?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Warum legen Sie den Branch erst nach dem Abgleich an und nicht vorher?</div>Ein neuer Branch beginnt dort, wo <code>main</code> gerade steht. Vor dem Abgleich
+fehlen dort <code>ue04/</code> und <code>AGENTS.md</code>; ein Branch von diesem Stand enthielte
+beides nicht, und die Vorlage ließe sich nicht kopieren.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-2--erster-kontakt-im-eigenen-repository">Aufgabe 2 — Erster Kontakt im eigenen Repository</h2>
+<p class="angabe">Auf Ihrem Rechner, 20 Minuten</p>
+<p>Läuft opencode bei Ihnen nicht, lassen Sie diese Aufgabe aus und machen Sie
+mit <a href="#aufgabe-3--einreichen">Aufgabe 3</a> weiter.</p>
+<p>Jetzt arbeitet der Agent zum ersten Mal in einem Projekt, und zwar in Ihrem
+lokalen Klon des Übungsrepositorys. Sie stellen ihm eine Frage, deren
+Antwort Sie selbst kennen; so lässt sich prüfen, ob er richtig liegt.</p>
+<ol>
+<li>
+<p>Öffnen Sie Ihren Klon in VS Code (<strong>File → Open Folder…</strong>) und öffnen Sie
+das Terminal (<strong>Terminal → New Terminal</strong>). Es startet im
+Wurzelverzeichnis des Repositorys.</p>
+</li>
+<li>
+<p>Starten Sie dort opencode und wählen Sie mit <code>/models</code> Ihr Modell.</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>opencode</span></code></pre>
+</li>
+<li>
+<p>Fragen Sie den Agenten:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Was liegt in diesem Repository, und welche Dateien stammen von mir?</code></pre>
+</li>
+<li>
+<p>Sehen Sie zu, wie der Agent vorgeht. Ehe er antwortet, führt er selbst
+Befehle aus, etwa <code>git log</code> und <code>git status</code>; opencode zeigt jeden davon
+samt Ausgabe an. Gefragt werden Sie dabei nicht.</p>
+</li>
+<li>
+<p><strong>Sitzung exportieren.</strong> Geben Sie <code>/export</code> ein und bestätigen Sie mit
+der Eingabetaste. Im Fenster <strong>Export session</strong> lassen Sie <strong>Markdown</strong>
+und die beiden Haken stehen, wählen <strong>Copy</strong> (mit der Maus oder mit
+<code>Tab</code>) und bestätigen. Die ganze Sitzung liegt nun in der
+Zwischenablage — Ihre Frage, die Befehle des Agenten samt Ausgabe und
+seine Antwort.</p>
+<aside class="info"><p class="info-kopf">Hinweis</p>
+<p><code>/export</code> gibt es nur in einer Sitzung, in der schon etwas geschehen
+ist. Haben Sie opencode gerade erst gestartet und noch nichts
+gefragt, erscheint der Befehl nicht in der Auswahl. Stellen Sie dann
+zuerst Ihre Frage.</p>
+</aside>
+</li>
+<li>
+<p>Beenden Sie opencode mit <code>/exit</code>.</p>
+</li>
+<li>
+<p>Legen Sie in <code>ue04/mmustermann/</code> die Datei <code>sitzung.md</code> an und fügen Sie die
+Sitzung dort ein.</p>
+<div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>im Explorer mit der rechten Maustaste auf den Ordner <code>mmustermann</code> klicken, <strong>New File…</strong> wählen, <code>sitzung.md</code> eingeben, dann mit <code>Strg+V</code> (auf dem Mac <code>Cmd+V</code>) einfügen und speichern.</p></div>
+</li>
+<li>
+<p><strong>Prüfen.</strong> Lesen Sie die Antwort des Agenten in <code>sitzung.md</code> und
+vergleichen Sie sie mit dem, was Sie selbst wissen: Ihr Steckbrief aus
+Übung 1, Ihre Verzeichnisse aus den Übungen 2 und 3, das neue Verzeichnis
+<code>ue04/mmustermann/</code>. Hat er alle Ihre Dateien gefunden, etwas Fremdes für Ihres
+gehalten oder etwas erfunden? Schreiben Sie das Ergebnis in zwei bis
+drei Sätzen in <code>einrichtung.md</code>, und zwar unter die Überschrift
+„Antwort des Agenten geprüft“. Die Überschrift steht bereits in der
+Datei; Sie ersetzen nur das „…“ darunter durch Ihren Text.</p>
+</li>
+</ol>
+<p>Bitten Sie den Agenten in dieser Übung um nichts weiter, insbesondere
+nicht darum, Dateien zu ändern; das ist Gegenstand der Übung 5. Auch
+<code>einrichtung.md</code> füllen Sie selbst aus.</p>
+<p>Wer <code>/export</code> jetzt einmal ausprobiert, hat es in Übung 5 leichter: Dort
+gehört das Transkript der Sitzung zur Einreichung.</p>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-46" id="rk-46-1" value="Fragen" checked><label for="rk-46-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-46" id="rk-46-2" value="Musterantworten"><label for="rk-46-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Der Agent kennt Sie nicht. Woran kann er erkennen, welche Dateien von
+Ihnen stammen?</li>
+<li>Warum starten Sie opencode im Wurzelverzeichnis Ihres Klons und nicht in
+irgendeinem Verzeichnis?</li>
+<li>Was hat der Anbieter des Modells durch diese eine Frage zu sehen
+bekommen?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Der Agent kennt Sie nicht. Woran kann er erkennen, welche Dateien von
+Ihnen stammen?</div>Allein aus dem, was im Repository steht. <code>git log</code> zeigt zu jedem Commit
+Autor und E-Mail-Adresse; stimmen diese mit Ihrer Git-Einrichtung
+(<code>git config user.name</code>) überein, stammt der Commit von Ihnen. Dazu
+kommen Branch- und Verzeichnisnamen mit Ihrem Benutzernamen, und
+<code>git status</code> zeigt <code>ue04/mmustermann/</code> als neu, d.h. als etwas, das bisher nur
+bei Ihnen liegt. Wer seine Commits mit anderem Namen angelegt hat, z.B.
+im Browser, wird womöglich nicht erkannt. Daher lohnt der Vergleich mit
+dem eigenen Wissen.</li><li><div class="frage-wdh">Warum starten Sie opencode im Wurzelverzeichnis Ihres Klons und nicht in
+irgendeinem Verzeichnis?</div>opencode arbeitet in dem Verzeichnis, in dem er gestartet wird: Dort
+liest er Dateien, dort führt er Befehle aus. Im Wurzelverzeichnis
+findet er das ganze Repository und liest beim Start die Datei
+<code>AGENTS.md</code>, welche ihm die Spielregeln des Übungsrepositorys nennt.
+Gestartet in einem anderen Verzeichnis, sähe er weder das eine noch das
+andere. Im Terminal von VS Code sehen Sie zudem die Dateien, welche der
+Agent nennt, daneben im Explorer.</li><li><div class="frage-wdh">Was hat der Anbieter des Modells durch diese eine Frage zu sehen
+bekommen?</div>Mehr als die Frage selbst: Die Ausgaben der Befehle gehen mit, d.h. bei
+<code>git log</code> Name und E-Mail-Adresse aller, die in das Repository
+eingereicht haben, dazu die Dateiliste und, was der Agent sonst gelesen
+hat, etwa <code>AGENTS.md</code> und <code>README.md</code>. Im öffentlichen Übungsrepository
+ist das unbedenklich; in einem Projekt mit vertraulichen Daten wäre es
+das nicht.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-3--einreichen">Aufgabe 3 — Einreichen</h2>
+<p class="angabe">Rechner und Browser, 15 Minuten</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p>Für diese Übung gibt es 1 Bonuspunkt. Diesen erhält nur, wer bis zur
+Frist im Moodle-Kurs selbst einen Pull Request mit Inhalten gestellt hat.</p>
+</aside>
+<p>Läuft opencode bei Ihnen nicht, gibt es keine <code>sitzung.md</code>. Sie reichen dann
+nur <code>einrichtung.md</code> ein und lassen die folgende Durchsicht aus.</p>
+<p>Das Transkript enthält mehr, als auf den ersten Blick zu sehen ist: die
+Ausgaben aller Befehle, welche der Agent ausgeführt hat. Darin stehen i.d.R.
+lokale Pfade mit dem Namen Ihres Kontos auf dem Rechner (<code>/Users/…</code>,
+<code>C:\Users\…</code>), oft auch dieser Name selbst, etwa in der Ausgabe von <code>ls</code>,
+und aus <code>git log</code> die Namen und E-Mail-Adressen aller, die eingereicht
+haben. Gehen Sie
+<code>sitzung.md</code> vor dem Commit daher durch:</p>
+<ol>
+<li>Suchen Sie in VS Code mit <strong>Edit → Replace</strong> nach dem Namen Ihres
+Kontos auf dem Rechner und ersetzen Sie ihn überall durch Ihren
+GitHub-Benutzernamen.</li>
+<li>Suchen Sie nach <code>@</code> und nach Ihrem Namen. Ersetzen Sie Namen und
+E-Mail-Adressen durch <code>…</code> oder löschen Sie die betreffenden Zeilen der
+Ausgabe.</li>
+<li>Lesen Sie die Datei einmal ganz. Was Sie nicht veröffentlichen möchten,
+löschen Sie; die Frage, die Befehle und die Antwort des Agenten müssen
+erkennbar bleiben.</li>
+</ol>
+<git-szene orte="original fork lokal" titel="Aufgabe 3: das Ergebnis einreichen">
+<script type="text/plain">
+original init main 1d1adde abf1145 d2f7a90 4e8b6a3 9c3e5f0 b27c4d8
+fork von original
+lokal clone fork
+lokal switch -c ue04-mmustermann
+= Nach Aufgabe 2: Der Branch `ue04-mmustermann` zeigt noch auf denselben Commit wie `main`. Ihre Dateien stehen im Arbeitsverzeichnis, sind jedoch noch nicht festgehalten.
+> $ git status
+> $ git commit -m "Einrichtung von opencode für mmustermann"
+lokal commit 5e0a9f3
+> $ git push -u origin ue04-mmustermann
+lokal push
+> Browser: Compare & pull request
+pr open ue04-mmustermann
+</script>
+<h3 id="1-nachsehen-was-sich-geändert-hat">1. Nachsehen, was sich geändert hat</h3>
+<p>Am Bild ändert sich nichts, denn <code>git status</code> zeigt nur, was sich seit dem
+letzten Commit geändert hat, d.h. das neue Verzeichnis <code>ue04/mmustermann/</code>.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-50" id="rk-50-1" value="Terminal" checked><label for="rk-50-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-50" id="rk-50-2" value="Visual Studio Code"><label for="rk-50-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git status</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>die Ansicht <strong>Source Control</strong> öffnen. Unter <strong>Changes</strong> stehen <code>einrichtung.md</code> und <code>sitzung.md</code>, ohne laufendes opencode nur <code>einrichtung.md</code>.</p></div></div></div>
+<p>Steht dort etwas anderes, etwa eine Datei, welche opencode angelegt hat,
+oder eine geänderte Datei aus <code>_vorlage</code>, nehmen Sie sie nicht in den
+Commit auf.</p>
+<h3 id="2-commit-anlegen">2. Commit anlegen</h3>
+<p>Der Commit entsteht lokal auf dem Branch <code>ue04-mmustermann</code>.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-51" id="rk-51-1" value="Terminal" checked><label for="rk-51-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-51" id="rk-51-2" value="Visual Studio Code"><label for="rk-51-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue04/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Einrichtung von opencode für mmustermann&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben Ihren Dateien klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+<h3 id="3-branch-übertragen">3. Branch übertragen</h3>
+<p>Der Push legt den Branch im Fork an und überträgt dabei den Commit.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-52" id="rk-52-1" value="Terminal" checked><label for="rk-52-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-52" id="rk-52-2" value="Visual Studio Code"><label for="rk-52-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git push -u origin ue04-mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf <strong>Publish Branch</strong> klicken.</p></div></div></div>
+<h3 id="4-pull-request-stellen">4. Pull Request stellen</h3>
+<p>Mit dem Pull Request bitten Sie darum, den Branch in <code>main</code> des
+Originalrepositorys zu übernehmen.</p>
+<ol>
+<li>Öffnen Sie Ihren Fork im Browser und klicken Sie auf <strong>Compare &amp; pull
+request</strong>.</li>
+<li>Prüfen Sie die Richtung: links das Originalrepository mit <code>main</code> (base),
+rechts Ihr Fork mit <code>ue04-mmustermann</code> (compare).</li>
+<li>Geben Sie als Titel <code>Übung 4: Einrichtung von mmustermann</code> an und klicken Sie
+auf <strong>Create pull request</strong>.</li>
+</ol>
+</git-szene>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfrage</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-47" id="rk-47-1" value="Frage" checked><label for="rk-47-1">Frage</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-47" id="rk-47-2" value="Musterantwort"><label for="rk-47-2">Musterantwort</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>In Ihrem Transkript steht <code>/Users/maxmustermann/softwaretechnik/…</code>.
+Warum gehört der Pfad nicht in den Pull Request, obwohl er nichts
+Geheimes zu enthalten scheint?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">In Ihrem Transkript steht <code>/Users/maxmustermann/softwaretechnik/…</code>.
+Warum gehört der Pfad nicht in den Pull Request, obwohl er nichts
+Geheimes zu enthalten scheint?</div>Das Übungsrepository ist öffentlich, und der Name des Kontos auf dem
+eigenen Rechner ist oft der Klarname. Mit dem Pfad stünde er im
+Repository, auch wenn Ihr GitHub-Benutzername ihn nicht verrät. Gleiches gilt
+später für alles, was ein Agent ausgibt und was Sie übernehmen: Was er
+schreibt, prüfen Sie, bevor es veröffentlicht wird.</li></ul></div></div>
+</aside>
+<h2 id="wenn-es-nicht-läuft">Wenn es nicht läuft</h2>
+<p class="angabe">Nach Bedarf</p>
+<h3 id="zeichensalat-im-terminal">Zeichensalat im Terminal</h3>
+<p>Zeigt das Terminal nach einem Absturz von opencode nur noch Zeichensalat,
+tippen Sie <code>reset</code> ein — blind, auch wenn Sie nicht sehen, was Sie tippen —
+und drücken Sie die Eingabetaste. Das stellt das Terminal unter macOS, Linux
+und WSL wieder her. In VS Code können Sie das Terminal auch schließen
+(Papierkorb-Symbol über dem Terminal) und ein neues öffnen.</p>
+<h3 id="opencode---version-zeigt-eine-1-vorn"><code>opencode --version</code> zeigt eine 1 vorn</h3>
+<p>Dann ist opencode 1 installiert, etwa über die Anleitung unter
+<a href="https://opencode.ai/docs">https://opencode.ai/docs</a> oder mit <code>npm install -g opencode-ai</code>. Entfernen
+Sie es mit <code>opencode uninstall</code> und installieren Sie opencode 2 wie in
+<a href="#2-opencode-installieren">Aufgabe 0</a> beschrieben.</p>
+<h3 id="windows-opencode-oder-npm-wird-nicht-gefunden-oder-nicht-ausgeführt">Windows: <code>opencode</code> oder <code>npm</code> wird nicht gefunden oder nicht ausgeführt</h3>
+<ul>
+<li>
+<p><strong>Nicht gefunden:</strong> VS Code neu starten. Ein Terminal, welches vor der
+Installation geöffnet war, kennt den neuen Befehl nicht.</p>
+</li>
+<li>
+<p><strong>„… kann nicht geladen werden, da die Ausführung von Skripts auf diesem
+System deaktiviert ist“:</strong> PowerShell lässt die Startskripte von npm nicht
+zu. Erlauben Sie sie für Ihr Konto und öffnen Sie danach ein neues
+Terminal:</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</span></code></pre>
+</li>
+</ul>
+<h3 id="die-anmeldung-scheitert">Die Anmeldung scheitert</h3>
+<ul>
+<li><strong>GitHub Copilot meldet, es gebe keinen Zugang:</strong> Das Student Developer
+Pack ist noch nicht freigeschaltet. Nehmen Sie bis dahin die kostenlosen
+Modelle von Zen.</li>
+<li><strong>Ein Modell antwortet nicht oder meldet ein Limit:</strong> Wählen Sie mit
+<code>/models</code> ein anderes. Die kostenlosen Modelle von Zen wechseln; ist eines
+verschwunden, nehmen Sie ein anderes aus der Liste.</li>
+</ul>
+<p>Hilft nichts davon, tragen Sie in <code>einrichtung.md</code> bei „Läuft der Agent?“
+<em>nein</em> oder <em>teilweise</em> ein und belegen Sie unter der Überschrift „Wenn es
+nicht läuft“, woran es scheitert: Schritt, Befehl samt Ausgabe (wörtlich)
+und was Sie bereits versucht haben. Reichen Sie trotzdem ein, wie am Ende
+von <a href="#4-pr%C3%BCfen">Aufgabe 0</a> beschrieben. Die Übung 5 beginnt mit der
+Fehlersuche für alle, bei denen es noch hakt; danach wird mit dem Agenten
+gearbeitet.</p>
+<h3 id="die-sitzung-landet-nicht-in-der-zwischenablage">Die Sitzung landet nicht in der Zwischenablage</h3>
+<p>Unter Linux braucht opencode dafür ein Hilfsprogramm (<code>xclip</code>, <code>xsel</code> oder
+<code>wl-clipboard</code>), und auch unter WSL kann die Zwischenablage fehlen. Wählen
+Sie im Fenster <strong>Export session</strong> dann <strong>Export</strong> statt <strong>Copy</strong>. opencode
+legt die Sitzung als Datei im Ordner für temporäre Dateien ab und nennt
+deren Pfad. Kopieren Sie die Datei von dort, und zwar mit dem Pfad, den
+opencode nennt:</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>cp /tmp/session-….md ue04/mmustermann/sitzung.md</span></code></pre>
+<h3 id="ausweg-unter-windows-wsl">Ausweg unter Windows: WSL</h3>
+<p>Läuft opencode unter Windows nativ nicht, bleibt das Windows-Subsystem für
+Linux (WSL). Dort arbeiten Sie in einem Ubuntu, das neben Windows läuft. Der
+Weg kostet mehr Zeit, denn Git und die Anmeldung bei GitHub richten Sie dort
+ein zweites Mal ein, und das Repository klonen Sie ein zweites Mal.</p>
+<ol>
+<li>
+<p><strong>WSL mit Ubuntu installieren</strong>, wie in der
+<a href="https://learn.microsoft.com/de-de/windows/wsl/install">Anleitung von Microsoft</a>
+beschrieben, i.d.R. mit <code>wsl --install</code> in einer PowerShell, welche Sie
+als Administrator öffnen. Starten Sie danach Windows neu und öffnen Sie
+<strong>Ubuntu</strong> aus dem Startmenü; alle weiteren Befehle geben Sie dort ein,
+nicht in PowerShell.</p>
+</li>
+<li>
+<p><strong>Git einrichten</strong> wie in Übung 1, mit demselben Namen und derselben
+Adresse:</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git config --global user.name &quot;Max Mustermann&quot;</span>
+<span class="eingabe"><span class="prompt">$ </span>git config --global user.email &quot;max@example.org&quot;</span></code></pre>
+</li>
+<li>
+<p><strong>Bei GitHub anmelden</strong> mit der GitHub CLI. GitHub nimmt für Git kein
+Passwort an; <code>gh</code> erledigt die Anmeldung über den Browser.</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>sudo apt update &amp;&amp; sudo apt install gh</span>
+<span class="eingabe"><span class="prompt">$ </span>gh auth login</span></code></pre>
+<p>Kennt <code>apt</code> das Paket nicht, hilft die
+<a href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md">Anleitung der GitHub CLI</a>.</p>
+<p>Wählen Sie <strong>GitHub<wbr>.com</strong>, <strong>HTTPS</strong> und <strong>Login with a web browser</strong>. Die
+Frage, ob Git Ihre GitHub-Anmeldung verwenden soll, beantworten Sie mit
+<strong>Yes</strong>. <code>gh auth status</code> zeigt danach <code>Logged in to github.com account …</code>.</p>
+</li>
+<li>
+<p><strong>opencode installieren</strong> wie unter macOS und Linux:</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>curl -fsSL https://opencode.ai/v2/install | bash</span></code></pre>
+</li>
+<li>
+<p><strong>Ihren Fork klonen</strong>, und zwar im Ubuntu, nicht unter <code>/mnt/c/…</code>:</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>cd ~</span>
+<span class="eingabe"><span class="prompt">$ </span>git clone https://github.com/&lt;ihr-konto&gt;/thm_wk-1208_softwaretechnik-uebungen.git</span>
+<span class="eingabe"><span class="prompt">$ </span>cd thm_wk-1208_softwaretechnik-uebungen</span>
+<span class="eingabe"><span class="prompt">$ </span>code .</span></code></pre>
+<p><code>code .</code> öffnet VS Code unter Windows mit dem Klon im Ubuntu; beim ersten
+Mal installiert es dazu die Erweiterung <strong>WSL</strong>. Das Terminal in VS Code
+ist dann das Terminal von Ubuntu.</p>
+</li>
+</ol>
+<p>Danach geht es mit <a href="#3-anmelden">Aufgabe 0, Schritt 3</a> weiter. Haben Sie
+Aufgabe 1 bereits unter Windows bearbeitet, legen Sie Branch und Verzeichnis
+im neuen Klon noch einmal an. Ihr Klon unter Windows bleibt, wie er ist;
+arbeiten Sie ab jetzt nur noch in einem der beiden.</p>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

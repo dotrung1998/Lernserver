@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V05 — Systemkonstruktion (Softwarearchitektur) — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Foliennotizen</div>
+    <h1>V05 — Systemkonstruktion (Softwarearchitektur)</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="./">Zu den Folien</a> · <a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<h2 id="folie-2"><a href="./#/2">Folie 2</a> — Darstellungskonventionen</h2>
+<p>Dies ist eine Foliennotiz — so sehen die Detailinformationen aus, auf die der Hinweis am Folienfuß verweist.</p>
+<p>Nicht jede Folie hat eine. Wo eine steht, enthält sie, was auf der Folie keinen Platz hat: Erläuterungen, Belege und Zahlen, Begriffserklärungen und Hinweise zur Einordnung.</p>
+<p>Die Notizen ersetzen weder die Vorlesung noch die Literatur. Sie sollen helfen, den Gedankengang einer Folie bei der Nachbereitung nachzuvollziehen.</p>
+
+<h2 id="folie-12"><a href="./#/12">Folie 12</a> — Software-Architektur</h2>
+<p>Siedersleben (2003) unterscheidet in der Innensicht fünf Perspektiven, arc42 (Hruschka und Starke, 2011) stellt drei Sichten in den Mittelpunkt (Kap. 5–7 des Templates). Sie decken sich zum Teil: Die Bausteinsicht entspricht weitgehend der Komponentensicht, die Verteilungssicht der physischen Sicht; die Laufzeitsicht heißt in beiden gleich. Für Betreiber- und Erstellungssicht kennt arc42 keine eigene Sicht — ihre Themen, etwa Betrieb und Build, gehören dort zu den querschnittlichen Konzepten (Kap. 8).</p>
+
+<h2 id="folie-13"><a href="./#/13">Folie 13</a> — Komponentensicht</h2>
+<p>Fachliche Komponenten bilden die Anwendung ab (etwa Kunden- oder Adressenverwaltung), technische Komponenten stellen allgemeine Dienste bereit (etwa Datenverwaltung oder Batchsteuerung). Für den Betrieb werden die Komponenten zu Installationseinheiten zusammengefasst, die als Prozesse — mit einem oder mehreren Threads — auf festgelegten Rechnern laufen.</p>
+<p>Die Verteilung im Bild ist ein angenommenes Beispiel: Auf dem Anwendungsserver läuft ein Prozess mit den fachlichen Komponenten und der Datenverwaltung, auf dem Batchserver ein Prozess mit der Batchsteuerung. Dieselbe technische Komponente kann dabei in mehreren Installationseinheiten vorkommen.</p>
+
+<h2 id="folie-16"><a href="./#/16">Folie 16</a> — Jede Komponente besitzt die folgenden 5 + 1 Merkmale:</h2>
+<p>Die Merkmale im Wortlaut nach Siedersleben (2004, S. 42 f.):</p>
+<ol>
+<li>Sie exportiert eine oder mehrere Schnittstellen, die im Sinne eines Vertrags garantiert sind. Dazu gehört insbesondere die genaue Semantik der Schnittstellen. Jede Komponente, die die Schnittstelle S exportiert, ist eine Implementierung von S.</li>
+<li>Sie importiert andere Schnittstellen. Der Import einer Schnittstelle bedeutet, dass die Komponente die Methoden dieser Schnittstelle benutzt. Sie ist erst lauffähig, wenn alle importierten Schnittstellen zur Verfügung stehen, und dies ist Aufgabe der Konfiguration. Die Formulierung »Komponente C importiert Schnittstelle S« lässt offen, wer S definiert.</li>
+<li>Sie versteckt die Implementierung und kann daher durch eine andere Komponente ersetzt werden, die dieselbe Schnittstelle exportiert.</li>
+<li>Sie eignet sich als Einheit der Wiederverwendung, denn sie kennt nicht die Umgebung, in der sie läuft, sondern macht darüber nur minimale Annahmen.</li>
+<li>Komponenten können andere Komponenten enthalten oder anders ausgedrückt: Man kann neue Komponenten aus vorhandenen Komponenten zusammensetzen (oder komponieren), und dies über beliebig viele Stufen.<br>
++1. Die Komponente ist neben der Schnittstelle die wesentliche Einheit des Entwurfs, der Implementierung und damit der Planung.</li>
+</ol>
+<p>Die Skizzen folgen der UML-Notation für Komponenten: Eine angebotene (exportierte) Schnittstelle wird als Kreis am Stiel gezeichnet („Lolli“), eine benötigte (importierte) als offener Halbkreis („Buchse“).</p>
+
+<h2 id="folie-17"><a href="./#/17">Folie 17</a> — Sichten nach Siedersleben</h2>
+<p>Siedersleben (2003, S. 90–91) unterscheidet in der Innensicht fünf Perspektiven, die sich gegenseitig beeinflussen:</p>
+<ol>
+<li>Komponentensicht: Jedes System besteht aus fachlichen und technischen Komponenten. Fachliche Komponenten erfüllen die Funktionen, um derentwillen das System gebaut wurde (Kundenverwaltung, Adressenverwaltung, Datumsmodul); technische Komponenten sind unabhängig von der Anwendung, aber entscheidend für Eigenschaften wie Performance und Robustheit (Datenverwaltung, Batchsteuerung). Bei jeder Komponente ist zu fragen: Was leistet sie genau? Wie kann man sie aufrufen? Welche Fehler werden bereits intern behandelt, welche sind vom Aufrufer abzufangen? Welchen technischen Restriktionen unterliegt die Nutzung?</li>
+<li>Betreibersicht: Wie kann man das System installieren und de-installieren? Lässt es sich auf einem Rechner mehrfach installieren und in mehreren, unterschiedlich parametrierten Instanzen betreiben? Wie verträgt es sich mit anderen Systemen? Wie wird es gestartet und angehalten? Was ist bei Zwischenfällen zu tun (Ausfall eines Rechners, einer Leitung, einer Software-Komponente)? Welche Datensicherungen gibt es, und wie spielt man sie im Notfall wieder ein? Dazu kommen profane, aber wichtige Fragen wie die nach der Menge des täglich bereitzuhaltenden Druckerpapiers.</li>
+<li>Erstellungssicht: die technischen Einheiten, aus denen das Laufzeitsystem erstellt wird — Programmquellen, statische und dynamische Bibliotheken, Skripte, Build-Files und ausführbare Programme — sowie die Verteilung der Software auf die vorgesehenen Rechner.</li>
+<li>Physische Sicht: die physischen Geräte, die das System exklusiv oder gemeinsam mit anderen Systemen nutzt — Rechner, Bildschirme, Drucker, Leitungen.</li>
+<li>Laufzeitsicht: Zur Laufzeit existiert das System als Menge von Prozessen (und ggf. Threads) und Dateien. Dialogprozesse reagieren auf Benutzereingaben, Batchprozesse übernehmen Aufgaben, die wegen ihrer Dauer nicht im Dialog laufen können. Die Prozesse kommunizieren auf unterschiedliche Weise miteinander und können sich gegenseitig starten und beenden. In größeren Systemen ist ihre Steuerung ein delikates Problem: Was muss passieren, wenn von 437 Prozessen die Nummer 189 abstürzt?</li>
+</ol>
+<p>Zusammen mit den sechs Elementen der Außensicht sind das elf Sichten, die nach Siedersleben die Architektur eines Systems nicht nur beschreiben, sondern sind. Die Softwarearchitektur als Disziplin befasst sich vor allem mit der Komponentensicht, weil die Aufteilung in fachliche und technische Komponenten die entscheidende Stellschraube für die Qualität ist; verantwortlich ist der Architekt aber für alle Sichten (S. 92).</p>
+<p>In arc42 finden sich die Themen wieder, nur anders geordnet: Die Komponentensicht entspricht weitgehend der Bausteinsicht, die physische Sicht der Verteilungssicht. Die Laufzeitsicht heißt gleich, zeigt in arc42 aber Abläufe zwischen Bausteinen an ausgewählten Szenarien statt einer Liste von Prozessen. Die Verteilung der Software auf die Rechner gehört in arc42 zur Verteilungssicht (Verteilungsartefakte), der Build zu den querschnittlichen Konzepten. Für die Betreibersicht gibt es keine eigene Sicht; Administration, Konfiguration, Hochverfügbarkeit und Desaster-Recovery stehen dort ebenfalls als Konzepte (Hruschka und Starke, 2011, S. 77–78, wo diese Konzepte noch in Kap. 9 „Technische Konzepte“ stehen; im aktuellen Template ist es Kap. 8 „Querschnittliche Konzepte“).</p>
+
+<h2 id="folie-18"><a href="./#/18">Folie 18</a> — Sichten nach arc42</h2>
+<p>Eine Sicht zeigt das System aus einer spezifischen Perspektive und abstrahiert von Details, die für diese Perspektive nicht von Bedeutung sind (Starke, 2015, S. 155). Wie beim Hausbau: Der wichtigste Plan zeigt den Grundriss mit Räumen, Türen und Fenstern; mit anderen Beteiligten braucht man andere Pläne, etwa für Heizungs- und Wasserleitungen oder die Elektrik (Hruschka und Starke, 2011, S. 29–30).</p>
+<p>arc42 empfiehlt für Software- und IT-Systeme drei Sichten, ausgehend von der Kontextabgrenzung:</p>
+<ul>
+<li>Kontextabgrenzung (Kap. 3): das System als Blackbox in der Vogelperspektive, mit den Schnittstellen zu Nachbarsystemen, den Interaktionen mit wichtigen Stakeholdern und den wesentlichen Teilen der umgebenden Infrastruktur. Sie entspricht dem Systemkontext aus der Spezifikation (V03) und ist zugleich Ebene 0 der Bausteinsicht.</li>
+<li>Bausteinsicht (Kap. 5): die statische Struktur — wie das System aus Einzelteilen konstruiert ist und welcher Baustein welche fachlichen und technischen Eigenschaften bereitstellt.</li>
+<li>Laufzeitsicht (Kap. 6): das Verhalten zur Laufzeit — wie die Bausteine miteinander und mit den Nachbarsystemen interagieren, wie wesentliche, beispielhafte Abläufe aussehen.</li>
+<li>Verteilungssicht (Kap. 7): welche Bausteine des Systems auf welchen Rechnern, an welchen Standorten oder in welchen Umgebungen ablaufen. Läuft das System nur auf einem einzelnen Rechner, kann sie entfallen.</li>
+</ul>
+<p>Für die Erstellung gibt es keine feste Reihenfolge: Manche Architekten denken lieber in statischen Strukturen und prüfen mit der Laufzeitsicht, andere beginnen mit Abläufen und leiten daraus Bausteine, Schnittstellen und Verteilung ab (Hruschka und Starke, 2011, S. 31). Weitere Sichten sind möglich, kosten aber Erstellungs- und Pflegeaufwand; die vier genannten decken die grundlegenden Aspekte in den meisten Fällen ab (Starke, 2015, S. 157).</p>
+<p>Die Idee der Architektursichten geht auf Kruchten (1995) zurück (Hruschka und Starke, 2011, S. 31).</p>
+
+<h2 id="folie-19"><a href="./#/19">Folie 19</a> — Bausteinsicht</h2>
+<p>Die Bausteinsicht zeigt die statische Struktur des Systems: seine Bestandteile — Subsysteme, Module, Pakete, Komponenten, Klassen —, allgemein Bausteine genannt. Alle Bausteine werden letztlich durch Quellcode realisiert, selbst geschrieben, generiert oder zugekauft. Sie ist die wichtigste Architektursicht, der zentrale „Bauplan“: Vor und während der Entwicklung gibt sie vor, welche Bausteine zu entwickeln oder zu kaufen sind, und hilft der Projektleitung bei der Planung; nach der Entwicklung zeigt sie ein genaues, aber abstrahiertes Bild aller Softwarebestandteile (Hruschka und Starke, 2011, S. 60).</p>
+<p>Sie beantwortet die Fragen (Starke, 2015, S. 163):</p>
+<ul>
+<li>Aus welchen Komponenten, Paketen, Klassen, Subsystemen oder Partitionen besteht das System?</li>
+<li>Welche Abhängigkeiten bestehen zwischen diesen Bausteinen? Welcher Baustein muss welche Schnittstellen implementieren?</li>
+<li>Welche Bausteine müssen implementiert, konfiguriert oder gekauft werden?</li>
+</ul>
+<p>Black- und Whitebox:</p>
+<ul>
+<li>Eine Blackbox ist nur durch ihre Verantwortlichkeit und ihre externen Schnittstellen beschrieben; ihr Innenleben bleibt verborgen (Geheimnisprinzip). Das sind genau die Fragen, die Siedersleben an jede Komponente stellt: Was leistet sie, wie ruft man sie auf, welche Fehler behandelt sie selbst?</li>
+<li>Eine Whitebox ist eine geöffnete Blackbox. Ihre Beschreibung umfasst ein Übersichtsdiagramm, die enthaltenen Bausteine (selbst wieder Blackboxes), deren Beziehungen und die Entwurfsentscheidungen, die zu dieser Struktur geführt haben (Starke, 2015, S. 166).</li>
+</ul>
+<p>Die Verfeinerung beginnt mit der Kontextabgrenzung als Ebene 0. Ebene 1 zeigt das Gesamtsystem als Whitebox, jede weitere Ebene öffnet ausgewählte Blackboxes der vorigen — nicht zwingend alle gleich tief. Im Dokument steht Ebene 1 in Abschnitt 5.1 (je Blackbox 5.1.1, 5.1.2 …), Ebene 2 in 5.2 usw. Hruschka und Starke nennen den Quellcode als letzte mögliche Verfeinerungsstufe und zählen auch Klassen zu den Bausteinen. Für die Architektur genügt es, bis zu den Komponenten zu verfeinern, und auch das nur dort, wo es nötig ist: Klassen liegen so nah am Quellcode, dass ihre Beschreibung mit jeder Änderung am Code nachgezogen werden müsste — was sie zeigen, steht im Code selbst.</p>
+<p>Notation: UML-Komponenten- und Paketdiagramme. Komponentensymbole eignen sich, wenn die ein- und ausgehenden Schnittstellen bekannt sind und beschrieben werden; Pakete, wenn sie noch offen sind (Hruschka und Starke, 2011, S. 62).</p>
+<p>Das Beispiel ist angenommen: ein Schadensystem einer Kfz-Versicherung wie in V03. Die Ports am Rand der Whitebox stehen für die Außenschnittstellen aus der Kontextabgrenzung — zur Sachbearbeitung (Dialog), zum Vertragssystem und zum Zahlungsverkehr. Die Datenhaltung ist eine technische Komponente, die übrigen sind fachlich. Die gestrichelten Pfeile sind Abhängigkeiten in der Notation der UML, beschriftet mit dem Stereotyp «use»: Der Baustein am Anfang des Pfeils benutzt den am Ende über dessen Schnittstelle und ist damit von ihm abhängig — ändert sich die Schnittstelle, ist er betroffen. Die Schadenverwaltung nutzt also die Deckungsprüfung, nicht umgekehrt.</p>
+
+<h2 id="folie-20"><a href="./#/20">Folie 20</a> — Laufzeitsicht</h2>
+<p>Die Laufzeitsicht zeigt, welche Bausteine zur Laufzeit wie zusammenwirken — untereinander und mit den Nachbarsystemen. Anders als die Bausteinsicht lässt sie sich nicht vollständig darstellen, weil es nahezu beliebig viele Ausprägungen dieser Zusammenarbeit gibt. Sie besteht deshalb aus Szenarien: konkreten, beispielhaften Abläufen (Hruschka und Starke, 2011, S. 66–67).</p>
+<p>Bewährte Arten von Szenarien:</p>
+<ul>
+<li>Wie bearbeitet das System die wichtigsten fachlichen und technischen Anwendungsfälle, im Erfolgs- und im Ausnahmefall? Meist genügen zwei bis drei.</li>
+<li>Wie arbeitet das System mit seiner Umwelt, insbesondere den Nachbarsystemen, zusammen, und mit welchen Protokollen?</li>
+<li>Wie wird das System gestartet?</li>
+<li>Wie werden Ausnahme- und Fehlersituationen behandelt?</li>
+<li>Welche Abläufe unterliegen einer Transaktionskontrolle?</li>
+</ul>
+<p>Die Dokumentation dynamischen Verhaltens ist aufwendig; Szenarien sollten deshalb sparsam gewählt werden. Aufnehmen sollte man aber jedes Szenario mit überraschenden Elementen, etwa ungewöhnlichen Abläufen oder den Folgen besonderer Entwurfsentscheidungen.</p>
+<p>Notation: UML-Sequenz-, Kommunikations- oder Aktivitätsdiagramme (Aktivitätsdiagramme nur mit Partitionen je Laufzeitkomponente). Oft reicht auch eine nummerierte Liste oder ein Auszug aus dem Quellcode. Jeder Baustein und jede Schnittstelle, die in einem Szenario vorkommen, muss es auch in der Bausteinsicht geben (Hruschka und Starke, 2011, S. 68–69).</p>
+<p>Neben Entwicklern und Managern hat die Laufzeitsicht auch Betreiber und Administratoren als Leser: Welche Bausteine laufen zur Laufzeit, wie werden sie gestartet, überwacht und beendet (Starke, 2015, S. 169–172)?</p>
+<p>Das Beispiel ist angenommen. Das Szenario „Schadenfall anlegen“ nutzt die Bausteine aus der Bausteinsicht; das Vertragssystem ist Nachbarsystem. Durchgezogene Pfeile mit gefüllter Spitze sind Aufrufe, gestrichelte mit offener Spitze Antworten.</p>
+
+<h2 id="folie-21"><a href="./#/21">Folie 21</a> — Verteilungssicht</h2>
+<p>Die Verteilungssicht (auch Infrastruktursicht) beschreibt die Ausführungsumgebungen des Systems und die Bausteine, die darin ablaufen (Hruschka und Starke, 2011, S. 70). Sie verfolgt zwei Absichten (Starke, 2015, S. 172):</p>
+<ol>
+<li>die technische Ablaufumgebung abzubilden — Prozessoren, Speicher, Netzwerke, Router und Firewalls,</li>
+<li>die Softwarebausteine auf diese Hardware abzubilden (Deployment, Verteilung, Installation).</li>
+</ol>
+<p>Der Kern ist die zweite Absicht: Die Verteilungssicht verortet die Bausteine — die Komponenten aus der Bausteinsicht — auf der Infrastruktur, in die das System ausgeliefert wird. Rechner und Leitungen allein ergeben noch keine Verteilungssicht, sondern einen Netzplan.</p>
+<p>Ihre Elemente (Starke, 2015, S. 173):</p>
+<ul>
+<li>Knoten: echte oder virtuelle Rechner, Prozessoren, aber auch sonstige Hardware wie Firewalls, Router oder Speicher.</li>
+<li>Laufzeitelemente bzw. Verteilungsartefakte: Instanzen von Bausteinen, die auf den Knoten installiert werden und dort laufen. Bausteine lassen sich beliebig zu Artefakten zusammenstellen, etwa zu Archivdateien; welche Bausteine in welchem Artefakt stecken, gehört in die Dokumentation, oft als Tabelle.</li>
+<li>Kanäle: Verbindungen zwischen Knoten (physisch) oder zwischen Laufzeitelementen (logisch). Logische Kanäle werden immer über physische realisiert; Entwickler interessieren sich meist für die logischen, Betreiber und Manager für die physischen.</li>
+</ul>
+<p>Gegliedert wird nach Umgebungen, etwa Entwicklung, Test und Produktion; sie unterscheiden sich in Hard- und Software wie in der Zuordnung der Bausteine. Die Sicht kann Leistungsdaten und Mengengerüste aufnehmen (Speichergrößen, Anzahl der Rechner); überlagert mit den Datenvolumina zeigt sie mögliche Engpässe. Läuft ein System nur auf einem einzelnen Rechner, bringt sie kaum Erkenntnisgewinn und kann entfallen.</p>
+<p>Notation: UML-Verteilungsdiagramm (deployment diagram) — Knoten als Quader, darin Ausführungsumgebungen und Artefakte.</p>
+<p>Das Beispiel ist angenommen. Die Arbeitsplätze brauchen nur einen Webbrowser; installiert wird allein auf den beiden Anwendungsservern und dem Datenbankserver. Die Bausteine im Artefakt schaden-app.jar sind die aus der Bausteinsicht.</p>
+
+<h2 id="folie-24"><a href="./#/24">Folie 24</a> — Prinzipien des Architekturentwurfs</h2>
+<p>Von den neun Prinzipien nach Starke (2015, S. 65ff.) wird in der Vorlesung nur eines exemplarisch vertieft: die Trennung von Verantwortlichkeiten (separation of concerns). Die übrigen acht sind Gegenstand von Selbststudium und Übung; Starke beschreibt sie im selben Kapitel.</p>
+
+<h2 id="folie-25"><a href="./#/25">Folie 25</a> — Architekturprinzip: Trennung von Verantwortlichkeiten</h2>
+<p>Siedersleben (2003, S. 95) im Wortlaut: „Der Albtraum des Programmierers sind Returncodes verschiedener technischer APIs (ist die Datenbank verfügbar?) vermischt mit Anwendungsproblemen (kann die Buchung noch storniert werden?), und all dies innerhalb weniger Programmzeilen.“</p>
+<p>API steht für application programming interface, die Programmierschnittstelle einer Bibliothek oder eines Systems — hier etwa die Schnittstelle zur Datenbank, deren Aufrufe mit Fehlercodes antworten.</p>
+
+<h2 id="folie-26"><a href="./#/26">Folie 26</a> — Architekturprinzip: Trennung von Verantwortlichkeiten</h2>
+<p>Eigenes Beispiel am Schadensystem aus V03, angelehnt an das Zitat von Siedersleben (2003, S. 95) auf der Folie davor: Die Prüfung der Deckung (kann der Schaden reguliert werden?) und der Zugriff auf die Datenbank (ist sie verfügbar, liefert die Abfrage etwas?) stehen links in denselben wenigen Zeilen.</p>
+<p>Die Farben zeigen, womit sich der Code befasst: grau mit Technik (Verbindung, SQL, Fehlercodes der Datenbank), grün mit der Anwendung (gilt der Vertrag am Schadentag, deckt er diese Schadenart?). In zwei Zeilen steht beides nebeneinander — die Regel ist fachlich, liest ihre Daten aber direkt aus Spalten der Tabelle. Ändert sich das Tabellenschema, muss die fachliche Regel angefasst werden; ändert sich die Regel, steht man mitten im JDBC-Code.</p>
+<p>Rechts sind die Belange getrennt. Die Deckungsprüfung kennt nur fachliche Begriffe (Vertrag, Schaden, Schadenart) und holt den Vertrag über eine Schnittstelle (vertraege.finde), ohne zu wissen, wie und wo er gespeichert ist. Die Datenhaltung implementiert diese Schnittstelle und kümmert sich um Verbindung und SQL. Jede Komponente lässt sich in einem Satz ohne „und“ beschreiben — der Test nach Starke (2015, S. 67).</p>
+<p>Genau genommen ist die Methode, die hier aufgerufen wird — VertragMapper.zuVertrag(r) —, weder rein fachlich noch rein technisch: Sie übersetzt eine Tabellenzeile in einen fachlichen Vertrag. Siedersleben nennt solche Software R-Software (Repräsentation); sie ist die einzig akzeptable Art von AT und folgt nach den Folien zu den Kategorien.</p>
+<p>Die Kategorien 0, A, T, AT und R heißen bei Siedersleben Software-Kategorien. Den Vergleich mit Blutgruppen zieht er selbst, und er zielt auf die Regeln, nach denen sich Kategorien kombinieren: „Software-Kategorien ähneln den Blutgruppen: 0-Software kann ohne Einfluss auf die Kategorie zu A, T und AT hinzugefügt werden. Kombination von A mit A liefert A, T mit T liefert T und A mit T liefert AT.“ (Siedersleben 2003, S. 96) Wer also in eine A-Komponente auch nur eine Zeile T-Code schreibt, macht aus ihr AT-Software.</p>
+
+<h2 id="folie-28"><a href="./#/28">Folie 28</a> — Architekturprinzip: Trennung von Verantwortlichkeiten</h2>
+<p>Das Beispiel kennt weder einen Begriff der Anwendung (Schaden, Vertrag) noch einen der Technik (Datenbank, SQL, Netz). Die Liste hält Elemente beliebigen Typs E, das Zustandsmodell schaltet zwischen Zuständen Z bei Ereignissen E — welche Zustände das sind, legt erst der Verwender fest. Das Schadensystem könnte damit etwa den Status eines Schadenfalls (gemeldet, geprüft, reguliert) führen, ein Ticketsystem den Status eines Tickets.</p>
+<p>Gerade weil 0-Software nichts über ihren Einsatz weiß, lässt sie sich überall wiederverwenden; allein bringt sie aber keinen Nutzen.</p>
+<p>Die Schreibweise ist Pseudocode in Anlehnung an Java; die Auslassungen (…) stehen für die Implementierung.</p>
+
+<h2 id="folie-29"><a href="./#/29">Folie 29</a> — Architekturprinzip: Trennung von Verantwortlichkeiten</h2>
+<p>Die Deckungsprüfung aus dem Beispiel zur Trennung der Verantwortlichkeiten: Sie spricht nur in Begriffen der Anwendung (Schaden, Vertrag, Schadentag, Schadenart, gedeckt). Woher der Vertrag kommt — aus einer Datenbank, über einen Webservice, im Test aus dem Speicher —, weiß sie nicht; sie bekommt ihn übergeben.</p>
+<p>Deshalb lässt sie sich überall dort wiederverwenden, wo dieselbe Regel gebraucht wird, etwa auch in einem Kundenportal, in dem Versicherte vorab sehen, ob ein Schaden gedeckt wäre. Ob das Portal sie direkt einbindet, als JAR lädt oder per REST aufruft, ändert an der Deckungsprüfung selbst nichts: Bietet man sie als Dienst an, nimmt eine eigene Komponente die REST-Aufrufe entgegen und übersetzt sie in Aufrufe von pruefe(). Diese Komponente ist Technik bzw. Übersetzung (T bzw. R), die Deckungsprüfung bleibt A-Software.</p>
+<p>Siedersleben (2003) spricht hier vom „technischen Weg zur Wiederverwendung“; gemeint ist allein, wie die A-Software ausgeliefert und aufgerufen wird, nicht, dass sie selbst Technik enthielte.</p>
+<p>Die Schreibweise ist Pseudocode in Anlehnung an Java.</p>
+
+<h2 id="folie-30"><a href="./#/30">Folie 30</a> — Architekturprinzip: Trennung von Verantwortlichkeiten</h2>
+<p>Der SQL-Zugriff kennt nur Begriffe der Technik: Verbindung, Abfrage, Ergebnismenge, Datenbankfehler. Welche Tabellen es gibt und was darin steht, weiß er nicht — er liest Zeilen zu einer beliebigen Abfrage. Dass es Verträge und Schäden gibt, kommt in ihm nicht vor.</p>
+<p>Deshalb lässt er sich in jedem System wiederverwenden, das dieselbe Datenbanktechnik einsetzt, ob Schadensystem, Bibliothek oder Webshop. Er nimmt der Anwendung zugleich Arbeit ab, die sonst in jeder A-Komponente auftauchen würde: Verbindungen holen und zurückgeben, technische Fehler in eine einheitliche Ausnahme übersetzen.</p>
+<p>Die Schreibweise ist Pseudocode in Anlehnung an Java und JDBC.</p>
+
+<h2 id="folie-31"><a href="./#/31">Folie 31</a> — Architekturprinzip: Trennung von Verantwortlichkeiten</h2>
+<p>Das Beispiel ist die vermischte Deckungsprüfung aus dem Beispiel zur Trennung der Verantwortlichkeiten. In denselben Zeilen stehen Begriffe der Anwendung (Schaden, Schadentag, gedeckt) und der Technik (ResultSet, SELECT, Fehlercode der Datenbank), bis in die SQL-Abfrage hinein, in der Tabellen- und Spaltennamen fachliche Begriffe tragen.</p>
+<p>Daran sieht man, warum AT-Software schwer zu warten ist: Ändert sich die Regel zur Deckung, muss man den Code der Datenbankabfrage verstehen; ändert sich das Tabellenschema oder die Datenbanktechnik, muss man die fachliche Regel anfassen. Wiederverwenden lässt sich keins von beidem allein — wer die Regel in einem Kundenportal braucht, bekommt die Datenbankabfrage mit.</p>
+<p>Der Ausweg ist die Trennung in A-Software (Deckungsprüfung) und T-Software (SQL-Zugriff). Was dann noch beides kennen muss — die Übersetzung einer Tabellenzeile in einen Vertrag —, ist R-Software, die einzig akzeptable Art von AT.</p>
+<p>Die Schreibweise ist Pseudocode in Anlehnung an Java und JDBC.</p>
+
+<h2 id="folie-32"><a href="./#/32">Folie 32</a> — Architekturprinzip: Trennung von Verantwortlichkeiten</h2>
+<p>Siedersleben (2003, S. 96) im Wortlaut: „R-Software transformiert fachliche Objekte in externe Repräsentationen und wieder zurück. Beispiele für externe Repräsentationen sind Zeilen einer Datenbank-Tabelle, ein Bildschirmformat oder XML. Sie kann häufig aus Metainformationen generiert werden. R-Software ist die einzig akzeptable Art von AT. Ein Beispiel für R-Software sind die Tabellendefinitionen einer Datenbank: Die CREATE TABLE-Anweisung der Tabelle KONTO ist in SQL formuliert und kennt das Konto als Begriff der Anwendung.“</p>
+<p>Wie R-Software entsteht: Trennt man A und T sauber, bleibt an der Grenze eine Lücke. Die Deckungsprüfung arbeitet mit fachlichen Objekten, der SQL-Zugriff mit Tabellen und Spalten. Irgendwo muss festgelegt sein, in welcher Tabelle der Vertrag steht, in welcher Spalte seine Selbstbeteiligung und mit welchem SQL-Typ — und wie aus einer Zeile wieder ein Vertrag wird. Diese Festlegung ist R. Siedersleben (2003, S. 108) beschreibt die Aufgabe an der Datenverwaltung: Sie übernimmt die „Transformation der unterschiedlichen Datenformate von Datenbank und Programmiersprache“ und, wo der physische Datenbankentwurf von den Datenstrukturen des Anwendungskerns abweicht, „die Rolle des Übersetzers“.</p>
+<p>Zur Laufzeit: Der SQL-Zugriff (T) liest die Zeile und liefert sie als ResultSet, ohne etwas vom Vertrag zu wissen. VertragMapper.zuVertrag macht daraus einen Vertrag mit seinen fachlichen Datentypen (Vertragsnummer, Betrag); zuZeile in derselben Klasse geht den umgekehrten Weg. Die Deckungsprüfung (A) bekommt einen Vertrag und weiß nichts von der Datenbank. Nach den Blutgruppen ist der Mapper AT: Er kennt Begriffe der Anwendung und eine technische Schnittstelle (JDBC mit ResultSet, getString, getBigDecimal) zugleich. Er übersetzt aber nur; eine fachliche Regel — etwa ob ein Schaden gedeckt ist — steht nicht darin. Mapper ist der in der Praxis übliche Name für solche Übersetzer.</p>
+<p>Zur Entwicklungszeit: Gepflegt wird nur das Datenmodell aus Baustein D1 mit den fachlichen Datentypen aus D2 (das Kfz-Kennzeichen des Vertrags ist der Kürze halber weggelassen) und eine kleine Typabbildung. Der Generator ist eine gewöhnliche Klasse. Er bekommt den Entitätstyp als Objekt mit Name, Attributen und Schlüssel und schreibt Zeile für Zeile Text in eine Datei:</p>
+<p>class Generator {<br>
+void erzeugeTabelle(Entitaetstyp e) {<br>
+schreibe(&quot;CREATE TABLE ${gross(<a href="http://e.name">e.name</a>)} (&quot;)<br>
+for (Attribut a : e.attribute)<br>
+schreibe(&quot;  ${gross(<a href="http://a.name">a.name</a>)} ${sqlTyp(a.typ)},&quot;)<br>
+schreibe(&quot;  PRIMARY KEY (${gross(e.schluessel)})&quot;)<br>
+schreibe(&quot;);&quot;)<br>
+}<br>
+void erzeugeMapper(Entitaetstyp e) { … }<br>
+}</p>
+<p>schreibe hängt eine Zeile an die Datei an; was in ${…} steht, wird dabei eingesetzt. gross wandelt einen Namen in Großbuchstaben, sqlTyp schlägt in der Typabbildung nach. Für jedes Attribut läuft dieselbe Zeile einmal: Vertragsnummer hat den Datentyp Vertragsnummer und wird CHAR(10), Selbstbeteiligung hat den Datentyp Betrag und wird DECIMAL(9,2); der Schlüssel wird zum Primärschlüssel. erzeugeMapper ist ebenso gebaut, schreibt aber Java statt SQL und schlägt statt des SQL-Typs nach, mit welcher JDBC-Methode jeder Datentyp gelesen wird (Vertragsnummer → getString, Betrag → getBigDecimal). Der Generator erzeugt je Entitätstyp eine Tabellendefinition und einen Mapper — für den Schaden entstünden eine zweite Tabelle und ein SchadenMapper. Kommt ein Attribut hinzu, entstehen beide neu; den generierten Code bearbeitet niemand von Hand.</p>
+<p>Bemerkenswert ist, was die Teile kennen. Das Datenmodell kennt nur Begriffe der Anwendung. Der Generator kennt SQL und JDBC, aber keinen Vertrag, keine Vertragsnummer und keinen Betrag; er arbeitet mit jedem Datenmodell gleich und ist damit T-Software. Beides zugleich kennt nur die Typabbildung: Sie ordnet jedem fachlichen Datentyp einen SQL-Typ und eine Lese-Methode zu und ist damit selbst R — aber eine kleine Tabelle, einmal je Datentyp gepflegt, nicht je Tabelle oder Spalte. Was der Generator schreibt, kennt wieder beides und ist R-Software.</p>
+<p>Warum gerade R akzeptabel ist, begründet Siedersleben an dieser Stelle nicht; die Begründung auf der Folie und die Aufteilung in Generator und Typabbildung sind eine Deutung. R-Software ist unvermeidlich, denn irgendwo muss festgelegt sein, wie ein fachliches Objekt in einer Tabelle oder einem Format aussieht. Sie enthält aber nichts als diese schematische Zuordnung und keine fachliche Logik — und weil sie so schematisch ist, lässt sie sich oft generieren. Entscheidend für die Kategorie ist die Übersetzung, nicht das Generieren: Auch eine von Hand geschriebene CREATE TABLE-Anweisung ist R-Software.</p>
+<p>In der Praxis schreibt man solche Generatoren selten selbst. Modellierungswerkzeuge erzeugen Tabellendefinitionen aus dem Datenmodell, Codegeneratoren arbeiten meist mit Schablonen (templates), in die sie Werte einsetzen — im Kern wie hier. O/R-Mapper wie Hibernate führen die Übersetzung zur Laufzeit aus, statt sichtbaren Code zu erzeugen; an der Einordnung ändert das nichts. Nach demselben Muster entsteht die Übersetzung eines Vertrags nach XML oder JSON für den Austausch mit einem Nachbarsystem; JSON stand 2003 noch nicht zur Wahl, heute ist es neben XML das häufigste Transferformat.</p>
+<p>Der Code ist Pseudocode in Anlehnung an Java und JDBC; Klassen- und Methodennamen sowie die Spaltentypen sind angenommen. Die Darstellung des Datenmodells als Text ist vereinfacht; in V03 erscheint es als Diagramm, die Notation ist frei.</p>
+
+<h2 id="folie-36"><a href="./#/36">Folie 36</a> — Architekturmuster</h2>
+<p>Von den sechs Systemarchitekturansätzen verteilter Systeme werden in der Vorlesung zwei vertieft: das Client/Server-Modell als grundlegendes Modell und die mehrstufigen Architekturen, die es kaskadiert anwenden und in der Praxis am häufigsten anzutreffen sind.</p>
+
+<h2 id="folie-39"><a href="./#/39">Folie 39</a> — Client/Server-Modell</h2>
+<p>Client und Server bezeichnen keine Arten von Rechnern oder Programmen, sondern Rollen in einer Interaktion: Client ist, wer einen Dienst anfordert (Request), Server, wer ihn erbringt und das Ergebnis zurückliefert (Response). Dieselbe Komponente kann deshalb in mehreren Interaktionen verschiedene Rollen einnehmen.</p>
+<p>Im Beispiel ist der Web Server Server für die Clients der Kundinnen und Kunden und zugleich Client des Application Servers, der die Bestellvorgänge vorverarbeitet. Dieser ist wiederum Client der Application Server für Lagerverwaltung und Kundendaten sowie, über einen Web Service, des Application Servers beim Zulieferer. Die grün umrandeten Bausteine nehmen beide Rollen ein. Wird das Client/Server-Modell so hintereinander angewandt, spricht man von Kaskadierung — die Grundlage der mehrstufigen Architekturen (Schill &amp; Springer, 2007).</p>
+
+<h2 id="folie-41"><a href="./#/41">Folie 41</a> — Client/Server-Modell</h2>
+<p>Die vier Interaktionsformen unterscheiden sich darin, was der Client tut, nachdem er den Request abgesetzt hat, und wie die Antwort zu ihm gelangt (Schill &amp; Springer, 2007):</p>
+<p>Synchrone Kommunikation: Der Client wartet auf den Reply und ist so lange blockiert. Einfach zu programmieren, aber der Client kann in dieser Zeit nichts anderes tun, auch keinen weiteren Aufruf absetzen (Schill &amp; Springer, 2007, S. 15 und 49).</p>
+<p>Zurückgestellte synchrone Kommunikation (deferred synchronous): Der Aufruf kehrt direkt nach dem Versenden des Requests zurück, und zwar mit einem Platzhalter für das Ergebnis, einem Future (auch Promise). Der Client arbeitet weiter und prüft über den Platzhalter zyklisch, ohne zu blockieren, ob das Ergebnis vorliegt. Der Reply des Servers trifft zwar ein, sobald die Bearbeitung fertig ist, landet aber im Platzhalter, nicht in der laufenden Arbeit des Clients; dort liegt er bereit, bis die nächste Prüfung ihn abholt (Schill &amp; Springer, 2007, S. 50). Die Prüfungen sind lokal, im Adressraum des Clients — sie sind keine neuen Requests an den Server. Das zyklische Nachfragen heißt auch Polling.</p>
+<p>Future (auch Promise): ein Platzhalter für ein Ergebnis, das es noch nicht gibt. Der Aufruf liefert ihn sofort zurück. Erzeugt wird er von der Middleware auf der Seite des Clients, dem Stub; trifft der Reply ein, legt sie das Ergebnis hinein. Der Server merkt davon nichts, für ihn ist es ein gewöhnlicher Request. Über das Future kann der Client den Zustand des Aufrufs abfragen, ohne zu blockieren, das Ergebnis abholen oder doch darauf warten; ein Stub-Generator erzeugt dafür typisierte Operationen (Schill &amp; Springer, 2007, S. 50). Im Beispiel setzt die Sachbearbeitung die Deckungsprüfung ab, erhält sofort das Future f, erfasst weitere Fälle, solange f.liegtVor() falsch liefert, und zeigt dann f.ergebnis() an. Heute gibt es Futures in vielen Sprachen: Future und CompletableFuture in Java, Promise in JavaScript, Task in C#. Hängt man an ein Future einen Callback (then in JavaScript, thenAccept in Java), wird aus der zurückgestellten synchronen eine asynchrone Kommunikation.</p>
+<p>Es gibt auch die Variante, bei der der Client den Server selbst wiederholt fragt: Der Server bestätigt den ersten Request sofort, etwa mit einer Auftragsnummer, und jede Nachfrage ist ein eigener, kurzer Request mit Response — so etwa bei Webschnittstellen, die einen Auftrag mit „202 Accepted“ annehmen. Jede einzelne Nachfrage ist dann synchron, die Interaktion als Ganzes aber zurückgestellt.</p>
+<p>Asynchrone Kommunikation: Der Client registriert vorab einen Callback und arbeitet weiter (Schill &amp; Springer, 2007, S. 273, am Beispiel des Systems Rover). Liegt das Ergebnis vor, ruft der Server die registrierte Funktion auf oder löst ein Ereignis (Event) aus; erst dann befasst sich der Client mit dem Ergebnis. Er fragt also nicht nach, er wird benachrichtigt.</p>
+<p>Ein-Weg-Kommunikation (One-Way): Der Client arbeitet weiter, eine Antwort wird nicht benötigt — etwa beim Versand einer Protokollmeldung oder einer Benachrichtigung. Schill und Springer (2007, S. 49) nennen das „asynchrone Aufrufe ohne Ergebnisrückgabe“ und halten fest, dass sie nicht genügen, sobald der Client später doch ein Ergebnis braucht.</p>
+<p>Callback (Rückruf): eine Funktion, die der Client mit dem Request übergibt und die der Server aufruft, sobald das Ergebnis vorliegt. Der Client legt fest, was mit dem Ergebnis geschieht, der Server, wann es geschieht. Im Beispiel übergibt die Sachbearbeitung mit dem Request zur Deckungsprüfung die Funktion zeigeDeckung und erfasst danach den nächsten Fall; die Deckungsprüfung ruft zeigeDeckung mit dem Ergebnis auf, sobald sie fertig ist.</p>
+<p>Liegen Client und Server in getrennten Adressräumen, lässt sich keine Funktion übergeben. Der Client übergibt stattdessen eine Adresse, unter der er selbst erreichbar ist — eine Objektreferenz (Java RMI, CORBA) oder eine URL (Webhook) — und merkt sich, welche Funktion dazu gehört. Für den Rückruf wird der Server damit selbst zum Client: Client und Server sind auch hier Rollen in einer Interaktion.</p>
+<p>Wie ein Callback technisch umgesetzt wird, hängt davon ab, wo Client und Server laufen:<br>
+– Lokal, im selben Programm: Der Client übergibt eine Referenz auf die Funktion, in Java etwa ein Lambda. Damit er nicht wartet, arbeitet die aufgerufene Seite in einem eigenen Thread und kehrt sofort zurück. Der Callback läuft dann in diesem fremden Thread; Zugriffe auf Daten des Clients müssen synchronisiert werden, Bedienoberflächen verlangen meist die Übergabe in ihren eigenen Thread.<br>
+– Über Adressräume mit Java RMI (ebenso CORBA): Der Client exportiert ein Callback-Objekt (UnicastRemoteObject.exportObject) und übergibt dessen Stub. Der Rückruf cb.fertig(e) ist für den Server ein gewöhnlicher entfernter Aufruf; für diese Interaktion tauschen Client und Server die Rollen. Der Client muss dafür vom Server aus erreichbar sein, was Firewalls oft verhindern.<br>
+– Über HTTP als Webhook: Der Client übergibt eine URL (callbackUrl). Der Server nimmt den Auftrag an, bestätigt sofort mit 202 Accepted und ruft die URL später mit dem Ergebnis per POST auf. Der Client bietet dafür einen eigenen Endpunkt an. So melden etwa Zahlungsdienste Zahlungseingänge oder Code-Plattformen einen Push.<br>
+– Über eine Message Queue (Message Oriented Middleware) mit einem Vermittler (Message Broker, Publish-Subscribe): Der Client abonniert die Ergebnisse und sendet den Auftrag, der Server sendet das Ergebnis als Nachricht, der Vermittler stellt sie allen Abonnenten zu (Schill &amp; Springer, 2007, S. 80). Der Server kennt den Client nicht; eine Kennung in der Nachricht ordnet das Ergebnis dem Auftrag zu. Client und Server müssen nicht gleichzeitig laufen.</p>
+
+<h2 id="folie-43"><a href="./#/43">Folie 43</a> — Schichtenarchitektur / = Mehrstufige Architekturen</h2>
+<p>Die drei Varianten unterscheiden sich darin, wo die Anwendungslogik liegt.</p>
+<p>Fat Client: Präsentation und Anwendungslogik laufen auf dem Client, der Server hält nur die Daten. Der Client greift über eine Datenbankschnittstelle wie ODBC oder JDBC direkt auf die Datenbank zu — typisch für Anwendungen, die mit 4GL-Werkzeugen gebaut wurden. Jede Änderung der Logik muss an alle Arbeitsplätze verteilt werden, und weil die Daten zur Verarbeitung zum Client wandern, entsteht viel Netzverkehr.</p>
+<p>Verteilte Logik: Ein Teil der Logik läuft beim Client, ein anderer als Stored Procedures in der Datenbank, etwa Prüfungen, die viele Daten lesen. Das entlastet das Netz, verteilt die Logik aber auf zwei Orte und meist auf zwei Sprachen.</p>
+<p>Thin Client: Der Client übernimmt nur die Präsentation, die gesamte Logik liegt auf dem Server, in der 2-Tier-Architektur also als Stored Procedures in der Datenbank. Änderungen geschehen zentral; dafür ist die Logik an das Datenbankprodukt gebunden, und der Datenbankserver wird leicht zum Engpass. Das Gegenstück zum Thin Client heißt deshalb auch Fat Server.</p>
+<p>Die Bezeichnungen entsprechen einer verbreiteten Einteilung der Gartner Group, die fünf Formen der Verteilung zwischen Client und Server unterscheidet: verteilte Präsentation, entfernte Präsentation (hier: Thin Client), verteilte Anwendungslogik, entfernte Datenhaltung (hier: Fat Client) und verteilte Datenhaltung.</p>
+<p>Hammerschall (2005, S. 25) hält fest, dass diese Zweiteilung für komplexe verteilte Systeme zu wenig Flexibilität bietet. Beinhaltet der Client beim entfernten Datenbankzugriff über ODBC bzw. JDBC sowohl die Benutzerschnittstelle als auch die Anwendungsfunktionalität, lässt sich die Anwendungsfunktionalität nicht austauschen oder replizieren, ohne größere Anpassungen anderer Systemkomponenten vorzunehmen.</p>
+
+<h2 id="folie-44"><a href="./#/44">Folie 44</a> — Schichtenarchitektur / = Mehrstufige Architekturen</h2>
+<p>Die Abbildung zeigt eine typische 4-Tier-Architektur einer Webanwendung (nach Hammerschall, 2005, S. 26). Die Webclients, also Browser, stehen im Internet. Der Webserver steht in der DMZ (demilitarisierte Zone), einem Netzabschnitt zwischen zwei Firewalls: Er ist von außen erreichbar, ohne dass das Intranet des Unternehmens offenliegt. Der Webserver nimmt die Anfragen entgegen und erzeugt die Seiten; damit übernimmt er die serverseitige Präsentation und einen Teil der Anwendungslogik, etwa die Steuerung des Dialogs. Anwendungsserver und Datenbankserver stehen im Intranet. In der Buchvorlage steht hinter der inneren Firewall zusätzlich ein zweiter Webserver; die Abbildung lässt ihn der Übersicht halber weg.</p>
+<p>DMZ: ein eigenes Netzsegment zwischen Internet und Intranet für die Server, die von außen erreichbar sein müssen — Webserver, Mailserver, Reverse Proxy. Die äußere Firewall lässt aus dem Internet nur freigegebene Dienste in die DMZ, etwa HTTPS auf Port 443; die innere lässt aus der DMZ nur die Verbindungen ins Intranet, die der Webserver braucht, etwa zum Anwendungsserver. Aus dem Internet ins Intranet führt kein direkter Weg. Wird ein Server in der DMZ übernommen, steht der Angreifer deshalb noch nicht im Intranet: Die innere Firewall ist eine zweite Hürde, Anwendungslogik und Daten bleiben innen. Der Name stammt aus dem Militär — ein Streifen zwischen zwei Fronten, den keine Seite besetzen darf.</p>
+<p>Eine n-Tier-Architektur zieht weitere Stufen ein, etwa einen Integration-Tier, der Nachbar- und Altsysteme anbindet. Am Verhalten ändert das wenig: Jede Stufe ist Server für die Stufe darüber und Client der Stufe darunter — das Client/Server-Modell, hintereinander angewandt (Kaskadierung).</p>
+
+<h2 id="folie-45"><a href="./#/45">Folie 45</a> — Schichtenarchitektur / = Mehrstufige Architekturen</h2>
+<p>2-Tier: Client und Datenbank. Einfach aufzubauen und mit 4GL-Werkzeugen schnell entwickelt, solange es wenige Clients sind. Die Anwendungslogik hängt aber am Client oder an der Datenbank; sie lässt sich weder austauschen noch replizieren, ohne andere Komponenten anzupassen (Hammerschall, 2005, S. 25). Jeder Client hält eine eigene Verbindung zur Datenbank, das begrenzt die Zahl der Nutzer.</p>
+<p>3-Tier: Der übliche Fall. Nach Schill und Springer (2007, S. 23) lassen sich eindeutige Schnittstellen zwischen den Stufen festlegen, die auch eine unabhängige Modifikation der Stufen ermöglichen, z. B. den Austausch der Datenbank oder weitere Clients mit anderen Technologien. Die Anwendungsfunktionalität auf der mittleren Ebene ist leicht replizierbar, da sie systematisch von Client- und Datenebene getrennt ist und meist keine längerfristigen Zustandsinformationen hält; Skalierbarkeit und Fehlertoleranz lassen sich so gezielt verbessern. Realisiert werden solche mehrstufigen Modelle in der Praxis meist auf Basis von Middleware mit Hilfe sogenannter Application Server.</p>
+<p>n-Tier: Weitere Stufen, etwa ein Web-Tier in der DMZ oder ein Integration-Tier für Nachbarsysteme, lassen sich einzeln skalieren und gegeneinander absichern. Jeder Übergang zwischen zwei Stufen ist aber ein Aufruf über das Netz: Er kostet Laufzeit, kann fehlschlagen und muss betrieben, überwacht und bei der Fehlersuche nachvollzogen werden.</p>
+<p>Die Zahl der Stufen ist deshalb eine Abwägung: so viele, wie Sicherheit, Skalierung und Betrieb verlangen — nicht so viele wie möglich.</p>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übung 3 — Anforderungen an den Terminplaner — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Übung</div>
+    <h1>Übung 3 — Anforderungen an den Terminplaner</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<p>Softwaretechnik · THM, Campus Friedberg, Fachbereich MND · Prof. Dr. Carsten Lucke</p>
+<!-- Der Name des Übungsrepositorys steht hier und in Aufgabe 0.
+     Ändert er sich, an beiden Stellen anpassen. -->
+<p><strong>Übungsrepository:</strong> <code>https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen</code> <a class="extern" href="https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen" target="_blank" rel="noopener" title="In neuem Fenster öffnen">↗</a></p>
+<p class="nur-github"><em>Diese Datei ist die Quelle des Übungsblatts. Die
+Zuordnungsaufgabe und die animierte Abbildung erscheinen nur in der
+veröffentlichten Fassung auf der Seite der Veranstaltung.</em></p>
+<h2 id="worum-es-geht">Worum es geht</h2>
+<p>Der erste Teil der Vorlesung 3 hat geklärt, was eine Anforderung ist, wer
+Stakeholder ist, wie sich System und Systemkontext abgrenzen lassen und
+welche Arten von Anforderungen es gibt. Zudem ging es darum, wo die
+Spezifikation aufhört, d.h. an der Grenze zwischen dem WAS der Spezifikation
+und dem WIE der Systemkonstruktion. Diese
+Übung wendet das auf den Terminplaner für die THM an, den Sie aus Übung 2
+kennen. Am Ende liegen in Ihrem Verzeichnis im Übungsrepository drei
+Dateien, welche Sie als Pull Request einreichen.</p>
+<p>Die Übung ist eine Hausaufgabe; eine Übungssitzung dazu gibt es nicht. Sie
+bearbeiten alle Aufgaben allein. Zudem gehört ein Leseauftrag dazu, welchen die
+nächste Vorlesung voraussetzt (vgl.
+<a href="#vor-der-n%C3%A4chsten-vorlesung--die-bausteine-lesen">Vor der nächsten Vorlesung</a>).</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p><strong>Bonuspunkt.</strong> Für diese Übung gibt es <strong>1 Bonuspunkt</strong> (1 Prozentpunkt
+auf das Klausurergebnis). Diesen erhält nur, wer <strong>bis zur Frist im
+Moodle-Kurs</strong> selbst einen Pull Request mit Inhalten gestellt hat; wie,
+steht in <a href="#aufgabe-4--einreichen">Aufgabe 4</a>.</p>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Inhalt</th>
+<th>Wie</th>
+<th>Zeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#aufgabe-0--vorbereiten">Aufgabe 0</a></td>
+<td>Auf den neuen Stand kommen, Branch und Verzeichnis anlegen</td>
+<td>Rechner und Browser</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-1--stakeholder-und-systemkontext">Aufgabe 1</a></td>
+<td>Stakeholder und Systemkontext des Terminplaners bestimmen</td>
+<td>Rechner</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-2--anforderung-oder-l%C3%B6sung">Aufgabe 2</a></td>
+<td>Sätze den Arten von Anforderungen zuordnen — oder der Lösung</td>
+<td>im Browser</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-3--eigene-anforderungen">Aufgabe 3</a></td>
+<td>Eigene Anforderungen formulieren und einordnen</td>
+<td>Rechner, ohne Hilfsmittel</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-4--einreichen">Aufgabe 4</a></td>
+<td>Ergebnisse einreichen</td>
+<td>Rechner und Browser</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#vor-der-n%C3%A4chsten-vorlesung--die-bausteine-lesen">Vor der nächsten Vorlesung</a></td>
+<td>Das Kapitel zu den Bausteinen der Spezifikation lesen</td>
+<td>zu Hause</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Jede Aufgabe schließt mit Kontrollfragen. Diese dienen der Selbstkontrolle:
+Wer sie beantworten kann, ohne nachzusehen, hat verstanden, worauf es in der
+Aufgabe ankam.</p>
+<p>Die Bausteine der Spezifikation behandelt erst der zweite Teil der
+Vorlesung 3. Die Übung setzt sie nicht voraus; Modelle und Diagramme kommen
+daher nicht vor. Was Sie aufschreiben, steht in Tabellen und Listen.</p>
+<h2 id="aufgabe-0--vorbereiten">Aufgabe 0 — Vorbereiten</h2>
+<p class="angabe">Rechner und Browser, 10 Minuten</p>
+<ol>
+<li>
+<p>Bringen Sie Ihren Fork und Ihren Rechner auf den neuen Stand, wie im
+Übungsblatt 1 unter
+<a href="https://carstenlucke.github.io/thm_wk-1208_softwaretechnik/ue01-git-github/#vor-der-n%C3%A4chsten-%C3%BCbung--auf-den-neuen-stand-kommen">Vor der nächsten Übung</a>
+beschrieben, d.h. <strong>Sync fork</strong> im Browser, danach lokal <code>git switch main</code>
+und <code>git pull</code>. Anschließend gibt es bei Ihnen das Verzeichnis <code>ue03/</code>.</p>
+</li>
+<li>
+<p>Legen Sie für diese Übung einen eigenen Branch an. Ersetzen Sie dabei
+<code>mmustermann</code> hier und in allen weiteren Schritten durch Ihren
+GitHub-Benutzernamen in Kleinbuchstaben.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-38" id="rk-38-1" value="Terminal" checked><label for="rk-38-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-38" id="rk-38-2" value="Visual Studio Code"><label for="rk-38-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git switch -c ue03-mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>unten links auf den Branchnamen klicken, <strong>Create new branch…</strong> wählen und <code>ue03-mmustermann</code> eingeben.</p></div></div></div>
+</li>
+<li>
+<p>Kopieren Sie das Verzeichnis <code>ue03/_vorlage</code> nach <code>ue03/mmustermann</code>. Die Vorlage
+selbst bleibt unverändert.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-39" id="rk-39-1" value="Terminal" checked><label for="rk-39-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-39" id="rk-39-2" value="Visual Studio Code"><label for="rk-39-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>cp -r ue03/_vorlage ue03/mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>im Explorer den Ordner <code>_vorlage</code> kopieren, in <code>ue03</code> einfügen (<strong>Copy</strong>, <strong>Paste</strong>) und die Kopie in <code>mmustermann</code> umbenennen (<strong>Rename…</strong>).</p></div></div></div>
+</li>
+</ol>
+<p>In <code>ue03/mmustermann/</code> liegen nun <code>kontext.md</code> und <code>anforderungen.md</code>. Die dritte
+Datei, <code>zuordnung.md</code>, entsteht erst in Aufgabe 2.</p>
+<p>Aufgabe 3 greift auf Ihre Gesprächsnotiz aus Übung 2 zurück, d.h. auf
+<code>ue02/mmustermann/notiz.md</code>. Ist Ihr Pull Request aus Übung 2 noch nicht
+übernommen, fehlt diese Datei auf <code>main</code>. Sie finden sie dann im Browser in
+Ihrem Fork auf dem Branch <code>ue02-mmustermann</code>; ändern müssen Sie dort nichts.</p>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfrage</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-33" id="rk-33-1" value="Frage" checked><label for="rk-33-1">Frage</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-33" id="rk-33-2" value="Musterantwort"><label for="rk-33-2">Musterantwort</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Nach dem Abgleich fehlt bei Ihnen das Verzeichnis <code>ue02/mmustermann/</code>, obwohl Sie
+die Übung 2 eingereicht haben. Woran liegt das?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Nach dem Abgleich fehlt bei Ihnen das Verzeichnis <code>ue02/mmustermann/</code>, obwohl Sie
+die Übung 2 eingereicht haben. Woran liegt das?</div><code>main</code> Ihres Forks folgt allein dem Stand des Originalrepositorys. Ihre
+Dateien aus Übung 2 liegen dort erst, wenn Ihr Pull Request gemergt ist;
+bis dahin gibt es sie nur auf Ihrem Branch <code>ue02-mmustermann</code>. Der neue Branch
+<code>ue03-mmustermann</code> zweigt von <code>main</code> ab und enthält sie daher ebenfalls nicht.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-1--stakeholder-und-systemkontext">Aufgabe 1 — Stakeholder und Systemkontext</h2>
+<p class="angabe">Allein, auf Ihrem Rechner, 20 Minuten</p>
+<p>Ehe Anforderungen ermittelt werden, ist zu klären, wer sie hat und womit das
+System zu tun bekommt. Halten Sie beides in <code>ue03/mmustermann/kontext.md</code> fest.</p>
+<ol>
+<li><strong>Stakeholder.</strong> Ein Stakeholder ist eine Person oder Organisation, die
+direkt oder indirekt Einfluss auf die Anforderungen des Systems hat.
+Tragen Sie mindestens sechs Stakeholder des Terminplaners in die Tabelle
+ein, jeweils mit einem Satz dazu, worauf sie Einfluss haben. Denken Sie
+dabei nicht nur an diejenigen, welche später Termine anbieten oder
+buchen.</li>
+<li><strong>Systemkontext.</strong> Tragen Sie mindestens fünf Aspekte ein, welche zum
+Kontext des Terminplaners gehören, d.h. mit denen das System umgehen muss,
+ohne dass sie Teil des Systems sind. Geben Sie jeweils die Art an —
+Person, System im Betrieb, Prozess, Ereignis oder Dokument — und
+begründen Sie in einem Satz, warum der Aspekt zum Kontext gehört.</li>
+<li><strong>Irrelevante Umgebung.</strong> Nennen Sie zwei Dinge, welche es an der THM
+zwar gibt, die für den Terminplaner jedoch keine Rolle spielen, und
+begründen Sie dies jeweils kurz.</li>
+</ol>
+<p>Grenzen Sie dabei in der SOLL-Perspektive ab, d.h. für den Terminplaner, wie
+er künftig arbeiten soll, nicht für die heutige Lage.</p>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-34" id="rk-34-1" value="Fragen" checked><label for="rk-34-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-34" id="rk-34-2" value="Musterantworten"><label for="rk-34-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Warum gehört das Rechenzentrum der THM zu den Stakeholdern, obwohl dort
+niemand eine Sprechstunde bucht?</li>
+<li>Heute vereinbaren viele Lehrende Termine über den DFN-Terminplaner oder
+über Listen an der Bürotür. Gehören diese zum Systemkontext des neuen
+Terminplaners?</li>
+<li>Wozu ist die Grenze zwischen Systemkontext und irrelevanter Umgebung gut?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Warum gehört das Rechenzentrum der THM zu den Stakeholdern, obwohl dort
+niemand eine Sprechstunde bucht?</div>Ein Stakeholder muss das System nicht benutzen, er muss Einfluss auf
+dessen Anforderungen haben. Das Rechenzentrum stellt das Hochschulkonto
+bereit, über welches sich alle anmelden, und soll das System später
+betreiben. Daraus folgen Anforderungen, etwa an die Anmeldung, an den
+Betrieb und an die Sicherheit. Gleiches gilt z.B. für die
+Datenschutzbeauftragte oder den Datenschutzbeauftragten der THM und für
+das Prüfungsamt, welches die Regeln für Prüfungstermine kennt.</li><li><div class="frage-wdh">Heute vereinbaren viele Lehrende Termine über den DFN-Terminplaner oder
+über Listen an der Bürotür. Gehören diese zum Systemkontext des neuen
+Terminplaners?</div>In der SOLL-Perspektive nicht: Der neue Terminplaner soll diese Wege
+ablösen, er arbeitet später nicht mit ihnen zusammen. Wer in der
+IST-Perspektive abgrenzt, nimmt sie dennoch auf und spezifiziert womöglich
+Schnittstellen, welche niemand braucht. Für die Ermittlung bleiben sie
+trotzdem wertvoll, denn als Systeme in Betrieb sind sie eine Quelle von
+Anforderungen: Wer sieht, wie heute gebucht wird und wo es hakt, erfährt,
+was das neue System leisten muss.</li><li><div class="frage-wdh">Wozu ist die Grenze zwischen Systemkontext und irrelevanter Umgebung gut?</div>Aus dem Systemkontext ergeben sich die ersten Anforderungen; was dort
+steht, muss bei der Ermittlung betrachtet werden. Die irrelevante Umgebung
+dagegen darf man außer Acht lassen. Die Grenze legt damit fest, wie weit
+die Ermittlung reicht: Ist sie zu eng gezogen, fehlen Anforderungen, ist
+sie zu weit gezogen, wird Aufwand für Dinge betrieben, welche das System
+nicht berühren.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-2--anforderung-oder-lösung">Aufgabe 2 — Anforderung oder Lösung?</h2>
+<p class="angabe">Allein, im Browser, 15 Minuten</p>
+<p>Im Stapel liegen Sätze, wie sie in einem frühen Entwurf der Spezifikation des
+Terminplaners stehen könnten. Ordnen Sie jeden Satz der Art von Anforderung
+zu, welche er beschreibt. Nicht jeder Satz ist jedoch eine Anforderung:
+Manche beschreiben bereits, <em>wie</em> das System gebaut werden soll. Diese
+gehören in das vierte Fach, d.h. in die Systemkonstruktion.</p>
+<ol>
+<li>
+<p>Ziehen Sie jede Karte in ihr Fach; alternativ klicken Sie zuerst die
+Karte und danach das Fach an. Zurück in den Stapel geht es auf demselben
+Weg.</p>
+</li>
+<li>
+<p>Nicht jede Karte lässt sich eindeutig zuordnen. Klicken Sie bei jeder
+Karte, bei der Sie unsicher sind, auf das Fragezeichen. Die markierten
+Karten erscheinen im gelben Kasten unter den Fächern; halten Sie dort zu
+jeder in einem Satz fest, was Sie abgewogen haben.</p>
+</li>
+<li>
+<p>Tragen Sie Ihren GitHub-Benutzernamen ein und laden Sie <code>zuordnung.md</code> herunter.</p>
+</li>
+<li>
+<p>Legen Sie die Datei in Ihr Verzeichnis <code>ue03/mmustermann/</code>.</p>
+<div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>die heruntergeladene Datei aus dem Download-Ordner in den Ordner <code>ue03/mmustermann</code> im Explorer ziehen. Alternativ im Blatt <strong>Kopieren</strong> wählen, in <code>ue03/mmustermann</code> eine Datei <code>zuordnung.md</code> anlegen (<strong>New File…</strong>) und den Text einfügen.</p></div>
+</li>
+</ol>
+<p>Der Browser merkt sich Ihren Stand, d.h. Sie können die Seite zwischendurch
+schließen. Eine Auswertung erfolgt hier nicht; die Zuordnungen greift die
+Vorlesung wieder auf.</p>
+<karten-zuordnung titel="Aufgabe 2: Anforderung oder Lösung?" kennung="ue03-anforderung-oder-loesung" datei="zuordnung.md" ueberschrift="Anforderung oder Lösung? — Terminplaner für die THM">
+<script type="text/plain">
+fach fa --thm-green-500 | Funktionale Anforderung (FA)
+fach qa --thm-grey-600 | Qualitätsanforderung (QA)
+fach rb --thm-grey-400 | Randbedingung (RB)
+fach wie --phase-konstruktion | Keine Anforderung — Lösung (WIE)
+frage Bei welchen Karten waren Sie unsicher — und was haben Sie abgewogen?
+# Die Karten stehen mit Absicht in gemischter Folge: So liegen sie im Stapel.
+karte k01 | Studierende können einen freien Sprechstundentermin bei einer Lehrperson buchen.
+karte k02 | Termine werden in einer PostgreSQL-Datenbank gespeichert.
+karte k03 | Die Anmeldung erfolgt ausschließlich über das Hochschulkonto.
+karte k04 | Eine Buchung ist für Studierende in höchstens drei Schritten abgeschlossen.
+karte k05 | Ein bereits gebuchter Termin kann kein zweites Mal gebucht werden.
+karte k06 | Die erste Ausbaustufe geht zum Sommersemester 2027 in Betrieb.
+karte k07 | Vor jeder Buchung fragt die Komponente „Buchung“ bei der Komponente „Kalender“ an, ob der Termin noch frei ist.
+karte k08 | Sagt eine Lehrperson eine Sprechstunde ab, erhalten alle, die gebucht haben, eine Nachricht.
+karte k09 | Personenbezogene Daten werden nach den Vorgaben der EU-DSGVO verarbeitet.
+karte k10 | Auch zu Beginn der Prüfungsanmeldung, wenn bis zu 2.000 Personen zugleich buchen, zeigt das System eine Seite in weniger als zwei Sekunden an.
+karte k11 | Die API nimmt Anfragen als REST-Aufrufe entgegen und antwortet in JSON.
+karte k12 | Jeder gebuchte Termin lässt sich als iCal-Datei herunterladen.
+karte k13 | Die Buchungsseite ist mit einem Screenreader vollständig bedienbar.
+karte k14 | Ein Sekretariat sieht alle Prüfungstermine seines Fachbereichs auf einen Blick.
+karte k15 | Das System wird im Rechenzentrum der THM betrieben.
+karte k16 | Über die API kann ein KI-Agent freie Termine abfragen und im Namen einer Person buchen.
+</script>
+</karten-zuordnung>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-35" id="rk-35-1" value="Fragen" checked><label for="rk-35-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-35" id="rk-35-2" value="Musterantworten"><label for="rk-35-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Woran erkennen Sie, dass ein Satz eine Lösung beschreibt und keine
+Anforderung?</li>
+<li>„Die API nimmt Anfragen als REST-Aufrufe entgegen und antwortet in JSON.“
+Unter welcher Bedingung wäre dieser Satz eine Randbedingung?</li>
+<li>Was unterscheidet die Karte „Eine Buchung ist für Studierende in höchstens
+drei Schritten abgeschlossen.“ von dem Satz „Das Buchen soll einfach
+sein.“?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Woran erkennen Sie, dass ein Satz eine Lösung beschreibt und keine
+Anforderung?</div>Als Probe taugt die Frage, ob der Fachbereich den Satz verstehen und bei
+der Abnahme beurteilen kann. Dass ein Termin nicht doppelt gebucht werden
+kann, beurteilt jedes Sekretariat; wie die Komponenten „Buchung“ und
+„Kalender“ zusammenarbeiten, beurteilt es nicht. Die Karte mit den
+Komponenten beschreibt bereits eine fachliche Lösung und gehört zur
+Systemkonstruktion, ebenso die Datenbank als technische Lösung. Hinter
+einer solchen Lösung steht i.d.R. eine Anforderung, hier die Karte, dass
+ein gebuchter Termin kein zweites Mal gebucht werden kann. Diese gehört in
+die Spezifikation, die Lösung nicht.</li><li><div class="frage-wdh">„Die API nimmt Anfragen als REST-Aufrufe entgegen und antwortet in JSON.“
+Unter welcher Bedingung wäre dieser Satz eine Randbedingung?</div>Wenn die THM REST und JSON vorgibt und das Projekt daran nichts ändern
+kann, z.B. weil die KI-Agenten der Hochschule oder andere Systeme nur auf
+diesem Weg angebunden werden können. Dann schränkt der Satz den
+Lösungsraum ein, ist also eine Randbedingung. Entscheidet dagegen das
+Projekt selbst, wie die API aussieht, beschreibt der Satz eine Lösung. Ob
+ein Satz Anforderung oder Lösung ist, hängt damit nicht allein am
+Wortlaut, sondern auch daran, woher er kommt. Für die Anmeldung über das
+Hochschulkonto und den Betrieb im Rechenzentrum gilt dasselbe.</li><li><div class="frage-wdh">Was unterscheidet die Karte „Eine Buchung ist für Studierende in höchstens
+drei Schritten abgeschlossen.“ von dem Satz „Das Buchen soll einfach
+sein.“?</div>Beide betreffen dieselbe Qualität, die Bedienbarkeit. Ob die Buchung
+„einfach“ ist, lässt sich jedoch nicht prüfen; jeder versteht darunter
+etwas anderes. Drei Schritte lassen sich bei der Abnahme zählen.
+Qualitätsanforderungen sollen daher möglichst objektiv überprüfbar, d.h.
+möglichst quantitativ formuliert sein — so wie die Karte mit den
+2.000 Personen und den zwei Sekunden.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-3--eigene-anforderungen">Aufgabe 3 — Eigene Anforderungen</h2>
+<p class="angabe">Allein, auf Ihrem Rechner, ohne Hilfsmittel, 25 Minuten</p>
+<p>Nun formulieren Sie selbst. Grundlage ist das, was die THM im ersten
+Gespräch gesagt hat, d.h. Ihre Gesprächsnotiz aus Übung 2
+(<code>ue02/mmustermann/notiz.md</code>) und die Beschreibung des Falls in
+<a href="https://carstenlucke.github.io/thm_wk-1208_softwaretechnik/ue02-projektmodell/#der-fall">Übungsblatt 2</a>.
+Was dort nicht steht, dürfen Sie annehmen, solange es zum Fall passt.</p>
+<p>Ohne Hilfsmittel heißt: keine Suche im Netz und kein Sprachmodell. Der Grund
+ist praktisch, denn in einer späteren Übung prüft ein KI-Agent genau diese
+Datei, und Sie vergleichen dessen Vorschläge mit Ihrer Fassung. Das lohnt
+sich nur, wenn die Fassung Ihre eigene ist.</p>
+<ol>
+<li>
+<p><strong>Anforderungen.</strong> Tragen Sie in <code>ue03/mmustermann/anforderungen.md</code> mindestens
+acht Anforderungen ein, davon mindestens zwei je Art. Jede steht in einem
+Satz, dazu der Stakeholder, von dem sie stammt, und die Art (FA, QA oder
+RB). Übernehmen Sie keine Karte aus Aufgabe 2 wörtlich.</p>
+</li>
+<li>
+<p><strong>Eine Anforderung, die niemand ausgesprochen hat.</strong> Manche
+Anforderungen nennt im Gespräch niemand, weil sie allen selbstverständlich
+erscheinen; sie gelten dennoch (implizite Anforderung). Beim Warenkorb
+eines Webshops wäre das z.B., dass sich keine negative Menge bestellen
+lässt. Nehmen Sie mindestens eine solche Anforderung des Terminplaners in
+Ihre Tabelle auf und begründen Sie unter der Tabelle in ein bis zwei
+Sätzen, warum sie im Gespräch niemand genannt hat.</p>
+</li>
+<li>
+<p><strong>Festhalten.</strong> Halten Sie die Datei als Commit fest, ehe Sie
+weiterarbeiten. Damit ist Ihre Fassung im Repository festgehalten; was
+sich später an ihr ändert, zeigt Git Zeile für Zeile.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-40" id="rk-40-1" value="Terminal" checked><label for="rk-40-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-40" id="rk-40-2" value="Visual Studio Code"><label for="rk-40-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue03/mmustermann/anforderungen.md</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Anforderungen für mmustermann&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben <code>anforderungen.md</code> klicken, die Nachricht eintragen und <strong>Commit</strong> wählen. Die übrigen Dateien bleiben unter <strong>Changes</strong> stehen.</p></div></div></div>
+</li>
+</ol>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-36" id="rk-36-1" value="Fragen" checked><label for="rk-36-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-36" id="rk-36-2" value="Musterantworten"><label for="rk-36-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Die Definition nennt drei Bedeutungen von „Anforderung“: das Bedürfnis
+eines Stakeholders, die Fähigkeit oder Eigenschaft des Systems und deren
+dokumentierte Repräsentation. Welche davon steht in Ihrer Datei?</li>
+<li>Was macht eine implizite Anforderung gefährlich?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Die Definition nennt drei Bedeutungen von „Anforderung“: das Bedürfnis
+eines Stakeholders, die Fähigkeit oder Eigenschaft des Systems und deren
+dokumentierte Repräsentation. Welche davon steht in Ihrer Datei?</div>In der Datei steht die dritte Bedeutung, d.h. die dokumentierte
+Repräsentation. Das Bedürfnis liegt beim Stakeholder, die Fähigkeit oder
+Eigenschaft soll später das System haben; aufschreiben lässt sich nur
+eine Darstellung davon. Mit dieser arbeitet das Requirements Engineering,
+denn nur sie lässt sich prüfen, abstimmen und versionieren — aber sie kann
+auch vom Bedürfnis abweichen.</li><li><div class="frage-wdh">Was macht eine implizite Anforderung gefährlich?</div>Eine implizite Anforderung spricht niemand aus, weil sie allen
+selbstverständlich erscheint, z.B. dass ein Termin nicht doppelt vergeben
+wird oder dass Studierende die Buchungen anderer nicht sehen. Gerade
+daher fehlt sie leicht in der Spezifikation. Die Spezifikation ist
+jedoch der Maßstab der Abnahme: Was fehlt, ist nicht geschuldet und wird
+zur Nachforderung — oder die Entwickler füllen die Lücke nach eigenem
+Ermessen.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-4--einreichen">Aufgabe 4 — Einreichen</h2>
+<p class="angabe">Rechner und Browser, 10 Minuten</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p>Für diese Übung gibt es 1 Bonuspunkt. Diesen erhält nur, wer bis zur
+Frist im Moodle-Kurs selbst einen Pull Request mit Inhalten gestellt hat.</p>
+</aside>
+<git-szene orte="original fork lokal" titel="Aufgabe 4: die Ergebnisse einreichen">
+<script type="text/plain">
+original init main 1d1adde abf1145 d2f7a90 4e8b6a3 9c3e5f0
+fork von original
+lokal clone fork
+lokal switch -c ue03-mmustermann
+lokal commit 6a1d4e2
+= Nach Aufgabe 3: Auf dem Branch `ue03-mmustermann` liegt lokal ein Commit mit Ihren Anforderungen. Die übrigen Dateien stehen im Arbeitsverzeichnis, sind jedoch noch nicht festgehalten.
+> $ git status
+> $ git commit -m "Ergebnisse der Übung 3 für mmustermann"
+lokal commit e84b07c
+> $ git push -u origin ue03-mmustermann
+lokal push
+> Browser: Compare & pull request
+pr open ue03-mmustermann
+</script>
+<h3 id="1-nachsehen-was-sich-geändert-hat">1. Nachsehen, was sich geändert hat</h3>
+<p>Am Bild ändert sich nichts, denn <code>git status</code> zeigt nur, was sich seit dem
+letzten Commit geändert hat, d.h. die beiden Dateien aus den Aufgaben 1
+und 2. Die Anforderungen haben Sie bereits in Aufgabe 3 festgehalten.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-41" id="rk-41-1" value="Terminal" checked><label for="rk-41-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-41" id="rk-41-2" value="Visual Studio Code"><label for="rk-41-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git status</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>die Ansicht <strong>Source Control</strong> öffnen. Unter <strong>Changes</strong> stehen <code>kontext.md</code> und <code>zuordnung.md</code>.</p></div></div></div>
+<p>Steht dort auch <code>anforderungen.md</code>, haben Sie die Datei nach Aufgabe 3 noch
+geändert, etwa die Kommentare gelöscht; das ist in Ordnung, die Änderung
+kommt mit in den Commit. Steht dort etwas anderes (e.g., eine Datei aus
+<code>_vorlage</code> oder aus <code>ue02/</code>), haben Sie eine Datei verändert, welche Sie
+nicht ändern sollten.</p>
+<h3 id="2-commit-anlegen">2. Commit anlegen</h3>
+<p>Der zweite Commit entsteht lokal auf dem Branch <code>ue03-mmustermann</code>.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-42" id="rk-42-1" value="Terminal" checked><label for="rk-42-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-42" id="rk-42-2" value="Visual Studio Code"><label for="rk-42-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue03/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Ergebnisse der Übung 3 für mmustermann&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben den beiden Dateien klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+<h3 id="3-branch-übertragen">3. Branch übertragen</h3>
+<p>Der Push legt den Branch im Fork an und überträgt dabei beide Commits.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-43" id="rk-43-1" value="Terminal" checked><label for="rk-43-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-43" id="rk-43-2" value="Visual Studio Code"><label for="rk-43-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git push -u origin ue03-mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf <strong>Publish Branch</strong> klicken.</p></div></div></div>
+<h3 id="4-pull-request-stellen">4. Pull Request stellen</h3>
+<p>Mit dem Pull Request bitten Sie darum, den Branch in <code>main</code> des
+Originalrepositorys zu übernehmen.</p>
+<ol>
+<li>Öffnen Sie Ihren Fork im Browser und klicken Sie auf <strong>Compare &amp; pull
+request</strong>.</li>
+<li>Prüfen Sie die Richtung: links das Originalrepository mit <code>main</code> (base),
+rechts Ihr Fork mit <code>ue03-mmustermann</code> (compare).</li>
+<li>Geben Sie als Titel <code>Übung 3: Ergebnisse von mmustermann</code> an und klicken Sie auf
+<strong>Create pull request</strong>.</li>
+</ol>
+</git-szene>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfrage</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-37" id="rk-37-1" value="Frage" checked><label for="rk-37-1">Frage</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-37" id="rk-37-2" value="Musterantwort"><label for="rk-37-2">Musterantwort</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Ihr Pull Request enthält zwei Commits. Was gewinnen Sie dadurch, dass die
+Anforderungen einen eigenen Commit haben?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Ihr Pull Request enthält zwei Commits. Was gewinnen Sie dadurch, dass die
+Anforderungen einen eigenen Commit haben?</div>Der erste Commit hält Ihre Anforderungen in genau der Fassung fest, in
+welcher Sie sie ohne Hilfsmittel geschrieben haben. Ändert sich die Datei
+später, ob durch Sie selbst, durch eine andere Person oder durch einen
+KI-Agenten, zeigt Git Zeile für Zeile, was gegenüber dieser Fassung
+hinzugekommen oder entfallen ist. Ein einziger Commit am Ende hielte nur
+den letzten Stand fest.</li></ul></div></div>
+</aside>
+<h2 id="vor-der-nächsten-vorlesung--die-bausteine-lesen">Vor der nächsten Vorlesung — die Bausteine lesen</h2>
+<p class="angabe">Zu Hause, vor der nächsten Vorlesung</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p><strong>Leseauftrag.</strong> Lesen Sie vor der nächsten Vorlesung das Kapitel zu den
+Bausteinen der Spezifikation in Siedersleben (2003), <strong>S. 49–63</strong>. Hinweise
+dazu finden Sie im Moodle-Kurs. Die Vorlesung setzt die Lektüre voraus.</p>
+</aside>
+<p>Der zweite Teil der Vorlesung 3 behandelt die Bausteine der Spezifikation,
+d.h. aus welchen Teilen eine Spezifikation besteht und was in jedem davon
+steht. Lesen Sie das Kapitel selbst, denn eine Zusammenfassung durch ein
+Sprachmodell ersetzt die Lektüre nicht.</p>
+<p>Halten Sie beim Lesen Ihre Gliederung aus Übung 2
+(<code>ue02/mmustermann/spezifikation.md</code>) bereit. Achten Sie darauf, wo sich Ihre
+Abschnitte in den Bausteinen wiederfinden und was dort vorkommt, woran Sie
+nicht gedacht haben.</p>
+<h2 id="zum-weiterlesen">Zum Weiterlesen</h2>
+<ul>
+<li>Pohl, K. &amp; Rupp, C. 2021. <em>Basiswissen Requirements Engineering: Aus- und
+Weiterbildung nach IREB-Standard zum Certified Professional for
+Requirements Engineering Foundation Level</em>, 5. Auflage, dpunkt.verlag.
+Zu dieser Übung gehören die Abschnitte zu Anforderungen, Stakeholdern, den
+Arten von Anforderungen und zum Systemkontext.</li>
+<li>Siedersleben, J. (Hrsg.) 2003. <em>Softwaretechnik – Praxiswissen für
+Softwareingenieure</em>, 2. Auflage, Carl Hanser Verlag. Zum ersten Teil
+der Vorlesung 3 gehören die Seiten 23 bis 44, zu Aufgabe 2 vor allem die
+Abgrenzung gegen die Systemkonstruktion (S. 43 f.).</li>
+</ul>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

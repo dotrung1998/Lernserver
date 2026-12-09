@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übung 2 — Das Projektmodell am Fall — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Übung</div>
+    <h1>Übung 2 — Das Projektmodell am Fall</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<p>Softwaretechnik · THM, Campus Friedberg, Fachbereich MND · Prof. Dr. Carsten Lucke</p>
+<!-- Der Name des Übungsrepositorys steht hier und in Aufgabe 0.
+     Ändert er sich, an beiden Stellen anpassen. -->
+<p><strong>Übungsrepository:</strong> <code>https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen</code> <a class="extern" href="https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen" target="_blank" rel="noopener" title="In neuem Fenster öffnen">↗</a></p>
+<p class="nur-github"><em>Diese Datei ist die Quelle des Übungsblatts. Die
+Zuordnungsaufgabe und die animierte Abbildung erscheinen nur in der
+veröffentlichten Fassung auf der Seite der Veranstaltung.</em></p>
+<h2 id="worum-es-geht">Worum es geht</h2>
+<p>In der Vorlesung 2 haben Sie das Projektmodell nach Siedersleben
+kennengelernt, d.h. die sechs Phasen, deren Ergebnisse und die Rollen der
+Beteiligten. Diese Übung wendet das Modell auf einen konkreten Fall an. Am
+Ende liegen in Ihrem Verzeichnis im Übungsrepository drei Dateien — eine
+Gesprächsnotiz, ein Phasenplan und der Entwurf einer Spezifikation —, welche
+Sie als Pull Request einreichen.</p>
+<p>Alle drei Dateien sind in Markdown geschrieben, wie bereits Ihr Steckbrief
+aus Übung 1. Dort haben Sie eine Vorlage ausgefüllt; hier schreiben Sie
+selbst. Daher beginnt die Übung mit Markdown.</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p><strong>Bonuspunkt.</strong> Für diese Übung gibt es <strong>1 Bonuspunkt</strong> (1 Prozentpunkt
+auf das Klausurergebnis). Diesen erhält nur, wer <strong>bis zur Frist im
+Moodle-Kurs</strong> selbst einen Pull Request mit Inhalten gestellt hat; wie,
+steht in
+<a href="#aufgabe-4--einreichen">Aufgabe 4</a>.</p>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Inhalt</th>
+<th>Wie</th>
+<th>Zeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#aufgabe-0--vorbereiten">Aufgabe 0</a></td>
+<td>Auf den neuen Stand kommen, Branch und Verzeichnis anlegen</td>
+<td>allein, Rechner</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-1--eine-notiz-in-markdown">Aufgabe 1</a></td>
+<td>Markdown: eine Gesprächsnotiz in Form bringen, erster Commit</td>
+<td>allein, Rechner</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-2--der-phasenplan">Aufgabe 2</a></td>
+<td>Tätigkeiten den Phasen zuordnen</td>
+<td>allein, im Browser</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-3--was-geh%C3%B6rt-in-eine-spezifikation">Aufgabe 3</a></td>
+<td>Was gehört in eine Spezifikation? Eine Gliederung entwerfen</td>
+<td>allein oder Gruppe bis vier Personen</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-4--einreichen">Aufgabe 4</a></td>
+<td>Ergebnisse einreichen</td>
+<td>allein, Rechner und Browser</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-5--zugabe-rollen-besetzen">Aufgabe 5</a></td>
+<td>Zugabe: Rollen beim Kunden und im Projektteam besetzen</td>
+<td>allein oder Gruppe bis vier Personen</td>
+<td>nach Bedarf</td>
+</tr>
+<tr>
+<td><a href="#zu-hause-vertiefen--markdown-auf-github">Zu Hause vertiefen</a></td>
+<td>Markdown in einem eigenen Repository üben</td>
+<td>Browser</td>
+<td>zu Hause</td>
+</tr>
+</tbody>
+</table>
+<p>Jede Aufgabe schließt mit Kontrollfragen. Diese dienen der Selbstkontrolle:
+Wer sie beantworten kann, ohne nachzusehen, hat verstanden, worauf es in der
+Aufgabe ankam.</p>
+<p>Aufgabe 3 greift der Vorlesung mit Absicht vor. Was in eine Spezifikation
+gehört, behandeln erst die Vorlesungen 3 und 4. In der Übung entwerfen Sie
+zunächst selbst eine Gliederung, und zwar ohne Vorlage, ohne Recherche und
+ohne Sprachmodell. Ein Richtig oder Falsch gibt es dabei nicht; die
+Vorlesung greift Ihre Entwürfe wieder auf.</p>
+<p>Die Rollen kommen nur in der Zugabe vor. Stufen und Iterationen sowie die
+Planung und Schätzung eines Projekts lässt diese Übung aus.</p>
+<h2 id="der-fall">Der Fall</h2>
+<p>Sie haben mit Kommilitoninnen und Kommilitonen eine kleine Firma für
+Softwareentwicklung und Beratung gegründet. Ihr erster Kunde ist die THM.</p>
+<p>Die Hochschule möchte eine Software zur Planung und Vereinbarung von
+Terminen: Lehrende bieten Sprechstunden und Prüfungstermine an, Studierende
+buchen sie, und die Sekretariate behalten den Überblick. Bisher erfolgt die
+Vereinbarung per E-Mail, über Listen an der Bürotür oder mit Werkzeugen wie
+dem
+<a href="https://terminplaner6.dfn.de/de" target="_blank" rel="noopener">DFN-Terminplaner</a>
+oder <a href="https://doodle.com/de/" target="_blank" rel="noopener">Doodle</a>.
+Die neue Software soll über das Hochschulkonto bedienbar sein. In einer
+ersten Ausbaustufe stellt sie Termine als iCal-Datei zum Herunterladen
+bereit; eine Integration in die Kalender der Beteiligten kann später folgen.
+Zudem soll das System eine Programmierschnittstelle (i.e., eine API)
+erhalten, über welche es sich auch durch KI-Agenten steuern lässt.</p>
+<p>Alle Aufgaben dieses Blatts beziehen sich auf diesen Fall.</p>
+<h2 id="markdown-in-kürze">Markdown in Kürze</h2>
+<p>Markdown ist eine Schreibweise für Text: Sie tippen gewöhnliche Zeichen, und
+ein Programm (e.g., GitHub, Visual Studio Code oder diese Seite) stellt
+daraus Überschriften, Listen und Tabellen dar. Die Datei selbst bleibt reiner
+Text. Aus diesem Grund wird Dokumentation in Softwareprojekten i.d.R. in
+Markdown geschrieben: Git kann Zeile für Zeile zeigen, was sich geändert
+hat, und ein Pull Request lässt sich lesen und kommentieren. Bei einer Word-
+oder PDF-Datei sieht man nur, <em>dass</em> sie sich geändert hat.</p>
+<p>Hinzu kommt ein zweiter Grund. Sprachmodelle und Coding Agents arbeiten in
+Markdown; sie verstehen es als Eingabe besonders gut, formulieren ihre
+Antworten meist selbst in dieser Form und lesen auch die Anweisungen, welche
+ein Projekt ihnen mitgibt, aus Markdown-Dateien im Repository (e.g.,
+<code>AGENTS.md</code> oder <code>CLAUDE.md</code>). Wer Markdown sicher schreibt, kann solchen
+Werkzeugen genauer vorgeben, was sie tun sollen, und deren Ergebnisse
+leichter prüfen.</p>
+<p>Auf GitHub begegnet Ihnen Markdown überall dort, wo geschrieben wird: in der
+<code>README.md</code> eines Repositorys, in Issues, Pull Requests und Kommentaren. Die
+nachfolgende Übersicht folgt dem Beitrag
+<a href="https://github.blog/developer-skills/github/github-for-beginners-getting-started-with-markdown/" target="_blank" rel="noopener">GitHub for Beginners: Getting started with Markdown</a>
+aus dem GitHub-Blog (vgl. Kerr 2026, auf Englisch) und ergänzt ihn um die
+Tabelle, da Sie diese in der Übung benötigen.</p>
+<table>
+<thead>
+<tr>
+<th>Sie schreiben</th>
+<th>Es erscheint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code># Titel</code></td>
+<td>Überschrift der ersten Ebene — eine je Datei</td>
+</tr>
+<tr>
+<td><code>## Abschnitt</code>, <code>### Unterabschnitt</code></td>
+<td>Überschriften der zweiten und dritten Ebene</td>
+</tr>
+<tr>
+<td><code>**wichtig**</code></td>
+<td><strong>wichtig</strong></td>
+</tr>
+<tr>
+<td><code>*betont*</code></td>
+<td><em>betont</em></td>
+</tr>
+<tr>
+<td><code>`phasenplan.md`</code></td>
+<td><code>phasenplan.md</code> — für Dateinamen, Befehle, Code</td>
+</tr>
+<tr>
+<td><code>[THM](https://www.thm.de)</code></td>
+<td><a href="https://www.thm.de">THM</a></td>
+</tr>
+<tr>
+<td><code>- Punkt</code></td>
+<td>Punkt einer Aufzählung; vier Leerzeichen eingerückt wird daraus ein Unterpunkt</td>
+</tr>
+<tr>
+<td><code>1. Schritt</code></td>
+<td>Punkt einer nummerierten Liste. Die Nummern setzt die Darstellung: Sie beginnt mit der Zahl des ersten Punkts und zählt von dort hoch, ganz gleich, welche Zahlen vor den weiteren Punkten stehen. Steht z.B. vor jedem Punkt <code>1.</code>, erscheinen 1, 2, 3; ein eingefügter Punkt verlangt daher kein Umnummerieren.</td>
+</tr>
+<tr>
+<td><code>&gt; Hinweis</code></td>
+<td>Zitat oder eingerückter Hinweis</td>
+</tr>
+<tr>
+<td><code>![Skizze](skizze.png)</code></td>
+<td>das Bild <code>skizze.png</code>; der Text in eckigen Klammern beschreibt es</td>
+</tr>
+<tr>
+<td><code>&lt;!-- Notiz --&gt;</code></td>
+<td>nichts — ein Kommentar, der nur in der Datei steht</td>
+</tr>
+</tbody>
+</table>
+<p>Eine Tabelle besteht aus Zeilen mit senkrechten Strichen; die zweite Zeile
+aus Strichen trennt den Kopf vom Inhalt. Die beiden folgenden Beispiele
+zeigen unter „Markdown“, was Sie schreiben, und unter „Ergebnis“, was
+daraus erscheint:</p>
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Beispiel</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-24" id="rk-24-1" value="Markdown" checked><label for="rk-24-1">Markdown</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-24" id="rk-24-2" value="Ergebnis"><label for="rk-24-2">Ergebnis</label></div><div class="rk-feld rk-feld-1 rk-quelltext"><pre class="shiki thm" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">| Punkt | Wer klärt | Bis wann |</span></span>
+<span class="line"><span style="color:var(--code-foreground)">|</span><span style="color:var(--code-token-punctuation)">---</span><span style="color:var(--code-foreground)">|</span><span style="color:var(--code-token-punctuation)">---</span><span style="color:var(--code-foreground)">|</span><span style="color:var(--code-token-punctuation)">---</span><span style="color:var(--code-foreground)">|</span></span>
+<span class="line"><span style="color:var(--code-foreground)">| Zeitplan | THM | nächstes Gespräch |</span></span></code></pre></div><div class="rk-feld rk-feld-2 rk-ergebnis"><table>
+<thead>
+<tr>
+<th>Punkt</th>
+<th>Wer klärt</th>
+<th>Bis wann</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zeitplan</td>
+<td>THM</td>
+<td>nächstes Gespräch</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<p>Mehrere Zeilen Code oder Befehle stehen in einem Codeblock zwischen zwei
+Zeilen aus je drei Backticks. Die Angabe hinter den ersten Backticks (e.g.,
+<code>bash</code>, <code>java</code>, <code>markdown</code>) sorgt für die passende Einfärbung:</p>
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Beispiel</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-25" id="rk-25-1" value="Markdown" checked><label for="rk-25-1">Markdown</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-25" id="rk-25-2" value="Ergebnis"><label for="rk-25-2">Ergebnis</label></div><div class="rk-feld rk-feld-1 rk-quelltext"><pre class="shiki thm" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-string)">```bash</span></span>
+<span class="line"><span style="color:var(--code-token-comment)"># auf den Hauptstand wechseln und den neuen Stand holen</span></span>
+<span class="line"><span style="color:var(--code-token-function)">git</span><span style="color:var(--code-token-string)"> switch</span><span style="color:var(--code-token-string)"> main</span></span>
+<span class="line"><span style="color:var(--code-token-function)">git</span><span style="color:var(--code-token-string)"> pull</span></span>
+<span class="line"><span style="color:var(--code-token-string)">```</span></span></code></pre></div><div class="rk-feld rk-feld-2 rk-ergebnis"><pre class="shiki thm" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-comment)"># auf den Hauptstand wechseln und den neuen Stand holen</span></span>
+<span class="line"><span style="color:var(--code-token-function)">git</span><span style="color:var(--code-token-string)"> switch</span><span style="color:var(--code-token-string)"> main</span></span>
+<span class="line"><span style="color:var(--code-token-function)">git</span><span style="color:var(--code-token-string)"> pull</span></span></code></pre>
+</div></div>
+<p>Drei Regeln ersparen die meisten Überraschungen:</p>
+<ul>
+<li><strong>Eine Leerzeile trennt.</strong> Absätze, Listen, Tabellen und Überschriften
+brauchen davor und danach eine Leerzeile. Ein einfacher Zeilenumbruch im
+Absatz ist für Markdown nur ein Leerzeichen.</li>
+<li><strong>Nach dem Zeichen kommt ein Leerzeichen:</strong> <code># Titel</code>, <code>- Punkt</code>,
+<code>1. Schritt</code> — nicht <code>#Titel</code>.</li>
+<li><strong>Die Vorschau zeigt, was ankommt.</strong> Verlassen Sie sich nicht auf das, was
+Sie getippt haben, sondern sehen Sie nach — in Visual Studio Code oder auf
+GitHub, wo der Editor für jede <code>.md</code>-Datei den Reiter <strong>Preview</strong> hat.</li>
+</ul>
+<h2 id="aufgabe-0--vorbereiten">Aufgabe 0 — Vorbereiten</h2>
+<p class="angabe">Rechner und Browser, 10 Minuten</p>
+<ol>
+<li>
+<p>Bringen Sie Ihren Fork und Ihren Rechner auf den neuen Stand, wie im
+Übungsblatt 1 unter
+<a href="https://carstenlucke.github.io/thm_wk-1208_softwaretechnik/ue01-git-github/#vor-der-n%C3%A4chsten-%C3%BCbung--auf-den-neuen-stand-kommen">Vor der nächsten Übung</a>
+beschrieben, d.h. <strong>Sync fork</strong> im Browser, danach lokal <code>git switch main</code>
+und <code>git pull</code>. Anschließend gibt es bei Ihnen das Verzeichnis <code>ue02/</code>.</p>
+</li>
+<li>
+<p>Legen Sie für diese Übung einen eigenen Branch an. Ersetzen Sie dabei
+<code>mmustermann</code> hier und in allen weiteren Schritten durch Ihren
+GitHub-Benutzernamen in Kleinbuchstaben.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-26" id="rk-26-1" value="Terminal" checked><label for="rk-26-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-26" id="rk-26-2" value="Visual Studio Code"><label for="rk-26-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git switch -c ue02-mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>unten links auf den Branchnamen klicken, <strong>Create new branch…</strong> wählen und <code>ue02-mmustermann</code> eingeben.</p></div></div></div>
+</li>
+<li>
+<p>Kopieren Sie das Verzeichnis <code>ue02/_vorlage</code> nach <code>ue02/mmustermann</code>. Die Vorlage
+selbst bleibt unverändert.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-27" id="rk-27-1" value="Terminal" checked><label for="rk-27-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-27" id="rk-27-2" value="Visual Studio Code"><label for="rk-27-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>cp -r ue02/_vorlage ue02/mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>im Explorer den Ordner <code>_vorlage</code> kopieren, in <code>ue02</code> einfügen (<strong>Copy</strong>, <strong>Paste</strong>) und die Kopie in <code>mmustermann</code> umbenennen (<strong>Rename…</strong>).</p></div></div></div>
+</li>
+</ol>
+<p>In <code>ue02/mmustermann/</code> liegen nun <code>notiz.md</code> und <code>spezifikation.md</code>. Die dritte
+Datei, <code>phasenplan.md</code>, entsteht erst in Aufgabe 2.</p>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfrage</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-19" id="rk-19-1" value="Frage" checked><label for="rk-19-1">Frage</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-19" id="rk-19-2" value="Musterantwort"><label for="rk-19-2">Musterantwort</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Warum zweigen Sie den Branch erst ab, <em>nachdem</em> <code>main</code> auf dem neuen Stand
+ist?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Warum zweigen Sie den Branch erst ab, <em>nachdem</em> <code>main</code> auf dem neuen Stand
+ist?</div>Ein neuer Branch beginnt bei dem Commit, auf welchem Sie gerade stehen.
+Zweigen Sie vor <code>git pull</code> ab, fehlt auf Ihrem Branch das Verzeichnis
+<code>ue02/</code> mit den Vorlagen, und Sie arbeiten von Beginn an auf einem
+veralteten Stand.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-1--eine-notiz-in-markdown">Aufgabe 1 — Eine Notiz in Markdown</h2>
+<p class="angabe">Allein, auf Ihrem Rechner, 15 Minuten</p>
+<p>Nach dem ersten Gespräch mit der THM hat jemand aus Ihrer Firma eine Notiz
+getippt, allerdings ohne jede Form. Die Notiz liegt als <code>ue02/mmustermann/notiz.md</code>
+in Ihrem Verzeichnis. Bringen Sie diese in Form, ohne am Inhalt etwas zu
+ändern.</p>
+<ol>
+<li>
+<p>Öffnen Sie <code>ue02/mmustermann/notiz.md</code> und daneben die Vorschau.</p>
+<div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>die Datei öffnen und oben rechts auf <strong>Open Preview to the Side</strong> klicken; alternativ in der Befehlspalette <strong>Markdown: Open Preview to the Side</strong> wählen. Die Vorschau folgt jeder Änderung.</p></div>
+</li>
+<li>
+<p>Geben Sie der Notiz eine Überschrift der ersten Ebene und gliedern Sie
+sie mit Überschriften der zweiten Ebene in ihre vier Teile.</p>
+</li>
+<li>
+<p>Machen Sie aus dem, was heute benutzt wird, eine Aufzählung (die beiden
+Werkzeuge im Netz als Unterpunkte) und aus den nächsten Schritten eine
+nummerierte Liste.</p>
+</li>
+<li>
+<p>Machen Sie aus den offenen Punkten eine Tabelle mit drei Spalten.</p>
+</li>
+<li>
+<p>Setzen Sie die beiden Werkzeuge als Links, die Dateinamen als Code und den
+Satz der THM als Zitat. Heben Sie zudem den einen Satz, auf den es
+ankommt, fett hervor.</p>
+</li>
+<li>
+<p>Löschen Sie den Kommentar am Kopf der Datei und prüfen Sie in der
+Vorschau, ob alles so erscheint, wie Sie es beabsichtigen.</p>
+</li>
+<li>
+<p>Halten Sie die Notiz als Commit fest.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-28" id="rk-28-1" value="Terminal" checked><label for="rk-28-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-28" id="rk-28-2" value="Visual Studio Code"><label for="rk-28-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue02/mmustermann/notiz.md</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Gesprächsnotiz für mmustermann in Form bringen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben <code>notiz.md</code> klicken, die Nachricht eintragen und <strong>Commit</strong> wählen. <code>spezifikation.md</code> bleibt unter <strong>Changes</strong> stehen.</p></div></div></div>
+</li>
+</ol>
+<p>Die übrigen Dateien dieser Übung schreiben Sie auf dieselbe Weise, d.h. mit
+der Vorschau daneben.</p>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-20" id="rk-20-1" value="Fragen" checked><label for="rk-20-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-20" id="rk-20-2" value="Musterantworten"><label for="rk-20-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Was sieht eine Person, die Ihren Pull Request prüft, bei einer geänderten
+Markdown-Datei — und was sähe sie bei einer geänderten Word-Datei?</li>
+<li>Ihre Liste erscheint in der Vorschau als ein einziger Absatz. Woran liegt
+das meist?</li>
+<li>Wozu taugt ein Kommentar (<code>&lt;!-- … --&gt;</code>) in einer Vorlage, wenn er in der
+Darstellung gar nicht erscheint?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Was sieht eine Person, die Ihren Pull Request prüft, bei einer geänderten
+Markdown-Datei — und was sähe sie bei einer geänderten Word-Datei?</div>Bei der Markdown-Datei zeigt der Pull Request Zeile für Zeile, was
+hinzugekommen und was entfallen ist, und jede Zeile lässt sich
+kommentieren. Bei einer Word-Datei sieht sie nur, <em>dass</em> sich die Datei
+geändert hat, denn eine <code>.docx</code>-Datei ist kein reiner Text, sondern ein
+gepacktes Archiv.</li><li><div class="frage-wdh">Ihre Liste erscheint in der Vorschau als ein einziger Absatz. Woran liegt
+das meist?</div>Meist fehlt die Leerzeile vor der Liste. Ohne sie gelten die Zeilen als
+Fortsetzung des Absatzes darüber, und ein einfacher Zeilenumbruch ist für
+Markdown nur ein Leerzeichen. Seltener fehlt das Leerzeichen nach <code>-</code> bzw.
+<code>1.</code>.</li><li><div class="frage-wdh">Wozu taugt ein Kommentar (<code>&lt;!-- … --&gt;</code>) in einer Vorlage, wenn er in der
+Darstellung gar nicht erscheint?</div>Der Kommentar richtet sich an die Person, welche die Vorlage ausfüllt: Er
+erklärt an Ort und Stelle, was dort hingehört, ohne in der Darstellung zu
+stören. In der Datei bleibt er stehen, bis jemand ihn löscht — wie der
+Hinweis am Kopf von <code>notiz.md</code>.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-2--der-phasenplan">Aufgabe 2 — Der Phasenplan</h2>
+<p class="angabe">Allein, im Browser, 20 Minuten</p>
+<p>Im Stapel liegen Tätigkeiten aus dem Projekt „Terminplaner“. Ordnen Sie jede
+Tätigkeit der Phase zu, in welcher sie nach dem Projektmodell ihren
+Schwerpunkt hat.</p>
+<ol>
+<li>
+<p>Ziehen Sie jede Karte in ihre Phase; alternativ klicken Sie zuerst die
+Karte und danach die Phase an. Zurück in den Stapel geht es auf demselben
+Weg.</p>
+</li>
+<li>
+<p>Tragen Sie bei jeder Phase ein, welches Ergebnis an ihrem Ende steht.</p>
+</li>
+<li>
+<p>Nicht jede Karte lässt sich eindeutig zuordnen. Klicken Sie bei jeder
+Karte, bei der Sie unsicher sind, auf das Fragezeichen. Die markierten
+Karten erscheinen im gelben Kasten unter den Phasen; halten Sie dort zu
+jeder in einem Satz fest, was Sie abgewogen haben.</p>
+</li>
+<li>
+<p>Tragen Sie Ihren GitHub-Benutzernamen ein und laden Sie <code>phasenplan.md</code> herunter.</p>
+</li>
+<li>
+<p>Legen Sie die Datei in Ihr Verzeichnis <code>ue02/mmustermann/</code>.</p>
+<div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>die heruntergeladene Datei aus dem Download-Ordner in den Ordner <code>ue02/mmustermann</code> im Explorer ziehen. Alternativ im Blatt <strong>Kopieren</strong> wählen, in <code>ue02/mmustermann</code> eine Datei <code>phasenplan.md</code> anlegen (<strong>New File…</strong>) und den Text einfügen.</p></div>
+</li>
+</ol>
+<p>Der Browser merkt sich Ihren Stand, d.h. Sie können die Seite zwischendurch
+schließen. Eine Auswertung erfolgt hier nicht; die Zuordnungen werden in der
+Übung gemeinsam verglichen.</p>
+<karten-zuordnung titel="Aufgabe 2: Tätigkeiten den Phasen zuordnen" kennung="ue02-phasenplan" datei="phasenplan.md" ueberschrift="Phasenplan — Terminplaner für die THM">
+<script type="text/plain">
+fach studie --phase-studie | Studie
+fach spezifikation --phase-spezifikation | Systemspezifikation
+fach konstruktion --phase-konstruktion | Systemkonstruktion
+fach implementierung --phase-implementierung | Implementierung
+fach integration --phase-integration | Integration & Einführung
+fach wartung --phase-wartung | Wartung
+je-fach Ergebnis der Phase | Was liegt am Ende vor?
+frage Bei welchen Karten waren Sie unsicher — und was haben Sie abgewogen?
+# Die Karten stehen mit Absicht in gemischter Folge: So liegen sie im Stapel.
+karte k01 | Die Komponente „Benachrichtigung“ programmieren
+karte k02 | Eigenentwicklung, Anpassung einer Open-Source-Lösung und Kauf nebeneinanderstellen und nach Kosten und Nutzen bewerten
+karte k03 | Die THM installiert das System in ihrer eigenen Umgebung und prüft es in eigener Verantwortung
+karte k04 | Mit Lehrenden und Sekretariaten Schritt für Schritt beschreiben, wie ein Sprechstundentermin gebucht wird
+karte k05 | Einen Fehler bei der Zeitumstellung beheben, den ein Sekretariat gemeldet hat
+karte k22 | Festlegen, welche Vorgänge ein KI-Agent über die API auslösen darf — z.B. freie Termine abfragen und buchen, aber keine Prüfungstermine absagen
+karte k06 | Das System in Komponenten zerlegen — z.B. Terminverwaltung, Benachrichtigung, Anmeldung — und deren Schnittstellen festlegen
+karte k07 | Die heutige Lage aufnehmen: wie Sprechstunden und Prüfungstermine bisher vereinbart werden und wo es hakt
+karte k08 | Terminverwaltung und Benachrichtigung zusammenführen und ihr Zusammenspiel gegen Testfälle prüfen
+karte k09 | Datenbank, Programmiersprache und Web-Framework auswählen
+karte k10 | Bildschirmskizzen der Buchungsseite mit Studierenden durchgehen
+karte k11 | Eine Hotline für Fragen der Anwenderinnen und Anwender besetzen
+karte k12 | Die fertige Komponente „Terminverwaltung“ für sich testen, ehe sie mit anderen zusammenkommt
+karte k23 | Die API entwerfen: Endpunkte, Datenformat und die Anmeldung der KI-Agenten festlegen
+karte k13 | Aufwand schätzen und einen Meilensteinplan vorschlagen
+karte k14 | Festlegen, welche Angaben zu einem Termin gehören und wie Termine, Personen und Räume zusammenhängen
+karte k15 | Mit einem technischen Prototyp prüfen, ob die Anmeldung über das Hochschulkonto funktioniert
+karte k16 | Das System als Ganzes unter Federführung des Qualitätsbeauftragten gegen die Testfälle prüfen
+karte k17 | Eine Warteliste für ausgebuchte Termine nachrüsten, die sich die Lehrenden nach einem Semester wünschen
+karte k18 | Festlegen, in welcher Reihenfolge die Komponenten gebaut werden und welche Zwischenziele gelten
+karte k19 | Beschreiben, welche Termindaten mit dem Kalendersystem der Hochschule ausgetauscht werden
+karte k24 | Mit einem KI-Agenten prüfen, ob sich ein Sprechstundentermin vollständig über die API buchen lässt
+karte k20 | Probebetrieb mit einem Fachbereich, ehe die ganze Hochschule umsteigt
+karte k21 | Testfälle formulieren, an denen sich später zeigt, ob das System leistet, was vereinbart wurde
+</script>
+</karten-zuordnung>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-21" id="rk-21-1" value="Fragen" checked><label for="rk-21-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-21" id="rk-21-2" value="Musterantworten"><label for="rk-21-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Woran unterscheiden Sie eine Tätigkeit der Systemspezifikation von einer
+der Systemkonstruktion?</li>
+<li>Warum ist der Abnahmetest Sache des Auftraggebers — und was hängt an seinem
+Ausgang?</li>
+<li>Die Phasen sind keine strikte zeitliche Folge. An welcher Ihrer Karten
+zeigt sich das?</li>
+<li>Die Wartung beginnt nach der Einführung. Was unterscheidet eine neue
+Funktion in der Wartung von derselben Funktion in der Spezifikation?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Woran unterscheiden Sie eine Tätigkeit der Systemspezifikation von einer
+der Systemkonstruktion?</div>Die Systemspezifikation legt fest, <em>was</em> das System leisten soll; sie
+erfolgt zusammen mit dem Fachbereich und in dessen Sprache (e.g., Abläufe,
+Daten, Bildschirmskizzen). Die Systemkonstruktion entscheidet, <em>wie</em> das
+technisch umgesetzt wird (e.g., Komponenten, Schnittstellen, Datenbank).
+Als Probe taugt die Frage, ob der Fachbereich die Tätigkeit beurteilen
+kann: den Ablauf einer Buchung ja, die Wahl des Web-Frameworks nicht.
+Ebenso bei der API: Welche Vorgänge ein KI-Agent auslösen darf, legt die
+Spezifikation fest, Endpunkte und Datenformat die Konstruktion.</li><li><div class="frage-wdh">Warum ist der Abnahmetest Sache des Auftraggebers — und was hängt an seinem
+Ausgang?</div>Mit dem Abnahmetest prüft der Auftraggeber, ob das System leistet, was
+vereinbart wurde. Diese Prüfung kann ihm niemand abnehmen, am wenigsten
+der Auftragnehmer, dessen Arbeit geprüft wird. Daher installiert er das
+System in seiner eigenen Umgebung und wiederholt dort den Systemtest. Die
+erfolgreiche Abnahme ist zugleich ein juristischer Akt: Mit ihr gilt der
+Auftrag als erfüllt, und daran hängen i.d.R. die Zahlung und die
+Gewährleistung.</li><li><div class="frage-wdh">Die Phasen sind keine strikte zeitliche Folge. An welcher Ihrer Karten
+zeigt sich das?</div>Am deutlichsten am technischen Prototyp für die Anmeldung über das
+Hochschulkonto. Er gehört zur technischen Konstruktion, kann aber
+beginnen, während die meisten im Team noch an der Spezifikation arbeiten
+— und sein Ergebnis wirkt auf die Spezifikation zurück.</li><li><div class="frage-wdh">Die Wartung beginnt nach der Einführung. Was unterscheidet eine neue
+Funktion in der Wartung von derselben Funktion in der Spezifikation?</div>In der Spezifikation ist die Funktion eine Anforderung unter vielen,
+welche mit dem ganzen System geklärt, gebaut und abgenommen wird. In der
+Wartung ist sie ein Change Request an ein System im Betrieb: Er wird
+einzeln abgeschätzt, aus dem Wartungsbudget bezahlt und muss sich in das
+Bestehende einfügen, ohne es zu beschädigen. Die Warteliste etwa wünschen
+sich die Lehrenden erst, nachdem sie ein Semester mit dem System
+gearbeitet haben.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-3--was-gehört-in-eine-spezifikation">Aufgabe 3 — Was gehört in eine Spezifikation?</h2>
+<p class="angabe">Allein oder in einer Gruppe bis vier Personen, ohne Hilfsmittel, 30 Minuten</p>
+<p>Die THM hat sich entschieden: Ihre Firma erstellt zunächst nur die
+Spezifikation des Terminplaners. Konstruktion und Implementierung übernimmt
+danach ein Entwicklerteam der Hochschule, welches bei keinem Ihrer Gespräche
+dabei war und daher ausschließlich auf Ihr Dokument angewiesen ist.</p>
+<p>Eine vollständige Spezifikation entsteht nicht in einer halben Stunde.
+Entwerfen Sie stattdessen deren Gliederung, jeweils mit einem Beispiel.</p>
+<p>Ohne Hilfsmittel heißt: kein Lehrbuch, keine Suche im Netz, kein
+Sprachmodell und keine Folien der kommenden Vorlesungen. Gefragt sind Ihre
+eigenen Überlegungen.</p>
+<ol>
+<li><strong>Allein, 5 Minuten.</strong> Notieren Sie für sich: Was muss das Entwicklerteam
+wissen, um den Terminplaner bauen zu können, ohne bei Ihnen nachzufragen?</li>
+<li><strong>Gliederung.</strong> In der Gruppe legen Sie zuerst Ihre Notizen zusammen: Was
+gehört zusammen, was fehlt noch? Bilden Sie daraus die Gliederung Ihrer
+Spezifikation, d.h. Abschnitte und Unterabschnitte in einer Reihenfolge,
+welche Sie begründen können.</li>
+<li><strong>Ein Beispiel je Abschnitt.</strong> Zeigen Sie zu jedem Abschnitt an einem
+Beispiel aus dem Terminplaner, wie Sie den Sachverhalt dort festhalten
+würden, z.B. als Text, Tabelle, Liste oder beschriebene Skizze. Zwei bis
+drei Zeilen genügen.</li>
+<li><strong>Festhalten.</strong> Tragen Sie Gliederung und Beispiele in
+<code>ue02/mmustermann/spezifikation.md</code> ein: die Abschnitte als Überschriften, das
+Beispiel darunter.</li>
+<li><strong>Wer mitgearbeitet hat, steht im Kopf.</strong> Tragen Sie dort die
+GitHub-Benutzernamen aller Personen ein, die an der Datei mitgearbeitet
+haben — auch bei Einzelarbeit, dann also nur Ihren eigenen. Eingereicht
+wird dennoch einzeln: In der Gruppe legt jedes Mitglied die gemeinsame
+Datei im eigenen Verzeichnis ab und stellt einen eigenen Pull Request
+(vgl. den Hinweis in <a href="#aufgabe-4--einreichen">Aufgabe 4</a>).</li>
+</ol>
+<aside class="fragen"><p class="fragen-kopf">Kontrollfragen</p>
+<ul>
+<li>Welcher Abschnitt richtet sich eher an den Fachbereich, welcher eher an das
+Entwicklerteam — und woran merkt man das am Beispiel?</li>
+<li>Zu welchem Abschnitt fiel Ihnen das Beispiel am schwersten, und woran lag
+es?</li>
+<li>Angenommen, das Entwicklerteam baut genau das, was in Ihrem Dokument steht:
+Wo würde es am ehesten etwas anderes bauen, als die THM sich vorgestellt
+hat?</li>
+</ul>
+</aside>
+<h2 id="aufgabe-4--einreichen">Aufgabe 4 — Einreichen</h2>
+<p class="angabe">Rechner und Browser, 10 Minuten</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p>Für diese Übung gibt es 1 Bonuspunkt. Diesen erhält nur, wer bis zur
+Frist im Moodle-Kurs selbst einen Pull Request mit Inhalten gestellt hat.</p>
+<p>Gruppenarbeit reicht daher jedes Mitglied selbst ein. Haben Sie die
+Aufgabe 3 oder 5 in einer Gruppe bearbeitet, legt jedes Mitglied die
+gemeinsamen Dateien in seinem eigenen Verzeichnis ab, überträgt sie in
+seinen eigenen Fork und stellt einen eigenen Pull Request. Die
+Benutzernamen im Kopf der Dateien ergänzen dies lediglich; sie ersetzen
+den eigenen Pull Request nicht.</p>
+</aside>
+<git-szene orte="original fork lokal" titel="Aufgabe 4: die Ergebnisse einreichen">
+<script type="text/plain">
+original init main 1d1adde abf1145 d2f7a90 4e8b6a3
+fork von original
+lokal clone fork
+lokal switch -c ue02-mmustermann
+lokal commit b52f1c8
+= Nach Aufgabe 1: Auf dem Branch `ue02-mmustermann` liegt lokal ein Commit mit Ihrer Notiz. Die beiden übrigen Dateien stehen im Arbeitsverzeichnis, sind jedoch noch nicht festgehalten.
+> $ git status
+> $ git commit -m "Ergebnisse der Übung 2 für mmustermann"
+lokal commit 7c2d9e5
+> $ git push -u origin ue02-mmustermann
+lokal push
+> Browser: Compare & pull request
+pr open ue02-mmustermann
+</script>
+<h3 id="1-nachsehen-was-sich-geändert-hat">1. Nachsehen, was sich geändert hat</h3>
+<p>Am Bild ändert sich nichts, denn <code>git status</code> zeigt nur, was sich seit dem
+letzten Commit geändert hat, d.h. die beiden Dateien, welche nach der Notiz
+entstanden sind.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-29" id="rk-29-1" value="Terminal" checked><label for="rk-29-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-29" id="rk-29-2" value="Visual Studio Code"><label for="rk-29-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git status</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>die Ansicht <strong>Source Control</strong> öffnen. Unter <strong>Changes</strong> stehen <code>phasenplan.md</code> und <code>spezifikation.md</code>.</p></div></div></div>
+<p>Steht dort etwas anderes (e.g., eine Datei aus <code>_vorlage</code>), haben Sie die
+Vorlage verändert statt Ihrer Kopie.</p>
+<h3 id="2-commit-anlegen">2. Commit anlegen</h3>
+<p>Der zweite Commit entsteht lokal auf dem Branch <code>ue02-mmustermann</code>.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-30" id="rk-30-1" value="Terminal" checked><label for="rk-30-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-30" id="rk-30-2" value="Visual Studio Code"><label for="rk-30-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue02/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Ergebnisse der Übung 2 für mmustermann&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben den beiden Dateien klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+<h3 id="3-branch-übertragen">3. Branch übertragen</h3>
+<p>Der Push legt den Branch im Fork an und überträgt dabei beide Commits.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-31" id="rk-31-1" value="Terminal" checked><label for="rk-31-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-31" id="rk-31-2" value="Visual Studio Code"><label for="rk-31-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git push -u origin ue02-mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf <strong>Publish Branch</strong> klicken.</p></div></div></div>
+<h3 id="4-pull-request-stellen">4. Pull Request stellen</h3>
+<p>Mit dem Pull Request bitten Sie darum, den Branch in <code>main</code> des
+Originalrepositorys zu übernehmen.</p>
+<ol>
+<li>Öffnen Sie Ihren Fork im Browser und klicken Sie auf <strong>Compare &amp; pull
+request</strong>.</li>
+<li>Prüfen Sie die Richtung: links das Originalrepository mit <code>main</code> (base),
+rechts Ihr Fork mit <code>ue02-mmustermann</code> (compare).</li>
+<li>Geben Sie als Titel <code>Übung 2: Ergebnisse von mmustermann</code> an und klicken Sie auf
+<strong>Create pull request</strong>.</li>
+</ol>
+</git-szene>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-22" id="rk-22-1" value="Fragen" checked><label for="rk-22-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-22" id="rk-22-2" value="Musterantworten"><label for="rk-22-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Warum reichen Sie die Übung 2 auf einem neuen Branch ein und nicht auf dem
+Branch Ihres Steckbriefs?</li>
+<li>Die Gruppe hat eine gemeinsame <code>spezifikation.md</code>, jedes Mitglied reicht
+sie im eigenen Verzeichnis ein. Warum kommen sich die Pull Requests dabei
+nicht in die Quere?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Warum reichen Sie die Übung 2 auf einem neuen Branch ein und nicht auf dem
+Branch Ihres Steckbriefs?</div>Ein Pull Request umfasst alle Commits seines Branches, welche <code>main</code> noch
+nicht enthält. Ist der Pull Request aus Übung 1 noch offen, würde ein
+weiterer Push auf den Branch des Steckbriefs ihn um die Übung 2
+erweitern; ist er bereits gemergt, fehlt dem alten Branch das Verzeichnis
+<code>ue02/</code>. Ein eigener Branch je Übung, abgezweigt vom aktuellen <code>main</code>,
+hält die Einreichungen getrennt — jede lässt sich für sich prüfen und
+mergen.</li><li><div class="frage-wdh">Die Gruppe hat eine gemeinsame <code>spezifikation.md</code>, jedes Mitglied reicht
+sie im eigenen Verzeichnis ein. Warum kommen sich die Pull Requests dabei
+nicht in die Quere?</div>Jede Person legt die Datei in ihrem eigenen Verzeichnis ab, auf einem
+eigenen Branch in ihrem eigenen Fork. Die Pull Requests ändern daher
+verschiedene Dateien, und Git kann sie nacheinander mergen, ohne dass ein
+Konflikt entsteht. Dass die Dateien denselben Inhalt haben, stört Git
+nicht.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-5--zugabe-rollen-besetzen">Aufgabe 5 — Zugabe: Rollen besetzen</h2>
+<p class="angabe">Allein oder in einer Gruppe bis vier Personen, nach Bedarf</p>
+<p>Kopieren Sie <code>ue02/_zugabe/rollen.md</code> nach <code>ue02/mmustermann/rollen.md</code> und arbeiten
+Sie in dieser Kopie; im Kopf der Datei tragen Sie die GitHub-Benutzernamen
+aller Personen ein, die mitgearbeitet haben, bei Einzelarbeit also nur Ihren
+eigenen. Eingereicht wird dennoch einzeln: In der Gruppe legt jedes Mitglied
+die gemeinsame Datei im eigenen Verzeichnis ab und nimmt sie in seinen
+eigenen Pull Request auf (vgl. den Hinweis in
+<a href="#aufgabe-4--einreichen">Aufgabe 4</a>).</p>
+<ol>
+<li><strong>Der Kunde.</strong> Die Vorlesung unterscheidet beim Kunden den Fachbereich —
+d.h. den eigentlichen Auftraggeber — und den IT-Bereich. Wer ist das im
+Fall des Terminplaners an der THM? Tragen Sie beides ein und begründen Sie
+jeweils in einem Satz, woran Sie es festmachen.</li>
+<li><strong>Das Projektteam.</strong> Ihre Firma besteht aus vier Personen. Besetzen Sie
+die Rollen Projektmanager, Projektleiter, Chefdesigner, Entwickler und
+Qualitätsbeauftragter. Da mindestens eine Person mehrere Rollen trägt,
+entscheiden Sie, welche Rollen Sie zusammenlegen und welche Sie getrennt
+halten.</li>
+<li><strong>Drei Situationen.</strong> Halten Sie zu jeder fest, wer entscheidet und wer
+davon erfahren muss:
+<ul>
+<li>Während der Implementierung wünscht sich ein Sekretariat zusätzlich eine
+Raumbuchung.</li>
+<li>Der Systemtest zeigt, dass Benachrichtigungen bei vielen gleichzeitigen
+Buchungen erst nach Minuten ankommen.</li>
+<li>Um den Einführungstermin zu halten, braucht das Projekt zwei weitere
+Entwickler.</li>
+</ul>
+</li>
+</ol>
+<p>Nehmen Sie die Datei mit einem weiteren Commit in Ihren Pull Request auf.
+Der Push genügt: Der Pull Request folgt dem Branch.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-32" id="rk-32-1" value="Terminal" checked><label for="rk-32-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-32" id="rk-32-2" value="Visual Studio Code"><label for="rk-32-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue02/mmustermann/rollen.md</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Zugabe: Rollen für mmustermann&quot;</span>
+<span class="eingabe"><span class="prompt">$ </span>git push</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben <code>rollen.md</code> klicken, die Nachricht eintragen, <strong>Commit</strong> wählen und danach <strong>Sync Changes</strong> klicken.</p></div></div></div>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-23" id="rk-23-1" value="Fragen" checked><label for="rk-23-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-23" id="rk-23-2" value="Musterantworten"><label for="rk-23-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Warum ist der IT-Bereich des Kunden nicht der Auftraggeber, obwohl er das
+fertige System übernimmt und betreibt?</li>
+<li>Welche zwei Rollen würden Sie auch in einem kleinen Projekt nicht
+derselben Person geben — und was ginge sonst verloren?</li>
+<li>Worin unterscheiden sich die Verantwortung des Projektmanagers und die des
+Projektleiters?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Warum ist der IT-Bereich des Kunden nicht der Auftraggeber, obwohl er das
+fertige System übernimmt und betreibt?</div>Auftraggeber ist der Fachbereich, d.h. die Gruppe, deren Ziele das
+Projekt erreichen soll. Er beschafft Budget und Ressourcen und trifft die
+grundsätzlichen Entscheidungen; bei ihm sitzen die Endanwender, im Fall
+also Lehrende, Studierende und Sekretariate. Der IT-Bereich (an der THM das
+Rechenzentrum) betreibt das System und stellt die Systembasis bereit. Er
+ist selbst Auftragnehmer des Fachbereichs: Wer ein System betreibt,
+bestimmt damit noch nicht, was es leisten soll.</li><li><div class="frage-wdh">Welche zwei Rollen würden Sie auch in einem kleinen Projekt nicht
+derselben Person geben — und was ginge sonst verloren?</div>Entwickler und Qualitätsbeauftragter. Wer das eigene Ergebnis prüft,
+übersieht eher die eigenen Fehler, und unter Termindruck wird die
+Prüfung als Erstes gekürzt. Verloren ginge die unabhängige Sicht auf die
+Qualität.</li><li><div class="frage-wdh">Worin unterscheiden sich die Verantwortung des Projektmanagers und die des
+Projektleiters?</div>Der Projektmanager trägt die Gesamtverantwortung: Er stellt Personal,
+Budget und Räume bereit und besetzt die Rollen. Der Projektleiter
+verantwortet die Qualität der Ergebnisse, leitet das Team im Alltag und
+berichtet dem Projektmanager in Statusberichten. Über zwei weitere
+Entwickler entscheidet daher der Projektmanager; der Projektleiter meldet
+den Bedarf.</li></ul></div></div>
+</aside>
+<h2 id="zu-hause-vertiefen--markdown-auf-github">Zu Hause vertiefen — Markdown auf GitHub</h2>
+<p class="angabe">Im Browser, zu Hause</p>
+<p><a href="https://github.com/skills/communicate-using-markdown" target="_blank" rel="noopener">Communicate using Markdown</a> <a class="extern" href="https://github.com/skills/communicate-using-markdown" target="_blank" rel="noopener" title="In neuem Fenster öffnen">↗</a>
+ist ein kurzer Kurs von GitHub Skills (auf Englisch). Sie legen daraus ein
+eigenes Repository an und bekommen dort Schritt für Schritt Aufgaben gestellt.</p>
+<ul>
+<li><strong>Passt zu Aufgabe 1:</strong> Überschriften, Listen und Links — dieselben
+Elemente wie dort, jedoch in einem eigenen Repository statt in einer
+Vorlage.</li>
+<li><strong>Geht darüber hinaus:</strong> Bilder einbinden; diese Übung erwähnt sie nur.</li>
+</ul>
+<p>Für Tabellen bleibt das Beispiel aus <a href="#markdown-in-k%C3%BCrze">Markdown in Kürze</a>
+die Referenz.</p>
+<h2 id="zum-weiterlesen">Zum Weiterlesen</h2>
+<ul>
+<li>
+<p>Kerr, K. 2026. <em>GitHub for Beginners: Getting started with Markdown.</em>
+GitHub Blog, 28. April 2026.
+<a href="https://github.blog/developer-skills/github/github-for-beginners-getting-started-with-markdown/">https://github.blog/developer-skills/github/github-for-beginners-getting-started-with-markdown/</a>.
+Die Grundlage des Abschnitts „Markdown in Kürze“.</p>
+</li>
+<li>
+<p>GitHub Docs. <em>Grundlegende Schreib- und Formatierungssyntax.</em>
+<a href="https://docs.github.com/de/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">https://docs.github.com/de/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax</a>.
+Alles, was GitHub an Markdown darstellt — mehr, als diese Übung benötigt.</p>
+</li>
+<li>
+<p>Siedersleben, J. (Hrsg.) 2003. <em>Softwaretechnik — Praxiswissen für
+Softwareingenieure</em>, 2. Auflage, Carl Hanser Verlag. Zu dieser Übung
+gehören die Seiten 7 bis 17: Beteiligte, Phasen und Stufen.</p>
+</li>
+</ul>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

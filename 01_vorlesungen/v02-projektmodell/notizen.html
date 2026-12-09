@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V02 — Ein Projektmodell für Softwareprojekte — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Foliennotizen</div>
+    <h1>V02 — Ein Projektmodell für Softwareprojekte</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="./">Zu den Folien</a> · <a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<h2 id="folie-3"><a href="./#/3">Folie 3</a> — Darstellungskonventionen</h2>
+<p>Dies ist eine Foliennotiz — so sehen die Detailinformationen aus, auf die der Hinweis am Folienfuß verweist.</p>
+<p>Nicht jede Folie hat eine. Wo eine steht, enthält sie, was auf der Folie keinen Platz hat: Erläuterungen, Belege und Zahlen, Begriffserklärungen und Hinweise zur Einordnung.</p>
+<p>Die Notizen ersetzen weder die Vorlesung noch die Literatur. Sie sollen helfen, den Gedankengang einer Folie bei der Nachbereitung nachzuvollziehen.</p>
+
+<h2 id="folie-36"><a href="./#/36">Folie 36</a> — Was gilt noch — mit KI und Coding Agents?</h2>
+<p>Belege zur Bilanz (Stand Oktober 2026):<br>
+Teamgebirge — Faros AI 2025 (Hersteller-Telemetrie, 10.000 Entwickler, 1.255 Teams): Teams mit hoher KI-Nutzung mergen 98 % mehr Pull Requests, die Review-Zeit steigt aber um 91 %; auf Organisationsebene keine messbare Verbesserung der Liefermetriken. Der einzelne Entwickler schafft mehr, die Organisation liefert nicht im gleichen Maß schneller. DORA 2025: KI als Verstärker, höhere Instabilität. METR: 2025 erfahrene Entwickler 19 % langsamer; Folgestudie 02/2026 schätzt 18 % schneller (ursprüngliche Teilnehmer) bzw. 4 % schneller (neue), beides nicht signifikant und laut METR unzuverlässig — viele wollten nicht mehr ohne KI arbeiten.<br>
+Team und Rollen — dünne Datenlage, vor allem Einzelfälle: Vilas Boas et al. 2026 (arXiv 2605.18461): ein Staff Engineer mit vier Agenten liefert ein für vier Personen geplantes Vorhaben in der halben Zeit; Grenze sind Qualität der Spezifikation und Wissen über das Unternehmen, nicht das Modell. Gegenposition: Koordinationsaufwand (Brooks) gilt auch für Agenten.<br>
+Spezifikation — Prototypen ersetzen das Fachkonzept nicht, sie schärfen es (Uber, 04/2026). Skepsis gegenüber Spec-Driven Development bei Böckeler (<a href="http://martinfowler.com">martinfowler.com</a>, 10/2025): viel Vorab-Spezifikation, Agenten halten sich nicht zuverlässig daran. Vorsicht: Ein Prototyp wirkt fertig und zeigt keine nicht-funktionalen Anforderungen.<br>
+Iterationen — die Verschiebung stammt aus der agilen Bewegung, KI verstärkt sie nur. DORA 2025: kleine Arbeitspakete werden mit KI wichtiger, nicht unwichtiger.<br>
+Unverändert: Phasen, Kunde mit Fachbereich und IT-Bereich, Abnahme als juristischer Akt.</p>
+
+<h2 id="folie-37"><a href="./#/37">Folie 37</a> — Cognitive Debt</h2>
+<p>Cognitive Debt nach Margaret-Anne Storey (University of Victoria), Blogbeitrag 09.02.2026 und arXiv 2603.22106 („Triple Debt Model“; konzeptioneller Rahmen, kein Experiment).</p>
+<ul>
+<li>Ausgangspunkt: Peter Naur, „Programming as Theory Building“ (1985) — ein Programm ist eine Theorie in den Köpfen der Entwickler, verteilt über das Team.</li>
+<li>Anekdote: Studierendenteams bauen ein Semester lang ein Produkt. In Woche 7/8 kann ein Team keine einfache Änderung mehr machen, ohne etwas zu zerbrechen. Vermutet wurde Technical Debt; tatsächlich konnte niemand mehr erklären, warum Entscheidungen getroffen wurden und wie die Teile zusammenhängen.</li>
+<li>Warnzeichen: Zögern vor Änderungen aus Angst vor Nebenwirkungen; Wissen hängt an ein oder zwei Personen; das System wird zur Blackbox.</li>
+<li>Mehr Agenten heißt mehr Koordination und mehr unsichtbare Entscheidungen (Brooks). Agenten können Änderungen zusammenfassen, die menschliche Aufnahmefähigkeit bleibt die Grenze.</li>
+<li>Passend dazu: Faros AI 2025 — Review-Zeit +91 % bei 98 % mehr Pull Requests; das Review wird zum Engpass und zugleich zur Stelle, an der Verständnis entsteht.</li>
+<li>Anthropic 01/2026 (randomisiert, rund 50 Entwickler, unbekannte Python-Bibliothek): KI-Gruppe im Verständnistest etwa 50 % gegenüber 67 %, größter Rückstand beim Debugging; wer die KI nach Konzepten fragte statt Code erzeugen zu lassen, schnitt gut ab. Zahlen aus Sekundärquellen.</li>
+<li>Der Schluss im Merksatz (Zwischenergebnisse gegen Intent Debt) ist die Lesart dieser Vorlesung, nicht Storeys Aussage.</li>
+</ul>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

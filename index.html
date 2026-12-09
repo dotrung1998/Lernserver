@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernserver</title>
+<style>
+  :root {
+    --bg: #313338;
+    --panel: #2b2d31;
+    --rail: #1e1f22;
+    --text: #dbdee1;
+    --muted: #949ba4;
+    --accent: #5865f2;
+    --line: #3f4147;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "gg sans", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: var(--rail);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 24px;
+  }
+  .bar {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .bar h1 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.2px;
+  }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 24px 56px;
+  }
+  .lead {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .intro {
+    margin: 0 0 32px;
+    max-width: 58ch;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  }
+  .card:hover {
+    background: #313338;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .uni {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--rail);
+    color: var(--muted);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+  .card p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--muted);
+    flex: 1;
+  }
+  .open {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  footer {
+    border-top: 1px solid var(--line);
+    background: var(--rail);
+    padding: 16px 24px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer .bar { display: block; }
+  @media (max-width: 520px) {
+    main { padding: 32px 16px 40px; }
+    .lead { font-size: 22px; }
+    header, footer { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="mark">L</div>
+    <h1>Lernserver</h1>
+  </div>
+</header>
+
+<main>
+  <p class="lead">Lernseiten für drei Kurse</p>
+  <p class="intro">Ein Einstieg für alle Lernseiten. Jede Karte öffnet die Lernseite eines Kurses. Die Seiten liegen unverändert in diesem Repository.</p>
+
+  <div class="grid">
+    <a class="card" href="iv/">
+      <span class="uni">JLU</span>
+      <h2>Informationsvisualisierung</h2>
+      <p>Interaktive Lernseite zur Vorlesung Informationsvisualisierung mit Grafiken und Übungen.</p>
+      <span class="open">Lernseite öffnen</span>
+    </a>
+
+    <a class="card" href="projektplanung/">
+      <span class="uni">JLU</span>
+      <h2>Projektplanung</h2>
+      <p>Lernseite zum Kurs Projektplanung im Modul Data Analytics.</p>
+      <span class="open">Lernseite öffnen</span>
+    </a>
+
+    <a class="card" href="thm/">
+      <span class="uni">THM</span>
+      <h2>Softwaretechnik</h2>
+      <p>Lernseite zur Vorlesung Softwaretechnik mit Vorlesungen, Übungen und Material.</p>
+      <span class="open">Lernseite öffnen</span>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="bar">Quellen: dotrung1998/JLU_Informationsvisualisierung, dotrung1998/JLU_Projektplannung, dotrung1998/THM_Softwaretechnik</div>
+</footer>
+</body>
+</html>

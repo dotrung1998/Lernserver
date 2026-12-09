@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V03 — Systemspezifikation und Bausteine der Spezifikation — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Foliennotizen</div>
+    <h1>V03 — Systemspezifikation und Bausteine der Spezifikation</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="./">Zu den Folien</a> · <a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<h2 id="folie-3"><a href="./#/3">Folie 3</a> — Darstellungskonventionen</h2>
+<p>Dies ist eine Foliennotiz — so sehen die Detailinformationen aus, auf die der Hinweis am Folienfuß verweist.</p>
+<p>Nicht jede Folie hat eine. Wo eine steht, enthält sie, was auf der Folie keinen Platz hat: Erläuterungen, Belege und Zahlen, Begriffserklärungen und Hinweise zur Einordnung.</p>
+<p>Die Notizen ersetzen weder die Vorlesung noch die Literatur. Sie sollen helfen, den Gedankengang einer Folie bei der Nachbereitung nachzuvollziehen.</p>
+
+<h2 id="folie-14"><a href="./#/14">Folie 14</a> — Überblick über Spezifikationsmethoden</h2>
+<p>Die Ansätze im Zeitstrahl:</p>
+<ul>
+<li>„Victorian Novel“ (vor 1978) — Anforderungen als langer Fließtext ohne feste Struktur. Kein Ansatz im eigentlichen Sinn, sondern der Zustand, gegen den sich die Methoden richten.</li>
+<li>Structured Analysis (Tom DeMarco, 1978) — das System als Netz von Prozessen, die Daten umformen. Datenflussdiagramme zeigen, woher Daten kommen, wohin sie fließen und wo sie gespeichert werden; ein Data Dictionary definiert jedes Datum, Mini-Specs beschreiben die elementaren Prozesse. Vom Kontextdiagramm aus wird schrittweise verfeinert. Schwäche: Daten und Funktionen stehen getrennt, und beim Übergang in den objektorientierten Entwurf bricht die Struktur.</li>
+<li>Sachbearbeiter-Modell (sd&amp;m, Johannes Siedersleben, 1988) — Methode aus der Projektpraxis des Beratungshauses sd&amp;m: Beschrieben wird, was die Sachbearbeiter am System sehen und tun — Datenmodell, Anwendungsfälle, Dialoge, Batches. Aus dieser Linie stammen die Bausteine der Spezifikation im letzten Teil dieser Vorlesung.</li>
+<li>Objektorientierte Analyse (Grady Booch, James Rumbaugh, 1991) — die Fachwelt als Objekte, die Daten und Verhalten bündeln, gruppiert in Klassen mit Beziehungen. Dieselben Begriffe tragen von der Analyse bis in den Code. Rumbaughs Fassung heißt OMT (Object Modeling Technique).</li>
+<li>Use Cases (Ivar Jacobson, 1992) — ein Anwendungsfall beschreibt, wie ein Akteur mit dem System ein für ihn nützliches Ergebnis erreicht. Ausgangspunkt sind damit Abläufe aus Sicht der Nutzer, nicht Klassen; Jacobson weitete das zum Modell der Geschäftsprozesse aus.</li>
+<li>Unified Modeling Language (Booch, Rumbaugh, Jacobson, ab 1996) — die drei vereinheitlichen ihre Notationen, 1997 wird die UML Standard der Object Management Group (OMG). Die UML ist eine Notation, keine Methode: Sie sagt, wie man ein Modell zeichnet, nicht, in welcher Reihenfolge man vorgeht.</li>
+<li>Analysis Patterns (Martin Fowler, 1997) — bewährte fachliche Modelle zum Wiederverwenden, etwa für Parteien und Verantwortlichkeiten, Messungen oder Buchungen. Nicht jedes Projekt soll seine Fachwelt von Grund auf neu modellieren.</li>
+</ul>
+
+<h2 id="folie-16"><a href="./#/16">Folie 16</a> — Wie es weiterging: vom Dokument zum Gespräch</h2>
+<p>Die Ansätze im Zeitstrahl:</p>
+<ul>
+<li>User Stories (Kent Beck, 1999, im Extreme Programming) — eine kurze Anforderung aus Sicht eines Nutzers; die Formel „Als … möchte ich …, damit …“ kam um 2001 hinzu. Nach Ron Jeffries gehören drei Dinge dazu: die Karte (Card), das Gespräch, in dem die Details geklärt werden (Conversation), und die Akzeptanzkriterien, an denen sich die Erfüllung prüfen lässt (Confirmation).</li>
+<li>Domain-Driven Design (Eric Evans, 2003) — Fachleute und Entwickler sprechen eine gemeinsame Fachsprache (Ubiquitous Language), die sich bis in den Code fortsetzt. Große Fachwelten werden in Bereiche mit eigenem Modell geschnitten (Bounded Contexts). Eher Entwurfs- als Spezifikationsansatz, prägt aber, wie man Fachlichkeit erhebt.</li>
+<li>Behaviour-Driven Development (Dan North, 2006) — Verhalten wird als Szenario im Schema Gegeben / Wenn / Dann (Given / When / Then) beschrieben, in einer Sprache, die Fachbereich und Entwicklung gleichermaßen lesen. Werkzeuge wie Cucumber führen die Szenarien als Tests aus.</li>
+<li>Specification by Example (Gojko Adzic, 2011) — Fachbereich, Entwicklung und Test klären eine Anforderung gemeinsam an konkreten Beispielen: Bei Eingabe X erwarten wir Y. Die Beispiele werden automatisiert geprüft; weil sie bei jeder Änderung mitlaufen, veralten sie nicht wie ein Dokument (lebende Dokumentation).</li>
+<li>Event Storming (Alberto Brandolini, 2013) — Workshop-Format: Die Beteiligten kleben fachliche Ereignisse („Bestellung aufgegeben“) auf Haftnotizen in zeitlicher Folge an eine lange Wand, ergänzt um auslösende Befehle, Akteure und offene Fragen. Ergebnis ist ein schneller, gemeinsamer Überblick über einen Geschäftsprozess.</li>
+<li>Spec-Driven Development (ab 2025, etwa GitHub Spec Kit, AWS Kiro) — zuerst entsteht eine Spezifikation aus Anforderungen, Entwurf und Aufgabenliste, meist als Markdown-Dateien im Repository; ein KI-Agent erzeugt daraus den Code. Kritik: viel Vorab-Spezifikation, an die sich die Agenten nicht zuverlässig halten (Böckeler, <a href="http://martinfowler.com">martinfowler.com</a>, 10/2025).<br>
+Gemeinsam ist den agilen Ansätzen: Die Spezifikation entsteht im Gespräch und wird an Beispielen und Tests überprüfbar. Spec-Driven Development kehrt ein Stück weit zum Dokument zurück, weil der Agent den Kontext schriftlich braucht, den unter Menschen das Gespräch liefert.</li>
+</ul>
+
+<h2 id="folie-19"><a href="./#/19">Folie 19</a> — Definition: Anforderung</h2>
+<p>Die Definition nennt drei Bedeutungen desselben Wortes, wie ein Wörterbucheintrag — keine drei Merkmale, die zusammen erfüllt sein müssen. „Anforderung“ meint je nach Zusammenhang etwas anderes; deshalb wirken die drei Teile auf den ersten Blick redundant.</p>
+<p>(1) Das Bedürfnis — die Anforderung liegt beim Menschen, noch bevor es ein System gibt: Jemand hat ein Problem oder verfolgt ein Ziel. Das ist das Warum, und es gehört dem Stakeholder (Begriff auf der nächsten Folie).</p>
+<p>(2) Die Fähigkeit oder Eigenschaft — die Anforderung liegt beim System: Was muss es können oder an sich haben? Die Unterscheidung bereitet die Arten von Anforderungen vor: Eine Fähigkeit ist eine funktionale Anforderung, eine Eigenschaft eine Qualitätsanforderung oder Randbedingung.</p>
+<p>(3) Die dokumentierte Repräsentation — das Artefakt, also der aufgeschriebene Satz, das Ticket, die User Story. Nur damit arbeitet das Requirements Engineering tatsächlich: Es lässt sich prüfen, abstimmen, versionieren und verfolgen. Zwei Folgerungen:</p>
+<ul>
+<li>Eine Anforderung gibt es auch, wenn sie niemand aufgeschrieben hat (implizite Anforderung) — und gerade sie wird leicht vergessen.</li>
+<li>Die Dokumentation kann vom Bedürfnis abweichen; davon handelt die Karikatur »Was der Anwender wollte …«.</li>
+</ul>
+<p>Kurz: (1) das Warum beim Menschen, (2) das Was beim System, (3) die Form auf dem Papier. Der Weg von (1) über (2) zu (3) ist im Kleinen der Weg der Spezifikation.</p>
+<p>Ältere Auflagen (etwa Pohl und Rupp, 2011) übersetzen die Definition aus IEEE 610.12-1990: Eine Anforderung ist (1) eine Bedingung oder Fähigkeit, die ein Benutzer zur Lösung eines Problems oder zur Erreichung eines Ziels benötigt, (2) eine Bedingung oder Fähigkeit, die ein System erfüllen oder besitzen muss, um einen Vertrag, eine Norm, eine Spezifikation oder ein anderes formell vorgegebenes Dokument zu erfüllen, (3) eine dokumentierte Repräsentation einer Bedingung oder Fähigkeit gemäß (1) oder (2). Dort unterscheiden sich (1) und (2) vor allem in der Herkunft — Ziel eines Nutzers oder formelle Vorgabe von außen.</p>
+<p>Quelle: Pohl und Rupp (2021), S. 1, Definition 1–1, übersetzt aus Glinz (2020).</p>
+
+<h2 id="folie-22"><a href="./#/22">Folie 22</a> — Definition: Requirements Engineering</h2>
+<p>Definition 1–3 nach Pohl und Rupp (2021), übersetzt aus dem IREB-Glossar (Glinz, 2020). Der Satz besteht aus drei Teilen:</p>
+<ul>
+<li>Wie: systematisch und diszipliniert — Requirements Engineering folgt einem geplanten Vorgehen mit erprobten Techniken, statt Anforderungen nebenbei einzusammeln.</li>
+<li>Was: Spezifikation und Management — Anforderungen werden nicht nur einmal festgehalten (Spezifikation), sondern über die Lebensdauer des Systems gepflegt, geändert und nachverfolgt (Management).</li>
+<li>Wozu: Das Ziel hat zwei Seiten. Positiv: verstehen, was die Stakeholder wollen und brauchen. Negativ: das Risiko senken, am Ende ein System zu liefern, das daran vorbeigeht.</li>
+</ul>
+<p>Der Zweck steht damit außerhalb des Requirements Engineering selbst: Anforderungen sind Mittel zum Zweck, kein Selbstzweck (Prinzip 1, Wertorientierung, Pohl und Rupp 2021, S. 18).</p>
+<p>Ältere Auflagen und Fassungen des IREB-Glossars nannten an dieser Stelle vier Ziele: die relevanten Anforderungen kennen, Konsens unter den Stakeholdern herstellen, die Anforderungen standardkonform dokumentieren und sie systematisch managen. Die Fassung von 2021 verdichtet das auf Verstehen und Risikominderung; Konsens, Dokumentation und Verwaltung tauchen als Tätigkeiten wieder auf (nächste Folien).</p>
+
+<h2 id="folie-24"><a href="./#/24">Folie 24</a> — Arten von Anforderungen</h2>
+<p>Die drei Arten von Anforderungen nach Pohl und Rupp (2021), die Definitionen 1–4 bis 1–6 übersetzt aus dem IREB-Glossar (Glinz, 2020).</p>
+<p>Funktionale Anforderungen (S. 3) legen die Funktionalität fest, die das geplante System zur Verfügung stellen soll. Sie werden typischerweise in Funktions-, Verhaltens- und Strukturanforderungen unterteilt.</p>
+<p>Qualitätsanforderungen (S. 3–5) legen gewünschte Qualitäten des Systems fest und beeinflussen häufig — in größerem Umfang als die funktionalen Anforderungen — die Gestalt der Systemarchitektur. Typisch sind Performance, Verfügbarkeit, Zuverlässigkeit, Skalierbarkeit und Portabilität; ISO/IEC 25010 bietet eine Kategorisierung, die als Gliederung und als Checkliste dienen kann. Qualitätsanforderungen sollen möglichst objektiv überprüfbar sein, also quantitativ: Die Abarbeitung einer Anfrage darf „auf keinen Fall mehr als 4 Sekunden“ dauern. Sie werden oft durch funktionale Anforderungen verfeinert — eine Sicherheitsanforderung etwa durch die Forderung, die Ausgabedaten zu verschlüsseln. Beide Arten werden getrennt spezifiziert, ihr Bezug aber nachvollziehbar dokumentiert. In der Praxis werden Qualitätsanforderungen häufig zu spät und zu ungenau behandelt, was den Projekterfolg erheblich gefährdet.</p>
+<p>Randbedingungen (S. 6) können von den Projektbeteiligten nicht beeinflusst werden. Sie betreffen das System („Das System soll durch Webservices realisiert werden“) oder den Entwicklungsprozess („Das System soll bis spätestens Mitte 2024 am Markt verfügbar sein“). Im Unterschied zu den beiden anderen Arten werden sie nicht umgesetzt, sondern schränken die Umsetzungsmöglichkeiten ein. Nach ihrem Ursprung lassen sie sich unterscheiden in kulturelle, rechtliche, organisatorische, physikalisch-technische und vorgehensbedingte Randbedingungen.</p>
+<p>Merkhilfe: Die funktionale Anforderung sagt, was das System tun soll, die Qualitätsanforderung, wie gut, die Randbedingung, in welchem Rahmen.</p>
+
+<h2 id="folie-29"><a href="./#/29">Folie 29</a> — Anforderungen dokumentieren</h2>
+<p>Pohl und Rupp (2021, S. 51 f.) unterscheiden drei generelle Repräsentationsformen von Arbeitsergebnissen im Requirements Engineering:</p>
+<ul>
+<li>Natürlichsprachig — Aussagen nach den Begriffen und grammatikalischen Regeln einer natürlichen Sprache. Einzelne Ansätze schränken Wortvorrat und Syntax ein, um Präzision, Eindeutigkeit und Verständlichkeit zu erhöhen.</li>
+<li>Vorlagenbasiert (auch template- oder schablonenbasiert) — vorgegebene Schablonen geben vor, was und wie dokumentiert werden soll, und erhöhen häufig die Qualität des Ergebnisses: Satzschablonen für einzelne Anforderungen, Strukturschablonen wie Use-Case-Schablonen, Gliederungsvorlagen für ganze Anforderungsdokumente.</li>
+<li>Modellbasiert — grafische Modelle mit einem spezifischen Verwendungszweck und einer damit einhergehenden Abstraktion, etwa Klassendiagramme für Informationsstrukturen oder Aktivitätsdiagramme für geforderte Systemfunktionen; häufig in UML.<br>
+Daneben nennen sie weitere Formen wie Zeichnungen und Prototypen. Prototypen (S. 111–113) dienen dazu, Anforderungen zu ermitteln und zu prüfen. Explorative Prototypen machen Anforderungen erlebbar — vom Wireframe (Skizze, geringe Genauigkeit) über das Mock-up (realitätsnahe Oberfläche ohne Funktion) bis zum nativen Prototyp, der kritische Aspekte tatsächlich implementiert. Evolutionäre Prototypen werden schrittweise zum gewünschten System weiterentwickelt.</li>
+</ul>
+<p>Siedersleben (2003, S. 33) fasst dasselbe in drei »Kategorien der Darstellung«: Der »Roman« umfasst Prosa, strukturierte Prosa, Übersichtsbilder und Beispiele, das »Schnittmuster« Objekt-Beziehungsbilder, Ablaufdiagramme und Pseudocode; dritte Kategorie ist der Prototyp. Die strukturierte Prosa zählt bei ihm zum Roman, in der Einteilung von Pohl und Rupp gehört sie am ehesten zu den vorlagenbasierten Formen. Pseudocode ist kein grafisches Modell, steht bei Siedersleben aber neben den Diagrammen, weil beide dieselbe Lesergruppe bedienen. Der Name »Roman« passt zur früheren Folie »Victorian Novel« — Ed Yourdon spottete, vor der Strukturierten Analyse habe es nur den Viktorianischen Roman als Dokumentationsmethode gegeben. Siedersleben zieht diese Verbindung auf S. 33 nicht selbst; sie dient hier nur als Eselsbrücke.</p>
+<p>Die Kunst besteht nach Siedersleben (2003, S. 33) darin, diese Kategorien richtig anzuwenden:</p>
+<ul>
+<li>Die Lesergruppen können mit unterschiedlichen Medien umgehen. Einem nicht technisch orientierten Fachbereich helfen Übersichtsbilder und Prosa-Dokumente, der DV-Designer braucht Diagramme und Pseudocode.</li>
+<li>Man sollte überlegen, welche Teile einer Spezifikation für welche Zielgruppe geschrieben werden und welche Teile von welcher Zielgruppe gelesen und abgenommen werden können.</li>
+<li>Ein Dokument zu verstehen heißt nicht, es beurteilen zu können. Ein Anwender ohne DV-Kenntnisse kann ein Datenmodell studieren, um Daten- und Unternehmensstrukturen zu verstehen. Die Qualität des Datenmodells zu beurteilen oder es gar formal abzunehmen, kann man von ihm kaum verlangen.</li>
+<li>Den einfachsten Zugang erhält der Fachbereich über das Modell der Benutzerschnittstelle — bei Dialogsystemen die Spezifikation von Fensterlayout und Dialogabläufen oder eben ein Prototyp.</li>
+<li>Den Nutzen des Prototyps soll man nicht überschätzen: Man kann ihn nicht zum genauen Studium mit nach Hause nehmen, und er eignet sich nicht als verbindliche Dokumentation — er ist nicht die Grundlage eines Vertrags.<br>
+In der Praxis werden die Formen deshalb kombiniert.</li>
+</ul>
+
+<h2 id="folie-30"><a href="./#/30">Folie 30</a> — Der Kreislauf des Verstehens</h2>
+<p>Der Kreislauf des Verstehens nach Siedersleben (2003, S. 33 f.). Er setzt voraus, was die Folie »Anforderungen dokumentieren« zeigt: Fachbereich und Spezifikateur lesen und schreiben in verschiedenen Repräsentationsformen.</p>
+<ul>
+<li>Schritt 2 — Der Spezifikateur arbeitet in seiner eigenen Darstellung, bei Siedersleben dem »Schnittmuster«: Objekt-Beziehungsbilder, Ablaufdiagramme, Pseudocode. Nach Pohl und Rupp (2021) ist das überwiegend die modellbasierte Form.</li>
+<li>Schritt 3 und 4 — Für den Fachbereich wird zurückübersetzt in »Roman« oder »Prototyp«: eine Dialog-Beschreibung in natürlicher Sprache oder ein Oberflächen-Prototyp.</li>
+<li>Schritt 5 — Geändert wird am Dokument für den Fachbereich; danach beginnt der Kreislauf mit Schritt 2 von Neuem, bis der Fachbereich einverstanden ist.</li>
+</ul>
+<p>Hintergrund (S. 32): Wer den Anwender nach seinen Anforderungen fragt, stößt auf drei Schwierigkeiten. Die Informationssysteme sind zu komplex, um das fachliche Wollen auf Zuruf mitzuteilen. Fachbereich und Software-Ingenieure sprechen verschiedene Sprachen und denken in anderen Kategorien — der eine beschreibt eher narrativ, der andere in Diagrammen und Strukturmodellen. Und das Informationssystem verändert seinerseits den Geschäftsprozess. Deshalb sind nicht nur die Anwender die Erzähler und die Software-Ingenieure die Lernenden: Auch der Fachbereich lernt etwas Neues kennen, beide sind als kreatives Team gefordert.</p>
+<p>Das Verfahren hat nach Siedersleben (S. 34) zwei Zwecke: die Verständigung zwischen Anwendern und Software-Ingenieuren zu verbessern und Missverständnissen vorzubeugen, und den Prozess zugleich so zu gestalten, dass er schnell gegen eine tragfähige Lösung konvergiert — keine endlosen Debatten ohne gegenseitiges Verstehen. Er nennt den Kreislauf den Schlüssel zu einer erfolgreichen Spezifikation und hält ihn in Abb. 3.3 selbst als Pseudocode fest, als »Kommunikationskreislauf mit integrierter Medienabbildung«: Anforderungen erfragen, Objekt-/Funktionenmodell konstruieren, auf ein Benutzerschnittstellen-Modell abbilden; solange die Fachabteilung nicht einverstanden ist, das Benutzerschnittstellen-Modell zeigen, gemeinsam verbessern, das Objekt-/Funktionenmodell nachziehen und erneut abbilden — zum Schluss »trinke Schampus mit Fachabteilung«.</p>
+<p>Gelebt wird der Kreislauf in der Arbeitssitzung, in der sich Spezifikateure und Mitarbeiter der Fachbereiche treffen (S. 35). Siedersleben empfiehlt, dass die Spezifikateure zu zweit auftreten, weil einer allein die Informationen kaum zugleich aufnehmen, mitschreiben und hinterfragen kann. Ein formelles Protokoll ist nicht nötig; das Ergebnis dokumentiert sich im Fortschritt der Spezifikation selbst.</p>
+
+<h2 id="folie-31"><a href="./#/31">Folie 31</a> — Inhaltliche Abgrenzung gegen die System-Konstruktion</h2>
+<p>Eigene Darstellung zu Siedersleben (2003, S. 43). Das Beispiel ist die Anforderung an den Warenkorb aus den »Beispielen für Anforderungen«; sie wird in vier Stufen verfeinert:</p>
+<ul>
+<li>Anforderung — Der Nutzer kann Artikel in den Warenkorb legen.</li>
+<li>Fachliches Detail — Menge, Preis und Summe; vergriffene Artikel lassen sich nicht hineinlegen. Das ist noch immer eine Anforderung: Der Fachbereich kann beurteilen, ob es so richtig ist, und es bei der Abnahme prüfen.</li>
+<li>Fachliche Lösung — Komponenten Warenkorb und Lager und wie sie zusammenarbeiten. Das ist Anwendungskonstruktion, also fachliche Softwarearchitektur (V02, Systemkonstruktion).</li>
+<li>Technische Lösung — Session, JSON, REST-Aufruf. Das ist technische Konstruktion.</li>
+</ul>
+<p>Jede Stufe wirkt wie eine natürliche Fortsetzung der vorigen; gerade deshalb merkt man beim Schreiben kaum, wann man die Spezifikation verlässt. Die Grenze liegt nicht dort, wo es technisch wird, sondern schon dort, wo man nicht mehr beschreibt, was das System leisten soll, sondern wie es aufgebaut ist — auch die fachliche Lösung gehört zur Systemkonstruktion.</p>
+<p>Das DV-Konzept ist das Ergebnisdokument der Systemkonstruktion, heute meist Softwarearchitektur-Dokument genannt. Steht die Lösung schon in der Spezifikation, drohen nach Siedersleben vier Folgen:</p>
+<ol>
+<li>Die Spezifikation nimmt zu viele Gedanken und Ideen zur technischen Umsetzung der Anforderungen auf.</li>
+<li>Die Spezifikationsdokumente werden zu umfangreich.</li>
+<li>Die Verständlichkeit leidet — für den Fachbereich, der die Spezifikation lesen und abnehmen soll, sind Komponenten, Schnittstellen und Datenformate keine Aussage, die er beurteilen kann.</li>
+<li>In der Konstruktion macht man sich dieselben Gedanken noch einmal, mit mehr Wissen über Technik und Rahmenbedingungen, und kommt zu anderen Ergebnissen. Die Spezifikation ist dann an dieser Stelle falsch; sie verliert schnell an Aktualität und damit an Wert, und niemand weiß mehr, welcher Fassung zu trauen ist.<br>
+Im Beispiel schneidet die Konstruktion die Komponenten anders, als die Spezifikation es vorgedacht hat: Den Bestand liefert eine eigene Komponente Verfügbarkeit, nicht das Lager. Und sie legt den Warenkorb in der Datenbank ab statt in der Session, etwa damit er erhalten bleibt, wenn der Nutzer das Gerät wechselt. Beide Entscheidungen erfüllen die Anforderung weiterhin — vergriffene Artikel lassen sich nach wie vor nicht hineinlegen. Falsch geworden sind nur die Lösungsteile der Spezifikation.</li>
+</ol>
+<p>Wer die Lösung dagegen der Konstruktion überlässt, hält die Spezifikation kurz, für den Fachbereich lesbar und über das Projekt hinweg gültig.</p>
+<p>Die Faustregel lautet: In der Spezifikation steht, WAS das System können soll, in der Systemkonstruktion, WIE es realisiert wird. Sie ist nur scheinbar eindeutig. Im Detail ist die Abgrenzung nicht so einfach, denn viele Themen lassen sich beiden Kategorien zuordnen — das Beispiel zeigt, wie unmerklich man von der einen in die andere gerät. Siedersleben (S. 43 f.) schlägt deshalb vor, die Grenze an den Lesern festzumachen: Was der Endanwender oder Fachbereich verstehen und für die Abnahme beurteilen muss, beschreibt das WAS; alles, was den Fachbereich nicht interessiert, gehört zum WIE. Damit sind die Abgrenzungskriterien von der Spezifikation selbst auf die Lesergruppen verlagert (vgl. die Folie »Lesergruppen der Softwarespezifikation«). Im Beispiel kann der Fachbereich die ersten beiden Stufen beurteilen, die letzten beiden nicht.</p>
+
+<h2 id="folie-33"><a href="./#/33">Folie 33</a> — Ein Blick auf den Aufbau betrieblicher Informationssysteme</h2>
+<p>Eigene Darstellung nach Siedersleben (2003, S. 50). Betriebliche Informationssysteme — Warenwirtschaft, Kontoführung, Vertragsverwaltung, Studierendenverwaltung — sind bei aller Vielfalt immer wieder gleich aufgebaut.</p>
+<p>Von außen ist das System eine Blackbox. Sichtbar ist nur, wie es mit seiner Umgebung zusammenarbeitet:</p>
+<ul>
+<li>Zum Anwender hin hat es Dialoge (B1) und Druckausgaben (B3); Batch-Läufe (B2) laufen ohne Anwender zeitgesteuert ab, etwa der nächtliche Zinslauf.</li>
+<li>Mit Nachbarsystemen tauscht es Daten aus (S1), und es löst Altsysteme ab: deren Daten werden übernommen (S2), und der Übergang vom alten zum neuen System will geplant sein (S3).</li>
+</ul>
+<p>Von innen besteht das Gesamtsystem aus einem Anwendungskern und Subsystemen mit eigenen Datenbeständen:</p>
+<ul>
+<li>Abläufe und Funktionen: Anwendungsfälle (F2) beschreiben, was der Anwender mit dem System tut; komplexe Algorithmen wie eine Bonitätsprüfung stehen als Anwendungsfunktionen (F3) außerhalb des Anwendungsfalls. Beide gehören in den Anwendungskern.</li>
+<li>Daten: Das Datenmodell (D1) beschreibt die Datenbestände, das Datentypenverzeichnis (D2) die Datentypen der Attribute samt ihren feldbezogenen Prüfungen.</li>
+<li>Übergreifendes: Nichtfunktionale Anforderungen (N1) wie Antwortzeiten, Verfügbarkeit oder Sicherheit gelten für das System als Ganzes.</li>
+</ul>
+<p>An dieser Struktur orientiert sich der Aufbau der Spezifikation: Jeder Teil des Systems wird durch einen Baustein beschrieben. Die Kürzel sind dieselben wie in der Übersicht der Bausteine.</p>
+<p>Die Formen lehnen sich an die UML an:</p>
+<ul>
+<li>Knoten (Quader) stehen für Systeme, die als Ganzes in Betrieb sind — hier die Nachbarsysteme. Die Altsysteme sind gestrichelt, weil das neue System sie ablöst.</li>
+<li>Eine Komponente ist ein abgeschlossener Baustein der Software, der seine Leistung über Schnittstellen anbietet und austauschbar ist. Ihr Zeichen — ein Kasten mit zwei Laschen — steht in der UML oben rechts im Kasten. Welche Komponenten ein System hat, legt erst die Systemkonstruktion fest; die Spezifikation beschreibt die Teile von außen.</li>
+<li>Anwendungsfälle zeichnet die UML als Ellipse (Use Case). Die Anwendungsfunktion steht im Zeichen für ein Unterprogramm aus dem Programmablaufplan: Sie wird von mehreren Anwendungsfällen aufgerufen, statt in jedem neu beschrieben zu werden.</li>
+<li>Der Zylinder ist das übliche Zeichen für einen Datenbestand.</li>
+</ul>
+<p>Nicht im Bild stehen die Bausteine, die sich auf kein einzelnes Teil beziehen: die Projektgrundlagen (P1 Ziele und Rahmenbedingungen, P2 Architekturüberblick), die Geschäftsprozesse (F1), in die das System eingebettet ist, die Querschnittskonzepte (N2) sowie Leseanleitung (E1) und Glossar (E2).</p>
+
+<h2 id="folie-34"><a href="./#/34">Folie 34</a> — Andere Gliederungen, dieselben Aspekte</h2>
+<p>Siedersleben ist nicht der einzige, der vorschlägt, wie eine Spezifikation gegliedert sein soll. Zwei verbreitete Alternativen:</p>
+<ul>
+<li>Volere ist die Anforderungsschablone von Suzanne und James Robertson (2012, Anhang A), frei verfügbar und in der Praxis weit verbreitet. Ihre 27 Abschnitte reichen von den Projekttreibern (Zweck, Stakeholder) über Randbedingungen, funktionale und nichtfunktionale Anforderungen bis zu Projektthemen wie Migration, Risiken und Kosten. Das Formular zur Beschreibung einer einzelnen Anforderung stammt ebenfalls aus Volere (vgl. den Baustein N1).</li>
+<li>IEEE 830 (1998) ist die Empfehlung der IEEE für Software Requirements Specifications: Einleitung (Zweck, Umfang, Begriffe), Gesamtbeschreibung (Produktperspektive, Produktfunktionen, Benutzer, Randbedingungen) und spezifische Anforderungen (externe Schnittstellen, Funktionen, Leistung, logische Datenbankanforderungen, Entwurfsrandbedingungen, Softwaresystemattribute). Seit 2011 ist sie durch ISO/IEC/IEEE 29148 abgelöst, die eine sehr ähnliche Gliederung vorschlägt.</li>
+</ul>
+<p>Auch Balzert (2009) stellt die Schablone nach IEEE 830 vor (S. 485) und gliedert Lasten- und Pflichtenheft nach Visionen und Zielen, Rahmenbedingungen, Kontext und Überblick, funktionalen und nichtfunktionalen Anforderungen sowie Abnahmekriterien (Kap. 16 und S. 492).</p>
+<p>Die Gliederungen unterscheiden sich in Namen, Reihenfolge und Gewichtung, aber kaum darin, welche Aspekte sie aufgreifen: Ziele und Rahmen, das Umfeld mit den Nachbarsystemen, die Funktionen, die Daten, die Benutzerschnittstelle, die nichtfunktionalen Anforderungen und die Begriffe. Unterschiede zeigen sich an den Rändern. Den Übergang vom Altsystem behandelt IEEE 830 nicht eigens, Volere und Siedersleben schon — für betriebliche Informationssysteme, die fast immer ein Altsystem ablösen, ist das ein wichtiger Punkt. Siedersleben trennt außerdem Dialog, Batch und Druckausgaben, wo die anderen nur von der Benutzungsoberfläche sprechen.</p>
+<p>Wer die Bausteine nach Siedersleben kennt, findet sich deshalb auch in einer Spezifikation nach Volere oder IEEE 830 zurecht.</p>
+
+<h2 id="folie-35"><a href="./#/35">Folie 35</a> — Die Bausteine der Spezifikation</h2>
+<p>Jeder Baustein ist eine Anleitung für einen bestimmten Teil der Spezifikation. Zusammen bilden sie einen Baukasten: Welche Bausteine verwendet werden, entscheidet jedes Projekt selbst (Siedersleben, 2003, S. 50 f.).</p>
+<p>Große Projekte sind erst machbar, wenn sie in überschaubare Teilprojekte aufgeteilt sind; Projekte größer als etwa sieben Personenjahre sollte man aufteilen. Voraussetzung dafür ist eine vernünftige Aufteilung des Gesamtsystems in Teilsysteme.</p>
+<p>Die Bausteingruppen Projektgrundlagen (P), Ergänzende Bausteine (E) und Übergreifendes (N) beziehen sich auf das Gesamtsystem und werden für ein Teilprojekt nur bei Bedarf präzisiert. Alle anderen Bausteine — Abläufe und Funktionen (F), Daten (D), Benutzerschnittstelle (B) und Schnittstellen zu Alt- und Nachbarsystemen (S) — erstellt man pro System.</p>
+
+<h2 id="folie-36"><a href="./#/36">Folie 36</a> — Bausteingruppe „Projektgrundlagen“</h2>
+<p>Die Bausteingruppe „Projektgrundlagen“ bildet den Rahmen der Spezifikation. Ihre beiden Bausteine beziehen sich auf das Gesamtsystem; für ein Teilprojekt werden sie nur bei Bedarf präzisiert (Siedersleben, 2003, S. 51 f.).</p>
+<p>P1 — Ziele und Rahmenbedingungen<br>
+Die Ziele und Rahmenbedingungen sind der erste und wichtigste Baustein der Spezifikation. Auf wenigen Seiten beschreiben sie:</p>
+<ul>
+<li>warum man das Projekt überhaupt macht und was man sich davon verspricht, etwa kürzere Durchlaufzeiten in der Schadensregulierung oder die Ablösung eines Altsystems, dessen Wartung nicht mehr gesichert ist;</li>
+<li>woran der Erfolg des Projekts gemessen wird, möglichst an prüfbaren Größen (e.g., „90 % der Kfz-Schäden sind binnen zehn Arbeitstagen reguliert“);</li>
+<li>welche Ausgrenzungen gelten, also was ausdrücklich nicht zum Projekt gehört; und</li>
+<li>welche Provisorien und Einschränkungen vor allem die Übergangsphase bringt, z.B. ein Parallelbetrieb mit dem Altsystem oder manuelle Zwischenschritte, bis eine Schnittstelle fertig ist.<br>
+Dieser Text ist nicht die Rückzugslinie, hinter der sich das Team in Krisensituationen versteckt. Er ist eine Vereinbarung zwischen den beteiligten Parteien mit dem Ziel, falsche oder übertriebene Erwartungen zu dämpfen und Verantwortungen und Zuständigkeiten klar zu formulieren. Kurz soll er sein. Wer ihn liest, sind vor allem Entscheider, und die lesen am liebsten eine Seite, höchstens drei (S. 49).</li>
+</ul>
+<p>P2 — Architekturüberblick<br>
+Der Architekturüberblick beschreibt aus Anwendungssicht, wie sich das neue System in die vorhandene Anwendungslandschaft einbettet. Jedes System kommuniziert mit einer Reihe von Partnern, die im eigenen Unternehmen, manchmal aber auch außerhalb liegen (e.g., Auskunftssysteme, die Bonitätsinformationen liefern). Die Abbildung zeigt das am Beispiel eines neuen Schadensystems einer Kfz-Versicherung: Im Unternehmen tauscht es Daten mit dem Vertragssystem, dem Partnersystem (Kunden und Halter), dem Kundenportal, dem Zahlungsverkehr und dem Dokumentenarchiv aus; außerhalb mit einer Auskunftei, mit Gutachterbüros, Partnerwerkstätten und Rückversicherern.</p>
+<p>Allein die vollständige Aufzählung dieser Systeme ist eine wichtige und keinesfalls zu unterschätzende Aufgabe. Sie gelingt selten auf Anhieb, da manche Verbindung nur einzelnen Fachleuten bekannt ist. Ein vergessener Partner taucht spätestens bei der Integration als ungeplante Schnittstelle wieder auf. Der Architekturüberblick zählt die Partner auf und sagt, welche Daten jeweils fließen; wie die Schnittstellen im Einzelnen aussehen, beschreibt der Baustein S1 (Nachbarsystem-Schnittstellen).</p>
+<p>Mit der Softwarearchitektur aus der Systemkonstruktion ist der Architekturüberblick nicht zu verwechseln. Er zeigt das System als Ganzes in seiner Umgebung, nicht seinen inneren Aufbau.</p>
+<p>Das Beispiel ist eine eigene Darstellung. Es zieht sich durch die Bausteine F1 bis F3.</p>
+
+<h2 id="folie-37"><a href="./#/37">Folie 37</a> — Bausteingruppe „Abläufe und Funktionen“</h2>
+<p>Die Bausteingruppe „Abläufe und Funktionen“ beschreibt, was im Unternehmen geschieht und was das System dazu beiträgt — in drei Stufen: Geschäftsprozesse (F1), Anwendungsfälle (F2) und Anwendungsfunktionen (F3).</p>
+<p>Was ein Geschäftsprozess ist<br>
+Jeder Geschäftsprozess ist eine zeitliche und logische Folge von Arbeitsschritten (i.e., Aktivitäten), die materielle oder immaterielle Dinge erstellen, manipulieren oder weitergeben. Daran können Menschen und Maschinen mitwirken. Jeder Geschäftsprozess beschreibt also einen Ablauf der realen Geschäftswelt, unabhängig von jeder DV-Unterstützung (Siedersleben, 2003, S. 52). Siedersleben nennt als Beispiele die Katalogerstellung bei einem Reiseveranstalter, die Schadensfallabwicklung bei einer Kfz-Versicherung, die Antragsbearbeitung bei einer Lebensversicherung, die Auftragsbearbeitung für einen neuen Telefonanschluss, den Check-in am Flughafen und das Berufungsverfahren an einer Hochschule.</p>
+<p>Das System ist nur ein Teil des Prozesses<br>
+Ein Geschäftsprozess wird ganz, teilweise oder gar nicht von DV-Systemen unterstützt, und oft nutzt er mehrere verschiedene. Check-in und Auftragsbearbeitung laufen im Wesentlichen DV-gestützt ab; beim Berufungsverfahren gibt es nach Siedersleben im besten Fall eine Excel-Tabelle.</p>
+<p>Die Abbildung zeigt das an der Regulierung eines Kfz-Schadens. Die Bahnen (i.e., Swimlanes) ordnen jede Aktivität einem Akteur zu: dem Kunden, der Versicherung, dem Gutachter und der Werkstatt — zwei davon gehören gar nicht zum Unternehmen. Manche Aktivitäten laufen ganz ohne DV, etwa die Schadenmeldung per Telefon oder die Reparatur. Andere laufen in fremden Systemen (die Software des Gutachters) oder in Nachbarsystemen (der Zahlungsverkehr). Das neue Schadensystem unterstützt nur vier der acht Aktivitäten, und zwar an zwei getrennten Stellen; dazwischen liegen Wochen, in denen der Fall beim Gutachter und in der Werkstatt ist.</p>
+<p>Ein häufiges Missverständnis<br>
+Der Geschäftsprozess ist keine Aneinanderreihung der Anwendungsfälle des eigenen Systems. Wer ihn so aufschreibt, verliert gerade das, was ihn ausmacht: die Akteure außerhalb, die Schritte ohne DV, die anderen Systeme und die Übergänge dazwischen. Erst mit diesem Bild lässt sich entscheiden, welche Aktivitäten das neue System übernehmen soll und welche nicht. Die Anwendungsfälle (F2) folgen daraus, nicht umgekehrt.</p>
+<p>Prozessmodellierung<br>
+Die Analyse und Beschreibung von Geschäftsprozessen heißt Geschäftsprozessmodellierung, ihr Ergebnis ist das Prozessmodell. Sie steht ganz am Anfang eines Projekts; oft entsteht erst dabei die Projektidee. In jedem Fall ist ein belastbares, abgestimmtes Modell der relevanten Geschäftsprozesse Voraussetzung für jedes DV-Projekt. Ein DV-Projekt ohne Kenntnis der betroffenen Geschäftsprozesse zu beginnen, ist fahrlässig (S. 53).</p>
+<p>Die Notation ist Geschmackssache (e.g., ereignisgesteuerte Prozessketten in ARIS, UML-Aktivitätsdiagramme, BPMN). Unabhängig von ihr kommt es auf fünf Elemente an:</p>
+<ul>
+<li>Akteure: alle, die am Prozess beteiligt sind — Personen, Organisationseinheiten, Geschäftspartner, Kunden und auch DV-Systeme;</li>
+<li>Aktivitäten: Jeder Akteur führt Aktivitäten durch, der Prozess besteht aus ihnen;</li>
+<li>Dokumente: Antragsformulare, Protokolle, Verträge und Ähnliches, die Akteure im Rahmen von Aktivitäten erstellen;</li>
+<li>Datenablagen: Dateien und Datenbanken, aber ebenso ein ganz normaler Aktenschrank; und</li>
+<li>Datenflüsse: von Aktivität zu Aktivität, von Aktivität zu Dokument und in beiden Richtungen zwischen Datenablage und Aktivität.</li>
+</ul>
+<p>Essentiell sind nach Siedersleben vier Punkte:</p>
+<ul>
+<li>Grafik allein genügt nicht, denn kein Bild kann alles sagen. Zu jedem Geschäftsprozess gehören ein paar Seiten Erläuterung.</li>
+<li>Prozessmodelle sind keine Flussdiagramme. Wer bei der Prozessmodellierung bereits anfängt zu programmieren, macht einen großen Fehler.</li>
+<li>Die Werkzeugunterstützung ist zweitrangig; exzellente Prozessmodelle entstehen mit einem Zeichenwerkzeug ebenso wie mit dedizierten Werkzeugen.</li>
+<li>Geschäftsprozesse sind nur ein erster Schritt in Richtung Spezifikation. Aus Entwicklersicht sind sie unvollständig und unpräzise — genau deshalb gibt es die übrigen Bausteine. Programmrahmen aus dem Prozessmodell zu generieren, ist daher nicht sinnvoll.</li>
+</ul>
+
+<h2 id="folie-38"><a href="./#/38">Folie 38</a> — Bausteingruppe „Abläufe und Funktionen“</h2>
+<p>Was ein Anwendungsfall ist<br>
+Anwendungsfälle verbinden das DV-System mit den Geschäftsprozessen (Siedersleben, 2003, S. 53–55). Die Menge der Anwendungsfälle definiert den Funktionsumfang des Systems; jeder Anwendungsfall ist per Definition DV-gestützt. Jeder Anwendungsfall ist eine Folge von Interaktionen zwischen Akteuren und dem System. Er beschreibt das für den Anwender sichtbare Verhalten des Systems, in der Sprache und aus der Sicht des Anwenders, und leistet einen sinnvollen Dienst oder liefert ein benutzbares Ergebnis. Im Beispiel ist das Ergebnis von „Schadenfall anlegen“ der angelegte Schadenfall mit seiner Schadennummer; damit kann die Sachbearbeitung weiterarbeiten. Wie das System das intern leistet, steht nicht im Anwendungsfall.</p>
+<p>Von Aktivitäten zu Anwendungsfällen<br>
+Anwendungsfälle zerlegen die Geschäftsprozesse in Portionen, die aus Sicht des Anwenders sinnvoll und programmierbar sind. Der Übergang ist ein schöpferischer Akt und keinesfalls automatisierbar. Die Aktivitäten des Prozessmodells sind eine erste Vorgabe; bei jeder Aktivität ist jedoch zu entscheiden, ob sich die Automatisierung überhaupt lohnt und mit welchen Anwendungsfällen sie am besten gelingt.</p>
+<p>Eine Aktivität ist dabei i.d.R. gröber als ein Anwendungsfall. Im Beispiel zerfallen die vier unterstützten Aktivitäten in acht Anwendungsfälle, die Rechnungsprüfung allein in drei (Rechnung erfassen, Rechnung prüfen, Zahlung freigeben). Umgekehrt kann ein Anwendungsfall mehrere Aktivitäten abdecken: „Schadenfall anlegen“ erledigt Schaden aufnehmen und Deckung prüfen in einem Zug, da das System die Deckung beim Anlegen selbst prüft. Nur wenn das nicht eindeutig gelingt, klärt die Sachbearbeitung sie im eigenen Anwendungsfall „Deckung klären“. Aktivitäten ohne DV-Unterstützung oder in anderen Systemen werden keine Anwendungsfälle dieses Systems. Jeder Anwendungsfall unterstützt einen, in seltenen Fällen auch mehrere Geschäftsprozesse.</p>
+<p>Siedersleben gibt dazu das Beispiel des Check-in-Prozesses am Flughafen, der sich über die Check-in-Vorgänge aller Passagiere eines Fluges erstreckt. Stark vereinfacht gehören dazu fünf Anwendungsfälle: Open Flight (von da an ist der Check-in möglich), Passenger Identify, Baggage und Passenger Accept — diese drei für jeden Passagier — sowie Close Flight.</p>
+<p>Wer einen Anwendungsfall auslöst<br>
+Anwendungsfälle werden durchgeführt:</p>
+<ul>
+<li>im Dialog, also im Zusammenspiel mit einem menschlichen Benutzer;</li>
+<li>im Batch, also unter der Kontrolle eines Steuerprogramms;</li>
+<li>auf Veranlassung eines Nachbarsystems oder einer systemübergreifenden Steuerung (e.g., eines EAI-Systems); und</li>
+<li>auf Veranlassung eines anderen Anwendungsfalls.<br>
+Der letzte Punkt bedeutet, dass ein Anwendungsfall einen anderen benutzen kann. Die feinen Unterscheidungen der UML zwischen include und extend führen hier nach Siedersleben nur zur Verwirrung — kein Anwender versteht sie. Anwendungsfälle sind zudem kontextfrei: Derselbe Anwendungsfall kann im Dialog (auch in verschiedenen Dialogen), im Batch oder von einem Nachbarsystem gerufen werden.</li>
+</ul>
+<p>Wie man Anwendungsfälle beschreibt<br>
+Anwendungsfälle lassen sich mit UML notieren, aber ein Use-Case-Diagramm sagt nicht viel. Noch mehr als bei den Geschäftsprozessen kommt es auf den Text an, denn er definiert den Funktionsumfang. Siedersleben schlägt folgende Standardgliederung vor:</p>
+<ol>
+<li>Vorbedingungen, Auslöser;</li>
+<li>Ablauf;</li>
+<li>alternative Abläufe, Erweiterungen, Sonderfälle;</li>
+<li>Ergebnis, Nachbedingungen;</li>
+<li>Nutzungshäufigkeit; und</li>
+<li>Anforderungen an Performance, Parametrierbarkeit, Flexibilität, Berechtigung.<br>
+Die Punkte 5 und 6 sind wesentliche Hinweise für die Implementierung: Ein Anwendungsfall, der zehnmal im Jahr durchgeführt wird, ist völlig anders zu behandeln als einer, der 10 000-mal am Tag anfällt. Als Darstellungsmittel stehen Text, Diagramme, Formeln und Pseudocode zur Verfügung; Pseudocode nur im Notfall. Eine ausführlichere Schablone zeigen die beiden folgenden Folien.</li>
+</ol>
+<p>Anwendungsfall-Beschreibungen sind lesbar und kurz. Ein mittleres Projekt hat etwa 30 Anwendungsfälle von im Mittel drei Seiten, zusammen also rund 90 Seiten — ein Umfang, der sich mit vertretbarem Aufwand schreiben lässt und auch gelesen wird. Eine besondere Rolle spielen Standard-Anwendungsfälle wie Anlegen, Ändern und Löschen (i.e., CRUD), die es in den meisten Systemen massenhaft gibt. Es ist ein grober Fehler, diese immer gleichen Abläufe für jedes Pflegeobjekt neu zu beschreiben. Besser ist es, den Standardablauf einmal zu hinterlegen und dann nur noch darauf Bezug zu nehmen.</p>
+<p>Anwendungsfälle beschreiben den Funktionsumfang des Systems, aber sie sind nicht das System. Wer schon bei den Anwendungsfällen mit der Programmierung beginnt, macht einen Fehler.</p>
+
+<h2 id="folie-41"><a href="./#/41">Folie 41</a> — Eine Schablone zur Use-Case-Spezifikation</h2>
+<p>In einer Spezifikation erscheint die Schablone nicht auf zwei Teile verteilt, sondern als eine Tabelle je Use Case: Bezeichner, Name und die Verwaltungsangaben (01–09) stehen in derselben Tabelle wie Akteure, Bedingungen und Szenarien (10–17).</p>
+<p>Nicht jeder Abschnitt trifft auf jeden Use Case zu. Ein einfacher Use Case hat womöglich kein Alternativ- oder Ausnahmeszenario, und nicht jeder hat einen eigenen Querbezug zu Qualitätsanforderungen. Die Tabelle zeigt deshalb, was zu beschreiben ist, wenn alle Aspekte zutreffen; Abschnitte, die für einen Use Case nicht zutreffen, entfallen.</p>
+
+<h2 id="folie-42"><a href="./#/42">Folie 42</a> — Bausteingruppe „Abläufe und Funktionen“</h2>
+<p>Was eine Anwendungsfunktion ist<br>
+Anwendungsfälle sollen kurz, einfach und übersichtlich bleiben. Ist die Anwendung wirklich kompliziert, beschreibt man komplexe fachliche Algorithmen als Anwendungsfunktion außerhalb des Anwendungsfalls (Siedersleben, 2003, S. 55). Die Fachlichkeit wird damit aus den Anwendungsfällen ausgelagert: Die Anwendungsfunktion steht als eigener Baustein da, und jeder Anwendungsfall, der sie braucht, verweist darauf. Jede Anwendungsfunktion wird von mindestens einem Anwendungsfall benutzt, häufig von mehreren.</p>
+<p>Das Beispiel<br>
+Drei Anwendungsfälle des Schadensystems brauchen dieselbe Deckungsprüfung. Ob ein Schaden versichert ist, entscheidet sich beim Anlegen des Schadenfalls, vor der Beauftragung eines Gutachters und bei der Prüfung der Rechnung. Steht die Prüfung in jedem Anwendungsfall, ist sie dreimal zu schreiben, zu prüfen und bei jeder Änderung der Bedingungen nachzuziehen. Früher oder später widersprechen sich die Fassungen. Als Anwendungsfunktion steht sie einmal da; die Anwendungsfälle verweisen nur noch darauf und werden dadurch kürzer und besser lesbar. Ändert sich eine Regel, ändert man sie an genau einer Stelle.</p>
+<p>Weitere Beispiele nach Siedersleben:</p>
+<ul>
+<li>Bonitätsprüfung: Ob ein Kunde akzeptiert wird oder nicht, hängt oft von enorm komplexen Regeln ab.</li>
+<li>Prioritätsregeln beim Check-in: Auch das ist viel komplizierter, als die meisten Passagiere meinen; die Lufthansa z.B. kennt unzählige verschiedene Prioritätsstufen.</li>
+<li>Zinsrechnung.</li>
+</ul>
+<p>Was nicht hierher gehört<br>
+Gemeint sind Algorithmen aus Sicht des Anwenders, also fachliche Regeln. Informatik-Algorithmen wie Suchen oder Sortieren haben an dieser Stelle nichts zu suchen; sie gehören in die Systemkonstruktion.</p>
+<p>Wie man Anwendungsfunktionen beschreibt<br>
+Eine Standardgliederung gibt es bewusst nicht. Anwendungsfunktionen unterscheiden sich stark, und oft sind sie schon anderswo beschrieben: in firmeneigenen Papieren (Bonitätsprüfung), in Lehrbüchern (Zinsrechnung) oder, wie im Beispiel, in den Versicherungsbedingungen. Eine Standardgliederung würde nur dazu verleiten, bekannte Tatsachen noch einmal in anderer Form aufzuschreiben, und das wäre projektinterne Arbeitsbeschaffung. Die Spezifikation verweist daher auf die vorhandenen Darstellungen; damit bleibt sie kurz. Sie sollte diese aber auch aus DV-Sicht auf Konsistenz und Vollständigkeit prüfen — Überraschungen sind dabei nicht selten.</p>
+
+<h2 id="folie-43"><a href="./#/43">Folie 43</a> — Bausteingruppe „Daten“</h2>
+<p>Die Bausteingruppe „Daten“ umfasst das Datenmodell (D1) und das Datentypenverzeichnis (D2) (Siedersleben, 2003, S. 55–58).</p>
+<p>Vier Grundbegriffe<br>
+Datenmodellierung wird unabhängig von der Notation betrieben, im Sinne der klassischen Entity-Relationship-Modellierung. Im Mittelpunkt stehen die Entitätstypen, also die zentralen Begriffe der Anwendung — in einer Bank etwa Konto und Kunde, im Handel Bestellung und Artikel. Entitätstypen sind durch Beziehungstypen verknüpft, und diese haben die üblichen Kardinalitäten (1:1, 1:n, n:m). Jeder Entitätstyp wird durch Attribute beschrieben, und jedes Attribut hat genau einen Datentyp: Vorname und Nachname des Kunden sind vom Typ Name, die Rechnungsadresse ist vom Typ Adresse. Gemeint sind fachliche Datentypen, nicht die technischen Grundtypen wie String oder Integer; mehr dazu beim Datentypenverzeichnis.</p>
+<p>Am Datentyp hängen die feldbezogenen Prüfungen, etwa dass eine Postleitzahl aus fünf Ziffern besteht. Sie stehen damit einmal fest, statt in jedem Dialog und jeder Schnittstelle neu beschrieben zu werden. Die Datentypen mit ihren Prüfungen sammelt das Datentypenverzeichnis (D2).</p>
+<p>Die Notation ist frei<br>
+Ob man das Datenmodell als Entity-Relationship-Diagramm oder als UML-Klassendiagramm zeichnet, ist zweitrangig. Dasselbe gilt für textbasierte Notationen wie Mermaid oder PlantUML, in denen das Modell als Text geschrieben und daraus gezeichnet wird; sie sind heute verbreitet, weil sie sich versionieren und von Sprachmodellen erzeugen lassen. Beide Darstellungen in der Abbildung sagen dasselbe: Es gibt Kunden, und jeder Kunde hat Vorname, Nachname und Rechnungsadresse. Es kommt auf die vier Begriffe an, nicht auf die Symbole.</p>
+<p>Datenmodell ist nicht Klassenmodell<br>
+Ein Klassendiagramm als Notation zu verwenden, macht das Datenmodell noch nicht zum Klassenmodell. Im Datenmodell wird noch kein Zusammenhang zwischen Daten und Funktionen hergestellt. Eine Klasse dagegen bündelt Daten und die Operationen darauf, im Beispiel bonitätPrüfen() und umziehen(). Welche Operation zu welcher Klasse gehört, ist eine Entwurfsentscheidung und gehört in die Systemkonstruktion. Die Funktionen beschreibt die Spezifikation an anderer Stelle: in den Anwendungsfällen (F2) und Anwendungsfunktionen (F3). Wer im Datenmodell schon Operationen verteilt, nimmt den Entwurf vorweg.</p>
+
+<h2 id="folie-44"><a href="./#/44">Folie 44</a> — Bausteingruppe „Daten“</h2>
+<p>Das Datenmodell steht im Mittelpunkt der Spezifikation: Fast alle anderen Bausteine beziehen sich auf dieselben Daten (Siedersleben, 2003, S. 55–58). Die Abbildung zeigt die Bezüge der Reihe nach am Schadensystem der Kfz-Versicherung, das schon die Bausteine F1 bis F3 begleitet hat.</p>
+<p>Das Datenmodell des Beispiels<br>
+Stark vereinfacht: Ein Versicherungsnehmer hat Verträge, zu einem Vertrag gibt es Schadenfälle, zu einem Schadenfall Rechnungen, und ein Gutachter begutachtet viele Schadenfälle. Ein echtes Schadensystem hat ein Vielfaches an Entitätstypen. Auch die Datentypen fehlen in der Abbildung. Jedes Attribut hat aber einen — der Schadentag ist ein Datum, die Selbstbeteiligung ein Betrag —, und ein fachliches Datenmodell dokumentiert ihn; die Typen selbst stehen im Datentypenverzeichnis (D2).</p>
+<p>Dialoge (B1)<br>
+Was die Sachbearbeitung im Dialog „Schadenfall anlegen“ sieht und eingibt, sind Attribute des Datenmodells. Die Feldliste der Dialogspezifikation nennt deshalb zu jedem Feld den Bezug zum Datenmodell, falls vorhanden, und den Datentyp. Vom Datentyp erbt das Feld Format und Prüfungen: Ein Schadentag in der Zukunft wird abgewiesen, ohne dass der Dialog diese Regel noch einmal beschreiben muss.</p>
+<p>Druckausgaben (B3)<br>
+Auch auf Ausdrucken stehen Daten: Name und Anschrift des Versicherungsnehmers, die Schadennummer, der Rechnungsbetrag, die Selbstbeteiligung. Jeder Wert muss im Datenmodell stehen oder sich daraus berechnen lassen; die Auszahlung ergibt sich aus Rechnungsbetrag und Selbstbeteiligung. Die Spezifikation einer Druckausgabe ist damit zugleich eine Prüfung des Datenmodells.</p>
+<p>Anwendungsfälle (F2)<br>
+Jeder Anwendungsfall liest oder schreibt Daten. Trägt man das in eine Matrix aus Anwendungsfällen und Entitätstypen ein, werden Lücken sichtbar. Im Beispiel liest „Gutachter beauftragen“ den Gutachter, aber kein Anwendungsfall legt ihn an. Entweder fehlt ein Anwendungsfall, der Gutachter pflegt, oder die Gutachterdaten kommen aus einem Nachbarsystem — beides gehört in die Spezifikation. Umgekehrt ist ein Entitätstyp, den niemand liest, ein Kandidat zum Streichen.</p>
+<p>Geschäftsprozesse (F1)<br>
+Geschäftsprozesse gehen mit Daten um: Im Lauf der Schadenregulierung entsteht der Schadenfall und ändert seinen Zustand — angelegt, gedeckt, beim Gutachter, geprüft, reguliert. Der Status ist ein Attribut des Schadenfalls; welche Werte er annehmen kann und in welcher Folge, ergibt sich aus dem Prozess.</p>
+<p>Nachbarsystemschnittstellen (S1)<br>
+Über Schnittstellen fließen Daten des Modells. Das Schadensystem übernimmt Vertrag und Versicherungsnehmer aus dem Vertrags- und dem Partnersystem und gibt Zahlungen an den Zahlungsverkehr, die Abrechnung an das Dokumentenarchiv. Das Datenmodell hält fest, welche Daten das System selbst führt und welche es nur übernimmt. Davon hängt ab, wer die Daten ändern darf und wo ihre führende Fassung liegt.</p>
+<p>SW-Architektur<br>
+Die Architektur ist keine Sache der Spezifikation, sondern der Systemkonstruktion. Das Datenmodell ist aber ihre wichtigste Vorlage: Seine fachlichen Komponenten sind Kandidaten für den Schnitt in Anwendungskomponenten, und aus Entitätstypen und Attributen wird das Datenbankschema. Gut geschnittene Komponenten im Datenmodell erleichtern deshalb die Konstruktion.</p>
+<p>Folgerung<br>
+Weil alle diese Bausteine dieselben Daten benutzen, ist das Datenmodell das Rückgrat der Spezifikation. Es muss mit jedem von ihnen abgeglichen werden; das ist der letzte Schritt auf dem Weg zum Datenmodell, den die folgende Folie zeigt.</p>
+
+<h2 id="folie-45"><a href="./#/45">Folie 45</a> — Bausteingruppe „Daten“</h2>
+<p>Datenmodelle entstehen nicht auf einmal, sondern wachsen allmählich (Siedersleben, 2003, S. 55–58). Die Folie zeigt den Weg in vier Schritten und ordnet die Spielregeln der Datenmodellierung dem Schritt zu, in dem sie greifen. Das Beispiel ist wieder das Schadensystem.</p>
+<ol>
+<li>
+<p>Quellen erschließen<br>
+Das Material kommt aus Gesprächen mit dem Fachbereich, aus jeder Art von Papier — Formulare wie die Schadenanzeige sind eine ergiebige Quelle —, aus den Schnittstellen zu Nachbarsystemen und aus abzulösenden Altsystemen. Am Anfang steht eine Sammlung von Begriffen, noch ungeordnet und mit Dubletten: Unfallgegner, Beteiligter und Zeuge können dasselbe meinen oder nicht.</p>
+</li>
+<li>
+<p>Grobform bilden<br>
+Zunächst entsteht eine Grobform mit den wichtigsten Entitätstypen, den wichtigsten Attributen und einer ersten Komponentenbildung.<br>
+Spielregel: Datenmodelle werden in überschaubare, fachlich motivierte Einheiten (Komponenten) unterteilt. Eine besondere Rolle spielen komponentenübergreifende Beziehungen, im Beispiel die zwischen Vertrag und Schadenfall und die zwischen Schadenfall und Rechnung. Sie verbinden Teile, die später womöglich in verschiedenen Anwendungskomponenten liegen.<br>
+Spielregel: Primärschlüssel sind nicht obligatorisch. Viele Entitätstypen haben einen Schlüssel aus Sicht des Anwenders (Kundennummer, Vertragsnummer, Schadennummer; in der Abbildung unterstrichen), andere nicht. Im Beispiel sind das die Beteiligten an einem Unfall, etwa Unfallgegner oder Zeugen: Der Versicherer kennt sie meist nicht, für sie gibt es keine Nummer, und Name und Anschrift sind weder eindeutig noch verlässlich. Das Datenmodell soll gerade die Abwesenheit eines fachlichen Schlüssels dokumentieren. Es ist ein Fehler, den Anwender durch künstliche Primärschlüssel zu verwirren.</p>
+</li>
+<li>
+<p>Datentypen festlegen<br>
+Spielregel: Wir verwenden Datentypen — nach Siedersleben so wichtig, dass man es mehrfach sagen kann. Das Datum ist ein Datentyp und kein Entitätstyp, denn es macht wenig Sinn, ein Datum anzulegen oder zu löschen. Dasselbe gilt für Betrag, Adresse und alle anderen Datentypen. Die Datentypen mit ihren Wertebereichen und feldbezogenen Prüfungen stehen im Datentypenverzeichnis (D2); ein Attribut verweist nur noch auf seinen Typ.</p>
+</li>
+<li>
+<p>Abgleichen<br>
+Danach wird das Modell mit den anderen Bausteinen abgeglichen: mit Anwendungsfällen, Dialogen, Batches und Nachbarsystemen. Jeder dieser Bausteine verwendet Daten lesend oder schreibend (vorige Folie). Im Beispiel zeigt der Anwendungsfall „Gutachter beauftragen“, dass der Gutachter im Modell noch fehlt.</p>
+</li>
+</ol>
+<p>Und wieder von vorn<br>
+Jede neue Quelle — ein weiteres Formular, eine weitere Schnittstelle — bringt eine neue Runde, bis die Bausteine zusammenpassen.<br>
+Spielregel: Das Werkzeug ist wichtig — in jedem der vier Schritte. Ohne Werkzeug geht es nicht, denn Datenmodelle sind in der Praxis sehr groß, und es ist unmöglich, alle Informationen manuell in Word- oder Excel-Dateien zu verwalten.</p>
+<p>Werkzeuge heute: Modelle als Text, oft generiert<br>
+Neben grafischen Modellierungswerkzeugen haben sich textbasierte Notationen wie Mermaid und PlantUML durchgesetzt. Das Modell steht als Text im Repository, wird daraus als Diagramm gezeichnet, lässt sich wie Quellcode versionieren und vergleichen, und GitHub und GitLab stellen Mermaid in Markdown-Dateien direkt dar. Weil es Text ist, können Sprachmodelle es erzeugen: aus Gesprächsnotizen, Formularen oder den Tabellen eines Altsystems entsteht in Sekunden ein erster Entwurf.</p>
+<p>Das spart Zeit, ersetzt aber die Arbeit am Modell nicht. Generierte Entwürfe verstoßen gern gegen die Spielregeln dieser Folie: Sie geben jedem Entitätstyp einen künstlichen Schlüssel <code>id</code>, verwenden technische Typen wie <code>string</code>, <code>int</code> und <code>date</code> statt fachlicher Datentypen, erfinden plausibel klingende Attribute und raten Kardinalitäten. Mermaid verbietet fachliche Typen übrigens nicht — <code>Betrag selbstbeteiligung</code> ist ebenso gültig wie <code>string selbstbeteiligung</code>. Ein generierter Entwurf ist deshalb ein Ausgangspunkt, den das Team mit dem Fachbereich prüft und abgleicht, wie jede andere Quelle auch. Wer Gesprächsnotizen oder Unterlagen des Fachbereichs in einen externen Dienst gibt, muss außerdem klären, ob er das darf.</p>
+<p>Eine weitere Spielregel bei Siedersleben lautet: Die Modellierungsmethode ist nicht so wichtig, im Mittelpunkt stehen die vier Begriffe Entitätstyp, Beziehungstyp, Attribut und Datentyp. Sie ist bereits Thema der Folie zu den Grundbegriffen.</p>
+
+<h2 id="folie-46"><a href="./#/46">Folie 46</a> — Bausteingruppe „Daten“</h2>
+<p>Das Datentypenverzeichnis (D2) ergänzt das Datenmodell (D1). Jedes Attribut hat genau einen Datentyp, und am Datentyp stehen die feldbezogenen Prüfungen (Siedersleben, 2003, S. 55–58). Das Verzeichnis sammelt diese Datentypen an einer Stelle; die Attribute im Datenmodell, die Felder in den Dialogen und die Daten an den Schnittstellen verweisen nur noch darauf.</p>
+<p>Fachliche, nicht technische Datentypen<br>
+Gemeint sind fachliche Datentypen: Betrag, Kfz-Kennzeichen, Schadennummer, IBAN, aber auch Adresse oder Name. Die technischen Grundtypen, die jede Datenbank und jede Programmiersprache mitbringt — String, Integer, Decimal, Date, Boolean —, gehören nicht hinein; sie sind bekannt und sagen nichts über die Anwendung. Dass ein Kennzeichen ein String ist, hilft niemandem: „String“ sagt nicht, was ein gültiges Kennzeichen ist. Wichtig ist, was ein gültiges Kennzeichen ist. Fachliche Datentypen beruhen zwar auf technischen Grundtypen, aber diese Abbildung ist eine Frage der Systemkonstruktion, nicht der Spezifikation.</p>
+<p>Was zu einem Datentyp gehört<br>
+Ein Eintrag im Datentypenverzeichnis beschreibt den Datentyp so, dass Fachbereich und Entwicklung dasselbe darunter verstehen:</p>
+<ul>
+<li>Bedeutung: was der Typ fachlich darstellt, etwa einen Geldbetrag in Euro;</li>
+<li>Format und Wertebereich: Aufbau, Länge, erlaubte Zeichen, Grenzen, etwa zwei Nachkommastellen und höchstens 9.999.999,99 €;</li>
+<li>Prüfungen: was ein gültiger Wert ist, über das Format hinaus — eine IBAN hat das richtige Format und zusätzlich eine korrekte Prüfziffer (Modulo-97-Verfahren).<br>
+Welche Attribute einen Typ haben, steht nicht im Verzeichnis, sondern im Datenmodell am Attribut (Selbstbeteiligung: Betrag). Eine Liste „verwendet von“ je Typ lässt sich daraus erzeugen, gepflegt wird sie nicht von Hand.<br>
+Die Werte der Tabelle sind ein vereinfachtes Beispiel. Das Kennzeichen etwa folgt der Fahrzeug-Zulassungsverordnung, die weitere Sonderfälle kennt (Saison-, E- und H-Kennzeichen).</li>
+</ul>
+<p>Warum sich das lohnt<br>
+Selbstbeteiligung, Rechnungsbetrag und Zahlbetrag sind vom Typ Betrag. Seine Regeln stehen deshalb genau einmal fest und gelten für alle drei Attribute, für jedes Dialogfeld und jede Schnittstelle, die sie verwenden. Ändert sich eine Regel, ändert man sie an einer Stelle. Ohne Datentypenverzeichnis stünde die Prüfung „nicht negativ, zwei Nachkommastellen“ in jeder Feldliste neu und früher oder später in verschiedenen Fassungen. Das ist derselbe Gedanke wie bei den Anwendungsfunktionen (F3): Was mehrfach gebraucht wird, steht einmal.</p>
+
+<h2 id="folie-47"><a href="./#/47">Folie 47</a> — Bausteingruppe „Benutzerschnittstelle“</h2>
+<p>Die Begriffe am Beispiel<br>
+Ein Dialog ist die Bearbeitungseinheit des Anwenders: Im Dialog „Schadenfall bearbeiten“ stehen die Daten des Schadenfalls und die Funktionen, die man auf sie anwendet, beieinander. Die Daten sind die Felder (Kennzeichen, Schadentag, Hergang), die Funktionen die Knöpfe (Deckung prüfen, Speichern).</p>
+<p>Ein Dialog besitzt ein oder mehrere Formulare. Formular, Maske und Fenster meinen dasselbe: eine Bildschirmseite mit Feldern und Bedienelementen. Zum Dialog gehört hier neben dem Formular „Schadendaten“ ein zweites, „Beteiligte erfassen“, das sich bei Bedarf öffnet.</p>
+<p>Ein Dialog unterstützt einen oder mehrere Anwendungsfälle (F2) und stellt sie mit geeigneten Mitteln am Bildschirm dar — hier „Schadenfall anlegen“, „Deckung klären“ und „Dokumente ablegen“. Umgekehrt kann ein Anwendungsfall über mehrere Dialoge laufen. Dialoge und Anwendungsfälle stehen also nicht eins zu eins zueinander; die Spezifikation hält fest, welcher Dialog welchen Anwendungsfall unterstützt.</p>
+<p>Die Dialog-Benutzerschnittstelle ist die Gesamtheit der Dialoge eines Systems. Wie die Dialoge zusammenhängen, zeigt die Dialoglandkarte.</p>
+<p>Gestaltung ist ein kreativer Akt<br>
+Ergonomie und Dialoggestaltung sind nach Siedersleben ein kreativer Akt: Gute Dialoge entstehen durch Entwurf, Prototyp und Erprobung mit den Anwendern, nicht durch Ableitung aus den Anforderungen. Die Spezifikation schreibt nicht vor, wie man zu einem guten Dialog kommt — sie hält fest, was dabei entschieden wurde.</p>
+
+<h2 id="folie-48"><a href="./#/48">Folie 48</a> — Bausteingruppe „Benutzerschnittstelle“</h2>
+<p>Was die Dialoglandkarte zeigt<br>
+Die Dialoglandkarte ist eine Übersicht über die Dialoge eines Systems und ihren Zusammenhang. Sie beantwortet drei Fragen: Welche Dialoge gibt es? Von wo nach wo kann man wechseln? Welches Ereignis löst den Wechsel aus? Damit ist sie der Fahrplan für den Benutzer — wer sie liest, sieht jeden Weg durch das System, etwa den hervorgehobenen von der Anmeldung über Arbeitskorb, Suche und Bearbeitung bis zur Beauftragung eines Gutachters.</p>
+<p>Ereignisse<br>
+Die meisten Wechsel löst der Benutzer aus: mit einem Knopf, einem Menüeintrag, einem Doppelklick oder einem Reiter. Es gibt aber auch Ereignisse, die vom System ausgehen — hier die abgelaufene Sitzung, die aus jedem Dialog zur Anmeldung führt. Solche Wechsel übersieht man leicht, weil kein Bedienelement auf sie hinweist.</p>
+<p>Landkarte und Menüstruktur<br>
+Im einfachsten und früher üblichen Fall entspricht die Dialoglandkarte der Menüstruktur: ein Baum, durch den man von oben nach unten navigiert. Heutige Oberflächen verzweigen stärker — Arbeitskörbe, Suchtreffer, Verweise zwischen Dialogen —, deshalb ist die Landkarte meist ein Netz und kein Baum.</p>
+<p>Notation<br>
+Eine feste Notation gibt es nicht. Üblich sind Kästen für Dialoge und beschriftete Pfeile für Wechsel. Wer es strenger mag, nimmt ein Zustandsdiagramm: Jeder Dialog ist ein Zustand, jeder Wechsel ein Übergang, das Ereignis steht am Übergang. In Gestaltungswerkzeugen heißt dieselbe Übersicht oft „User Flow“.</p>
+
+<h2 id="folie-49"><a href="./#/49">Folie 49</a> — Bausteingruppe „Benutzerschnittstelle“</h2>
+<p>Formular und Feldliste<br>
+Die Statik beschreibt den Aufbau eines Dialogs: welche Elemente sein Formular hat und was für jedes Feld gilt. Sie besteht aus zwei Teilen, dem Formular und der Feldliste. Ohne beides lässt sich kein Dialog programmieren.</p>
+<p>Das Formular<br>
+Das Formular zeigt, welche Elemente der Dialog hat und wo sie stehen. Es ist oft Bestandteil des Prototyps oder bereits in der gewählten Programmiersprache erstellt; eine Skizze oder ein Entwurf aus einem Gestaltungswerkzeug erfüllt denselben Zweck. Nach ihrer Art lassen sich die Elemente unterscheiden:</p>
+<ul>
+<li>Beschriftungen sind statischer Text — Feldnamen, Überschriften, Spaltenköpfe. Sie werden einmal festgelegt und ändern sich nicht mit den Daten.</li>
+<li>Eingabefelder nehmen Daten auf, die der Benutzer erfasst: Kennzeichen, Schadentag, Hergang.</li>
+<li>Anzeigefelder zeigen Daten, die das System liefert oder ermittelt: die Schadennummer, die erst beim Anlegen vergeben wird, den Vertrag, der sich aus dem Kennzeichen ergibt, die Tabelle der Beteiligten.</li>
+<li>Bedienelemente lösen Aktionen aus. Dass es sie gibt und wo sie stehen, gehört zur Statik; was sie bewirken, beschreibt die Dynamik.</li>
+</ul>
+<p>Die Feldliste<br>
+Die Feldliste beschreibt jedes Feld des Formulars mit Datentyp, Vorbelegung, Angabe zu Muss- oder Kann-Feld, Bezug zum Datenmodell (falls vorhanden) und weiteren Angaben wie Berechnungsregeln oder besonderen Prüfungen. Sie ist selten länger als eine Seite je Formular.</p>
+<p>Hier schließt sich der Kreis zur Bausteingruppe Daten. Der Datentyp stammt aus dem Datentypenverzeichnis (D2): Das Kennzeichen ist vom Typ Kfz-Kennzeichen und erbt dessen Format und Prüfung. Der Bezug zum Datenmodell (D1) nennt das Attribut, das ein Feld zeigt oder füllt. Was im Datentypenverzeichnis schon steht, wiederholt die Feldliste nicht; sie ergänzt, was für dieses Feld zusätzlich gilt — etwa dass der Schadentag nicht in der Zukunft liegen darf.</p>
+
+<h2 id="folie-50"><a href="./#/50">Folie 50</a> — Bausteingruppe „Benutzerschnittstelle“</h2>
+<p>Benutzeraktionen<br>
+Benutzeraktion ist der Oberbegriff für alles, was der Benutzer in einem Dialog tun kann: Eingabefelder bearbeiten, Tasten oder Tastenkombinationen mit einer bestimmten Wirkung drücken, Knöpfe und andere Bedienelemente anklicken. Auch das Verlassen eines Feldes ist eine Aktion, wenn das System darauf reagiert — hier sucht es nach Eingabe des Kennzeichens den Vertrag.</p>
+<p>Zwei Sichten treffen aufeinander<br>
+Die Statik beschreibt die Bedienoberfläche, die Bausteingruppe Funktionen (F1–F3) beschreibt, was das System fachlich leistet. In der Dynamik des Dialogs treffen beide Sichten aufeinander, und genau hier werden sie zueinander in Bezug gesetzt. Nach ihrer Wirkung lassen sich die Aktionen unterscheiden:</p>
+<ul>
+<li>Aktionen, die sich nur auf den Dialog beziehen: eine Tabelle sortieren, vorwärts blättern, den Dialog wechseln. Sie berühren keine Fachlogik; die Dialogwechsel stehen zugleich in der Dialoglandkarte.</li>
+<li>Aktionen, die einen Anwendungsfall beginnen oder fortsetzen: Das Kennzeichen löst die Suche nach dem Vertrag aus, „Deckung prüfen“ ruft die Anwendungsfunktion „Deckung prüfen“ (F3), „Anlegen“ schließt den Anwendungsfall ab. Hinter dem Bedienelement steht Funktionalität, die unabhängig von der Oberfläche spezifiziert ist.</li>
+<li>Standardaktionen, die in allen Dialogen gleich funktionieren, etwa Bestätigen, Abbrechen oder Hilfe. Sie werden einmal an einer Stelle beschrieben und nicht in jedem Dialog wiederholt.</li>
+</ul>
+<p>Warum der Bezug nötig ist<br>
+Fehlt er, entstehen zwei Arten von Lücken: Bedienelemente, hinter denen keine spezifizierte Funktion steht — dann entscheidet die Programmierung, was geschieht —, und Anwendungsfälle, die über keinen Dialog erreichbar sind. Erst wenn jeder Aktion ihre Wirkung zugeordnet ist, passen Oberfläche und Funktionen zusammen. Festgehalten wird die Zuordnung in der Aktionsliste.</p>
+
+<h2 id="folie-51"><a href="./#/51">Folie 51</a> — Bausteingruppe „Benutzerschnittstelle“</h2>
+<p>Die Aktionsliste<br>
+Die Aktionsliste beschreibt alle Nicht-Standard-Aktionen eines Dialogs mit zwei Angaben:</p>
+<ul>
+<li>Wie wird die Aktion ausgelöst? Wohin muss man klicken, welche Taste oder Tastenkombination wird gedrückt?</li>
+<li>Was bewirkt die Aktion? Dabei wird unterschieden zwischen Aktionen, die sich nur auf den Dialog beziehen (Sortieren, Vorwärtsblättern, Dialogwechsel), und Aktionen, die einen Anwendungsfall beginnen oder fortsetzen.</li>
+</ul>
+<p>Die Spalte „Bezug“ macht diese Unterscheidung sichtbar und verweist auf den Anwendungsfall (F2) oder die Anwendungsfunktion (F3), die die Aktion auslöst. Die Nummern sind dieselben wie in der Maske auf der Folie davor. Standardaktionen wie „Abbrechen“ stehen nicht in der Liste; sie sind einmal für alle Dialoge beschrieben.</p>
+<p>Zustand des Dialogs<br>
+Oft hängt das Verhalten eines Dialogs von seinem Zustand ab. Im Beispiel wirkt der Knopf „Gutachter beauftragen“ erst, wenn die Deckung bestätigt ist; ändert der Benutzer danach das Kennzeichen, ist die Deckung wieder offen. Die Aktionsliste nennt bei solchen Aktionen den Zustand, in dem sie möglich sind; hat ein Dialog mehr als zwei, drei Zustände, lohnt ein Zustandsdiagramm wie das auf der Folie.</p>
+<p>Siedersleben nennt als Beispiel einen Pflegedialog, in dem man das zu bearbeitende Objekt zunächst auswählt und dann bearbeitet. Er hat zwei Zustände, „kein Objekt ausgewählt“ und „Objekt ausgewählt“; Bearbeiten ist nur im zweiten möglich.</p>
+
+<h2 id="folie-52"><a href="./#/52">Folie 52</a> — Batch und Dialog</h2>
+<p>Was ist ein Batch?<br>
+Ein Batch (Stapelverarbeitung) ist eine eigenständige Verarbeitung ohne direkten Benutzereingriff während des Ablaufs. Ein Zeitplan oder eine Anforderung startet sie, und sie bearbeitet alle Sätze, die ihr Selektionskriterium erfüllen, gesammelt in einem Lauf — als Stapel. Der Name stammt aus der Zeit, als Aufträge als Stapel von Lochkarten eingelesen und nacheinander abgearbeitet wurden.</p>
+<p>Batch und Dialog<br>
+Im Dialog löst der Benutzer jede Verarbeitung selbst aus, Fall für Fall, und er sieht einen Fehler sofort. Im Batch sieht ihn zunächst niemand. Deshalb ist die Unterscheidung schon in der Spezifikation grundlegend und nicht erst eine Frage der Technik.</p>
+<p>Batch und Anwendungsfall<br>
+Ein Batch führt einen Anwendungsfall (F2) vollständig aus oder leistet einen Beitrag dazu. Im Schadensystem gibt die Sachbearbeitung eine Zahlung im Dialog frei; der Batch „Zahlungslauf“ übergibt täglich um 22 Uhr alle Freigaben gesammelt an den Zahlungsverkehr, ein Nachbarsystem (S1). Erst dann ist der Anwendungsfall „Zahlung freigeben“ abgeschlossen. Der Steckbrief auf der folgenden Folie beschreibt diesen Batch.</p>
+<p>Derselbe Anwendungsfall im Dialog und im Batch<br>
+Viele Anwendungsfälle lassen sich auf beiden Wegen ausführen. Im Schadensystem erfasst die Sachbearbeitung eine Papierrechnung im Dialog „Rechnung prüfen“, während die Partnerwerkstätten ihre Rechnungen als Datei schicken, die der Batch „Rechnungen einlesen“ stündlich verarbeitet. Beide führen den Anwendungsfall „Rechnung erfassen“ (F2) aus und wenden dieselben Regeln an. Die Regeln stehen deshalb einmal im Anwendungsfall oder in einer Anwendungsfunktion (F3), nicht im Dialog und nicht im Batch.</p>
+<p>Arten von Batchläufen<br>
+Batchläufe können sehr unterschiedlich sein: Sie verarbeiten eine Datei (etwa Zahlungseingänge oder Rechnungen), tauschen Daten mit Nachbarsystemen aus — sie liefern ihnen Daten oder übernehmen Daten von dort, etwa die Zahlungen an den Zahlungsverkehr und seine Rückmeldungen —, erzeugen Ausgaben wie Rechnungen, Mahnungen oder Abrechnungsschreiben (B3), oder sie reorganisieren und archivieren veraltete Daten.</p>
+
+<h2 id="folie-53"><a href="./#/53">Folie 53</a> — Batch-Spezifikation</h2>
+<p>Grundlage der Batch-Spezifikation ist die vollständige Liste aller Batches. Für jeden Batch werden dann dieselben Angaben gemacht; sie ergeben einen Steckbrief, der selten länger als eine Seite ist.</p>
+<ul>
+<li>Selektionskriterium: Welche Sätze werden bearbeitet?</li>
+<li>Ablauf: Welche Anwendungsfälle werden bearbeitet, ganz oder zum Teil?</li>
+<li>Vorbedingungen: Unter welchen Bedingungen darf der Batch überhaupt laufen, etwa erst wenn ein anderer beendet ist?</li>
+<li>Frequenz: Läuft er täglich oder sonst regelmäßig, oder auf Anforderung?</li>
+<li>Parameter: Welche Parameter kann der Fachbereich setzen?</li>
+<li>Volumen: Wie viele Daten fallen an, wie lange darf der Lauf dauern?</li>
+<li>Fehler: Was geschieht, wenn etwas schiefgeht?</li>
+</ul>
+<p>Parameter, vor allem Datumsangaben<br>
+Das wichtigste Beispiel für einen Parameter ist ein Datum: Welches Datum steht auf der Rechnung oder der Mahnung, zu welchem Tag wird eine Zahlung ausgeführt? Es ist ausgeschlossen, einfach das Maschinendatum zu nehmen. Das Datum hat rechtliche Bedeutung, und der Fachbereich bestimmt es. Läuft der Zahlungslauf nach einer Störung erst am nächsten Morgen, darf sich das Ausführungsdatum nicht stillschweigend verschieben.</p>
+<p>Fehler mit technischer Ursache und fachlicher Folge<br>
+In jedem Batch gibt es Fehler, die eine technische Ursache haben, etwa eine Eingabedatei, die sich nicht lesen lässt, oder ein Nachbarsystem, das eine Datei ablehnt, aber fachliche Folgen haben. Lehnt der Zahlungsverkehr die Zahlungsdatei ab, muss feststehen, in welchem Zustand die Zahlungen bleiben, dass sie beim nächsten Lauf nicht doppelt ausgezahlt werden und wer davon erfährt. Diese Angaben werden oft vernachlässigt, obwohl nur der Fachbereich sie machen kann.</p>
+<p>Die Batchliste und die Angaben im Steckbrief sind ein Beispiel für das Schadensystem; die Werte (Uhrzeiten, Volumen) sind erfunden.</p>
+
+<h2 id="folie-54"><a href="./#/54">Folie 54</a> — Druckausgaben</h2>
+<p>Was ist eine Druckausgabe?<br>
+Eine Druckausgabe ist ein Schriftstück, das das System erzeugt: auf Papier, als PDF oder als E-Mail. Anders als in einem Dialog gibt darin niemand etwas ein. Spezifiziert werden alle Druckausgaben, die das System erzeugen kann, und zwar je Druckausgabe durch ein Ausgabeformular und eine Feldliste.</p>
+<p>Vom fertigen Schreiben zum Ausgabeformular<br>
+Das fertige Abrechnungsschreiben zeigt, was beim Kunden ankommt. Für die Spezifikation reicht das nicht: Sie muss für jedes Element angeben, was es ist und wo es steht, also ob es eine Beschriftung ist, ein Anzeigefeld mit einem Wert aus dem Datenmodell, ein Textbaustein oder ein berechnetes Feld. Das Ausgabeformular ist deshalb dasselbe Schreiben, in dem jedes Element nach seiner Art gekennzeichnet ist.</p>
+<p>Druckausgaben und die Statik des Dialogs<br>
+Spezifiziert werden alle Druckausgaben, die das System erzeugen kann. Die Beschreibung ähnelt der Statik eines Dialogs (B1): ein Ausgabeformular, das zeigt, was wo steht, und eine Feldliste, die für jedes Feld sagt, woher sein Wert kommt. Anders als ein Dialog hat eine Druckausgabe keine Dynamik: Es gibt keine Eingabefelder und keine Bedienelemente. Dafür treten zwei Arten von Elementen hinzu: Textbausteine, also feste Texte, die der Fachbereich formuliert, und berechnete Felder, deren Wert eine Anwendungsfunktion (F3) ermittelt.</p>
+<p>Die Feldliste<br>
+Die Feldliste des Abrechnungsschreibens nennt je Feld die Herkunft: ein Attribut des Datenmodells (D1), eine Anwendungsfunktion (F3) oder einen Parameter des Batches, der das Schreiben erzeugt (B2). Dazu kommen Regeln, die nur für die Ausgabe gelten, etwa dass die Zeile „Selbstbeteiligung“ entfällt, wenn der Vertrag keine vorsieht. Auch hier gilt: Das Datum auf dem Schreiben ist nicht das Maschinendatum.</p>
+<p>Erzeugen, Empfänger und Verbleib<br>
+Zur Druckausgabe gehört, wer sie erzeugt (ein Batch oder ein Dialog), wer sie bekommt und wo sie bleibt. Das Abrechnungsschreiben erzeugt der Batch „Abrechnungen drucken“ nach dem Zahlungslauf; im Einzelfall kann die Sachbearbeitung es aus dem Dialog anstoßen. Eine Kopie geht ins Dokumentenarchiv, ein Nachbarsystem (S1). „Druck“ heißt heute oft auch PDF oder E-Mail; spezifiziert wird es gleich.</p>
+<p>Viele Druckausgaben sind rechtlich verbindliche Schreiben an Kunden, etwa Abrechnungen, Rechnungen oder Mahnungen. Ihr Inhalt ist deshalb Sache des Fachbereichs, nicht der Entwicklung.</p>
+<p>Die Angaben zu Erzeugen, Empfänger und Verbleib sowie die Textbausteine ergänzen die Beschreibung nach Siedersleben (2003).</p>
+
+<h2 id="folie-55"><a href="./#/55">Folie 55</a> — Nachbarsysteme und ihre Schnittstellen</h2>
+<p>Anknüpfung an den Systemkontext<br>
+Beim Requirements Engineering wurde abgegrenzt, was zum System gehört und was zu seiner Umgebung, dem Systemkontext. Darin liegen nach Pohl und Rupp (2021) Personen, Systeme im Betrieb, Prozesse, Ereignisse und Dokumente. Der Baustein S1 greift einen dieser Aspekte heraus: die Systeme im Betrieb, mit denen das neue System Daten austauscht.</p>
+<p>Was ist ein Nachbarsystem?<br>
+Ein Nachbarsystem ist ein System im Betrieb, mit dem das neue System Daten austauscht, das aber nicht zum Projekt gehört. Es besteht schon, es bleibt bestehen, und es wird von einer anderen Stelle verantwortet, meist von einer anderen Organisationseinheit, manchmal von einem anderen Unternehmen (etwa die Gutachterbüros). Ein System wird in der Regel in einen bestehenden Systemkontext eingebettet; Nachbarsysteme gibt es deshalb fast immer.</p>
+<p>Davon zu unterscheiden ist das Altsystem: Es wird durch das neue System abgelöst. Mit ihm tauscht das neue System auf Dauer keine Daten aus; seine Daten werden einmal übernommen (Datenmigration, S2), und die Ablösung selbst ist Gegenstand der Inbetriebnahme (S3).</p>
+<p>Was ist eine Nachbarsystemschnittstelle?<br>
+Eine Nachbarsystemschnittstelle ist die Stelle an der Systemgrenze, über die Daten zwischen dem neuen System und einem Nachbarsystem fließen. Zu ihr gehören der Inhalt (welche Daten), die Richtung (hin, her oder beides), das Format und der Takt (wie oft, auf welchem Weg). Ein Nachbarsystem kann mehrere Schnittstellen haben, etwa der Zahlungsverkehr: Zahlungen gehen hin, Rückmeldungen kommen zurück.</p>
+<p>Jede Schnittstelle hat zwei Enden. Das eine liegt am neuen System (grüne Marke), das andere am Nachbarsystem (graue Marke): Das Vertragssystem muss eine Abfrage von Vertrag und Deckung anbieten, der Zahlungsverkehr muss Zahlungen annehmen können. Für diese Gegenstelle ist die Stelle zuständig, die das Nachbarsystem verantwortet. Deshalb gehört zur Beschreibung einer Schnittstelle auch, wer auf der anderen Seite steht und ob dort etwas angepasst werden muss.</p>
+<p>Die Sachbearbeitung steht ebenfalls im Systemkontext, erreicht das System aber über Dialoge. Die Schnittstelle zum Menschen ist die Benutzerschnittstelle (B1), keine Nachbarsystemschnittstelle.</p>
+<p>Wie dokumentiert man sie?<br>
+Dokumentiert wird in zwei Schritten. Im ersten Schritt, dem Architekturüberblick (P2), werden alle Nachbarsysteme identifiziert und der grobe Datenfluss bestimmt. Im zweiten Schritt beschreibt der Baustein S1 jede Schnittstelle mit denselben Angaben (siehe die folgende Folie).</p>
+<p>Das Beispiel ist eine eigene Darstellung zum Schadensystem aus dem Architekturüberblick.</p>
+
+<h2 id="folie-56"><a href="./#/56">Folie 56</a> — Nachbarsystem-Schnittstellen dokumentieren</h2>
+<p>Grundlage ist die Liste der Nachbarsysteme aus dem Architekturüberblick (P2) mit dem groben Datenfluss. Für jedes Nachbarsystem sind nach Siedersleben die folgenden Angaben erforderlich; zusammen mit Inhalt und Richtung der Daten ergeben sie einen Steckbrief der Schnittstelle.</p>
+<ul>
+<li>Organisatorische Zuständigkeit: Nachbarsysteme liegen in der Regel in anderen Organisationseinheiten. Abzustimmen sind einfache Dinge, etwa die Bereitstellung von Testdaten oder die Vergabe von Zugangsrechten, und schwierige, nämlich Anpassungen des Nachbarsystems.</li>
+<li>Anpassungen des Nachbarsystems: Man wird Nachbarsysteme möglichst wenig ändern, aber manchmal sind Änderungen unausweichlich.</li>
+<li>Art der Kopplung: Systeme lassen sich eng koppeln (entweder alle Systeme laufen oder keines) oder lose (jedes System ist innerhalb gewisser Grenzen autonom).</li>
+<li>Datentransformation: Format der Daten und Konsistenzbedingungen sind abzustimmen.</li>
+<li>Frequenz und Art der Kommunikation: wie oft und auf welchem Weg die Daten fließen, etwa als Datei, als Nachricht oder als Aufruf.</li>
+</ul>
+<p>Anpassungen liegen in fremder Hand<br>
+Eine Anpassung des Nachbarsystems kann das Projekt nicht selbst vornehmen. Sie muss bei der zuständigen Organisationseinheit beauftragt werden, die sie in ihre eigene Planung aufnimmt. Im Beispiel muss der Zahlungsverkehr in jeder Rückmeldung die Schadennummer mitliefern; ohne sie lässt sich eine abgelehnte Zahlung keinem Schadenfall zuordnen. Solche Anpassungen gehören früh in die Spezifikation, weil sie Termine des Projekts von fremden Terminen abhängig machen.</p>
+<p>Die Kopplung ist eine fachliche Entscheidung<br>
+Ob eng oder lose gekoppelt wird, sieht nach Technik aus, hat aber fachliche Folgen. Bei loser Kopplung geht die Schadenbearbeitung weiter, wenn der Zahlungsverkehr nicht erreichbar ist; die Zahlungen warten auf den nächsten Lauf. Bei enger Kopplung stünde mit dem Zahlungsverkehr auch die Sachbearbeitung still. Der Fachbereich muss deshalb wissen, was ein Ausfall des Nachbarsystems für seine Arbeit bedeutet.</p>
+<p>Bezüge zu anderen Bausteinen<br>
+Die Schnittstelle zum Zahlungsverkehr wird vom Batch „Zahlungslauf“ (B2) bedient; der Betrag ist ein fachlicher Datentyp (D2), dessen Format für den Austausch umgesetzt wird.</p>
+<p>Liste und Steckbrief sind ein Beispiel für das Schadensystem; die Angaben sind erfunden.</p>
+
+<h2 id="folie-57"><a href="./#/57">Folie 57</a> — Datenmigration</h2>
+<p>Warum ist eine Datenmigration nötig?<br>
+Ein neues System ersetzt meist ein altes. Die Arbeit, die das alte System unterstützt hat, geht aber weiter: Am Tag nach der Umstellung werden dieselben Verträge, dieselben laufenden Schadenfälle und dieselbe Historie gebraucht. Diese Daten liegen in der Struktur des Altsystems vor, also mit anderen Entitätstypen, anderen Schlüsseln und anderen Formaten als im neuen Datenmodell (D1), und oft mit Lücken und Fehlern, die sich über Jahre angesammelt haben. Bis zum Stichtag arbeitet das Altsystem weiter, der Bestand ändert sich also bis zuletzt. Der Baustein S2 beschreibt, wie bei der Ablösung des Altsystems die Daten in das neue System überführt werden.</p>
+<p>Transformation<br>
+Die offensichtliche Aufgabe ist die Transformation der Daten. Grundlage ist die sorgfältige Analyse der Daten des Altsystems; festgehalten wird die Abbildung in einer Abbildungstabelle (siehe die folgende Folie).</p>
+<p>Begonnene Anwendungsfälle<br>
+Neben der Transformation geht es um die Konsistenz beim Übergang. Zum Übernahmezeitpunkt gibt es im Altsystem eine ganze Reihe begonnener Anwendungsfälle, die im neuen System zu einem guten Ende zu führen sind. Oft ist nicht klar, ob diese Halbfabrikate im neuen System überhaupt unterzubringen sind. Manchmal sind dort provisorische Anwendungsfälle erforderlich, um die Altlasten nach und nach abzuarbeiten.</p>
+<p>Manuelle Nacharbeit<br>
+In der Regel bleiben Daten übrig, die sich einer automatischen Transformation entziehen, etwa ein Gutachter, der im Altsystem nur als Freitext steht. Sie werden von Hand nachgearbeitet, gegebenenfalls mit Hilfe eigens programmierter Skripte.</p>
+<p>Stufen und Laufzeit<br>
+Der Übergang kann auf einmal stattfinden oder in mehreren Stufen. Obwohl es noch um die Spezifikation geht, sollte beim Entwurf der Datenübernahme vom ersten Moment an die technische Frage der Laufzeit betrachtet werden: Ein Konzept ist wertlos, wenn sich herausstellt, dass die Datenübernahme mehrere Monate Rechenzeit benötigt, aber nur ein Wochenende zur Verfügung steht.</p>
+<p>Ein eigenes Projekt<br>
+Die Datenmigration erwächst oft zu einem eigenen Projekt, mit eigener Planung, eigenen Tests und eigenen Probeläufen.</p>
+<p>Die Mengen im Beispiel sind erfunden.</p>
+
+<h2 id="folie-58"><a href="./#/58">Folie 58</a> — Die Abbildungstabelle</h2>
+<p>Die Abbildungstabelle hält fest, wie die Daten des Altsystems in das neue Datenmodell überführt werden. Siedersleben schlägt fünf Spalten vor: Name des alten Entitätstyps, Name des alten Attributs, Transformationsregeln und -anmerkungen, Name des neuen Entitätstyps, Name des neuen Attributs.</p>
+<p>Analyse des Altsystems<br>
+Grundlage ist die sorgfältige Analyse der Daten des Altsystems. Gefragt ist nicht nur, welche Tabellen und Felder es gibt, sondern was tatsächlich darin steht: Ein Datumsfeld mit zweistelliger Jahreszahl, ein Status mit neun Codes, von denen niemand mehr alle kennt, ein Kennzeichen ohne Trennzeichen, Beträge in D-Mark aus der Zeit vor 2002.</p>
+<p>Ziel ist das neue Datenmodell<br>
+Die Spalten rechts nennen das Ziel im neuen Datenmodell (D1). Die Abbildung ist selten eins zu eins: Ein altes Attribut verteilt sich auf mehrere neue (der Halter als Nachname und Vorname), mehrere alte Felder landen in einem neuen Entitätstyp, und manchen Entitätstyp gibt es nur im neuen Modell, etwa der Gutachter, der im Altsystem nur als Freitext stand.</p>
+<p>Die Regeln<br>
+Die Transformationsregeln machen die Abbildung prüfbar. Viele lassen sich nur mit dem Fachbereich klären: Nur er weiß, was der Status 4 bedeutet und ob die Fälle mit Status 5 bis 8 überhaupt noch bearbeitet werden. Solche Altfälle sind die Halbfabrikate der vorigen Folie; sie kommen im Beispiel in einen provisorischen Anwendungsfall.</p>
+<p>Manuelle Nacharbeit<br>
+Was keine Regel erfasst, geht in die manuelle Nacharbeit: ein Kennzeichen, das sich nicht eindeutig zerlegen lässt, ein Gutachter, der im Verzeichnis nicht zu finden ist. Die Fälle werden gezählt, damit sich der Aufwand schätzen lässt, und wo es sich lohnt, mit eigenen Skripten unterstützt.</p>
+<p>Tabellen, Felder und Werte des Altsystems sind erfunden.</p>
+
+<h2 id="folie-59"><a href="./#/59">Folie 59</a> — Inbetriebnahme</h2>
+<p>Was ist Inbetriebnahme?<br>
+Inbetriebnahme ist der Übergang des neuen Systems in den produktiven Betrieb. Produktiv heißt: Ab dem Stichtag arbeitet der Fachbereich mit dem System, im Beispiel werden damit Schäden gemeldet, Zahlungen geleistet und Schreiben verschickt. Die Arbeit des Kunden läuft dabei weiter; die Inbetriebnahme ist deshalb ein Eingriff in den laufenden Betrieb, und was dabei schiefgeht, trifft unmittelbar die Kunden.</p>
+<p>Inbetriebnahme mit und ohne Altsystem<br>
+Siedersleben beschreibt den Baustein vom häufigsten Fall her: der Ablösung produktiver Altsysteme durch das neue System. Bei betrieblichen Informationssystemen ist das die Regel, denn fast jede Aufgabe wurde vorher schon durch ein System unterstützt. Dann gehören die Übernahme der Daten (S2) und das Umschalten der Schnittstellen zu den Nachbarsystemen (S1) zur Inbetriebnahme. Eine Inbetriebnahme gibt es aber auch, wenn kein Altsystem abgelöst wird, etwa wenn bisher mit Papier, mit Tabellen oder gar nicht durch ein System gearbeitet wurde. Die Fragen bleiben dieselben: wann und in welchen Stufen umgestellt wird, wer was tun muss, welche Fehler denkbar sind und wohin man im Fehlerfall zurückkehrt — dann eben zur bisherigen Arbeitsweise.</p>
+<p>Warum gehört das in die Spezifikation?<br>
+Wie umgestellt wird, entscheidet nicht das Projektteam allein, sondern der Kunde. In der Vorlesung zum Projektmodell wurden seine beiden Bereiche unterschieden. Der Fachbereich ist der eigentliche Auftraggeber; hier sitzen die Endanwender, und hier fallen die grundsätzlichen Entscheidungen. Der IT-Bereich ist Auftragnehmer des Fachbereichs, betreibt die produktiven Systeme und stellt die Systembasis bereit; an ihn wird das im Projekt erstellte System übergeben. Bei der Inbetriebnahme haben beide zu tun, und zwar vor, am und nach dem Stichtag. Vorher schult der Fachbereich die Sachbearbeitung und passt seine Abläufe an, während der IT-Bereich die Zielumgebung aufbaut und einen Probebetrieb fährt. Am Stichtag übernimmt der IT-Bereich die Daten (S2) und schaltet die Schnittstellen zu den Nachbarsystemen (S1); der Fachbereich prüft die übernommenen Daten und erteilt die Freigabe. Danach arbeitet der Fachbereich mit dem System und meldet Fehler, der IT-Bereich betreibt es und unterstützt die Anwender. Datenübernahme und ihre Prüfung fallen nur an, wenn ein Altsystem abgelöst wird. Dass beide sich darauf einstellen können, setzt voraus, dass der Übergang früh beschrieben und abgestimmt ist.</p>
+<p>Ist die technische Installation gemeint?<br>
+Nein. Schritt-für-Schritt-Anleitungen für die technische Installation (welche Pakete installiert werden, wie man konfiguriert und startet) beschreiben, wie die Software auf einen Rechner kommt. Das ist eine Frage des Wie: Sie entsteht mit Systemkonstruktion und Implementierung, wird mit dem System an den IT-Bereich geliefert und im Abnahmetest geprüft, der unter anderem die Installierbarkeit in der Zielumgebung feststellt. Auch die Systembasis selbst, also Hardware, Netze und Systemsoftware, ist nicht Gegenstand von S3; Anforderungen an den Betrieb (Verfügbarkeit, Antwortzeiten) gehören zu den nichtfunktionalen Anforderungen (N1).</p>
+<p>Gemeint ist der Übergang beim Kunden: wie Fachbereich und IT-Bereich das neue System in Betrieb nehmen, ohne dass ihre Arbeit stillsteht. Das ist eine Frage des Was und gehört in die Spezifikation. Ihr Inhalt sind die Strategie der Ablösung, der Ablauf, die denkbaren Fehler und der Rückfall (siehe die folgende Folie).</p>
+
+<h2 id="folie-60"><a href="./#/60">Folie 60</a> — Die Umstellung planen</h2>
+<p>Strategien der Einführung<br>
+Der Baustein Inbetriebnahme beschreibt, wie der Übergang prinzipiell durchgeführt werden kann und welche Alternativen zur Wahl stehen. Die Folie zeigt den häufigen Fall, dass ein Altsystem abgelöst wird; ohne Altsystem tritt die bisherige Arbeitsweise an seine Stelle. Drei Grundformen lassen sich unterscheiden:</p>
+<ul>
+<li>Stichtag: Das Altsystem wird an einem Tag abgeschaltet, das neue System übernimmt alles. Das ist einfach und vermeidet doppelte Pflege, setzt aber alles auf eine Karte.</li>
+<li>Stufenweise: Das neue System übernimmt Teil um Teil, etwa erst die Kfz-Haftpflicht, dann die Kasko. Das verteilt das Risiko, und jede Stufe lehrt etwas für die nächste. Dafür laufen zeitweise beide Systeme, und zwischen ihnen braucht es Schnittstellen.</li>
+<li>Parallelbetrieb: Beide Systeme laufen eine Zeit lang nebeneinander und bearbeiten dieselben Fälle; erst wenn das neue System sich bewährt hat, wird das alte abgeschaltet. Die Ergebnisse lassen sich vergleichen, und die Rückkehr zum Altsystem ist leicht. Der Preis ist doppelte Arbeit und ein laufender Abgleich.</li>
+</ul>
+<p>Stufenweise Einführung und Parallelbetrieb werden leicht verwechselt, weil in beiden Fällen eine Zeit lang zwei Systeme laufen. Der Unterschied liegt darin, was sie bearbeiten: Bei der stufenweisen Einführung ist jeder Teil, etwa jede Sparte, zu jedem Zeitpunkt in genau einem System, die beiden Systeme teilen sich die Arbeit. Im Parallelbetrieb bearbeiten beide dieselben Fälle, die Arbeit wird also doppelt getan. In den kleinen Zeitachsen stehen dafür die Teile A und B in den Balken.</p>
+<p>Welche Strategie gewählt wird, entscheidet der Kunde mit dem Projektteam; sie ist Teil der Spezifikation. Nach Siedersleben wird oft eine gestufte, schrittweise Einführung gewählt. An ihr orientiert sich dann auch das Vorgehen der Entwicklung: Was in der ersten Stufe in Betrieb geht, muss zuerst fertig sein (vgl. Stufen und Iterationen im Projektmodell).</p>
+<p>Ablauf und Konsequenzen<br>
+Für die gewählte Strategie werden der Ablauf und seine Konsequenzen gezeigt. Im Beispiel wird das Schadensystem zu einem Stichtag eingeführt, alle Sparten an einem Wochenende. An der Stichtagsumstellung lassen sich Ablauf, Fehler und point of no return am klarsten zeigen; bei einer stufenweisen Einführung wiederholt sich derselbe Ablauf je Stufe für einen Teil, etwa nur für die Haftpflichtschäden, während die übrigen Sparten im Altsystem bleiben. Der Ablauf im Beispiel: Am Freitagabend wird das Altsystem gesperrt, damit sich der Bestand nicht mehr ändert, dann laufen die Datenmigration (S2) und die Prüfung von Stichproben durch den Fachbereich, schließlich werden die Schnittstellen zu den Nachbarsystemen (S1) umgeschaltet. Am Montagmorgen wird das neue System freigegeben.</p>
+<p>Fehler und point of no return<br>
+Im Rahmen des Bausteins werden alle denkbaren Fehler gesammelt und analysiert. Für jeden Fehler legt man die Reparaturmaßnahme fest, die im schlimmsten Fall den Abbruch der Übernahme und die Rückkehr zum Altsystem bedeutet. Bei dieser Analyse erkennt man oft den point of no return: den Punkt, von dem an es kein Zurück mehr gibt. Im Beispiel ist das die Freigabe. Sobald die Sachbearbeitung im neuen System arbeitet, entstehen dort Daten, die das Altsystem nicht kennt; eine Rückkehr würde sie verlieren. Bis zur Freigabe führt jeder Fehler zurück zum Altsystem, danach wird nur noch im neuen System repariert.</p>
+<p>Uhrzeiten und Fehler im Beispiel sind erfunden.</p>
+
+<h2 id="folie-61"><a href="./#/61">Folie 61</a> — Nichtfunktionale Anforderungen</h2>
+<p>Was ist eine nichtfunktionale Anforderung?<br>
+Das IREB-Glossar (Glinz, 2020) bestimmt die nichtfunktionale Anforderung als eine Qualitätsanforderung oder eine Randbedingung. Der Begriff fasst also die beiden Arten zusammen, die neben den funktionalen Anforderungen stehen (vgl. die Folie »Arten von Anforderungen«): Die funktionale Anforderung sagt, was das System tun soll, die Qualitätsanforderung, wie gut, die Randbedingung, in welchem Rahmen.</p>
+<p>Siedersleben (2003, S. 63) nennt als Beispiele Performance, Datenqualität, Flexibilität und Robustheit; alle vier sind Qualitätsanforderungen. Rahmenbedingungen des Projekts — Termine, Budget, Ausgrenzungen — beschreibt bei ihm schon der Baustein P1 (Ziele und Rahmenbedingungen). In N1 stehen die Anforderungen an das System selbst, darunter Randbedingungen wie die vorgegebene Betriebsumgebung.</p>
+<p>Warum ein eigener Baustein?<br>
+Nichtfunktionale Anforderungen lassen sich selten einem einzelnen Anwendungsfall zuordnen und werden deshalb leicht vergessen. Zugleich prägen sie die Architektur stärker als die funktionalen (Pohl und Rupp, 2021, S. 3–5): Ob ein Schadenfall nach zwei oder nach zwanzig Sekunden auf dem Bildschirm steht, entscheidet über Datenhaltung, Verteilung und Hardware. Wer sie spät entdeckt, findet die Architektur womöglich schon festgelegt.</p>
+<p>Die Beispiele stammen aus dem Schadensystem und sind erfunden.</p>
+
+<h2 id="folie-62"><a href="./#/62">Folie 62</a> — Nichtfunktionale Anforderungen gliedern</h2>
+<p>Die Volere-Schablone<br>
+Volere ist die Anforderungsschablone von Suzanne und James Robertson (2012, Anhang A). Ihre 27 Abschnitte sind in fünf Teile gegliedert: Projekttreiber (1–2: Zweck des Projekts, Stakeholder), Projektrandbedingungen (3–5: vorgegebene Randbedingungen, Namenskonventionen und Terminologie, relevante Fakten und Annahmen), funktionale Anforderungen (6–9), nichtfunktionale Anforderungen (10–17) und Projektthemen (18–27, etwa offene Punkte, Migration, Risiken und Kosten).</p>
+<p>Die acht Abschnitte für nichtfunktionale Anforderungen</p>
+<ul>
+<li>10 Look and Feel: Aussehen und Anmutung, etwa Erscheinungsbild und Stil.</li>
+<li>11 Usability and Humanity: Benutzbarkeit, Erlernbarkeit, Verständlichkeit, Barrierefreiheit.</li>
+<li>12 Performance: Antwortzeiten, Genauigkeit, Verfügbarkeit, Robustheit, Kapazität, Skalierbarkeit.</li>
+<li>13 Operational and Environmental: die Umgebung, in der das System betrieben wird, und das Zusammenspiel mit anderen Systemen.</li>
+<li>14 Maintainability and Support: Wartbarkeit, Anpassbarkeit, Unterstützung im Betrieb.</li>
+<li>15 Security: Zugriff, Integrität, Datenschutz.</li>
+<li>16 Cultural: kulturelle Anforderungen, etwa Sprache und Konventionen der Benutzer.</li>
+<li>17 Compliance: rechtliche Anforderungen und Normen.</li>
+</ul>
+<p>Randbedingungen stehen bei Volere nicht unter den nichtfunktionalen Anforderungen, sondern vorn, im Abschnitt 3 (Mandated Constraints): Sie gelten, bevor man über Anforderungen spricht, und schränken den Lösungsraum von Anfang an ein.</p>
+<p>Andere Gliederungen<br>
+Volere ist eine Gliederung unter mehreren. ISO/IEC 25010 ordnet Qualitätsanforderungen nach Qualitätsmerkmalen wie Leistungseffizienz, Zuverlässigkeit, Sicherheit und Wartbarkeit, IEEE 830 nach Performance und Softwaresystemattributen (vgl. die Folie »Andere Gliederungen, dieselben Aspekte«). Welche man wählt, ist zweitrangig. Die Gliederung dient vor allem als Checkliste: Sie erinnert daran, mit den Stakeholdern über jede Art von nichtfunktionaler Anforderung zu sprechen.</p>
+<p>Die Beispiele stammen aus dem Schadensystem und sind erfunden.</p>
+
+<h2 id="folie-63"><a href="./#/63">Folie 63</a> — Eine nichtfunktionale Anforderung beschreiben</h2>
+<p>Je Anforderung ein Formular<br>
+Volere beschreibt jede einzelne Anforderung auf einem Formular, das Robertson und Robertson (2012) »Snow Card« nennen — ursprünglich eine Karteikarte. Siedersleben (2003, S. 63) übernimmt den Standardaufbau: Kurzbeschreibung, Quelle, Prüfkriterium, Priorisierung, Abhängigkeiten und Konflikte mit anderen Anforderungen. Volere ergänzt unter anderem die Begründung, Hinweise auf weiteres Material und die Historie der Anforderung.</p>
+<p>Die Felder beantworten fünf Fragen:</p>
+<ul>
+<li>Was ist gefordert? Nummer, Typ (der Abschnitt der Schablone, hier 12 Performance), Bezug (das Ereignis oder der Anwendungsfall, für den die Anforderung gilt) und eine Beschreibung in einem Satz.</li>
+<li>Warum, und wer will es? Die Begründung erklärt, wozu die Anforderung dient; sie hilft, wenn später über die Anforderung verhandelt wird. Die Quelle nennt, von wem sie stammt — an diese Person richten sich Rückfragen.</li>
+<li>Woran wird sie geprüft? Das Prüfkriterium (Fit Criterion) macht die Beschreibung messbar (siehe die folgende Folie).</li>
+<li>Wie wichtig ist sie? Volere fragt nach der Zufriedenheit des Kunden, wenn die Anforderung erfüllt wird, und nach seiner Unzufriedenheit, wenn nicht, je auf einer Skala von 1 bis 5. Siedersleben verlangt vor allem die Einteilung in unabdingbare Anforderungen, ohne die das System nicht abgenommen wird, und alle anderen.</li>
+<li>Womit hängt sie zusammen? Abhängigkeiten und Konflikte. Im Beispiel steht die Antwortzeit gegen die Sicherheit: Wer bei jedem Öffnen die Zugriffsrechte prüft, verliert Zeit. Solche Konflikte müssen erkannt und entschieden werden, bevor die Architektur steht.</li>
+</ul>
+<p>Die Form ist frei<br>
+Das Formular ist ein Beispiel. Dieselben Angaben lassen sich als Tabelle, als Abschnitt im Dokument, als Ticket in einem Werkzeug wie Jira oder in einer Anforderungsdatenbank festhalten. Maßgeblich ist, dass zu jeder nichtfunktionalen Anforderung diese Angaben vorliegen — vor allem das Prüfkriterium.</p>
+<p>Die Anforderung stammt aus dem Schadensystem und ist erfunden.</p>
+
+<h2 id="folie-64"><a href="./#/64">Folie 64</a> — Das Prüfkriterium macht die Anforderung prüfbar</h2>
+<p>»Jede Anforderung ist messbar. Anforderungen, die man nicht prüfen kann, sind keine.« (Siedersleben, 2003, S. 63)</p>
+<p>Vom Wunsch zum Prüfkriterium<br>
+Nichtfunktionale Anforderungen werden im Gespräch fast immer als Wunsch geäußert: schnell, zuverlässig, flexibel, benutzerfreundlich. Solche Wörter sind nicht falsch, aber nicht prüfbar — jeder versteht darunter etwas anderes, und bei der Abnahme lässt sich nicht entscheiden, ob das System sie erfüllt. Das Prüfkriterium (bei Volere »Fit Criterion«) übersetzt den Wunsch in eine Größe mit Maßstab und Grenzwert: wie viel, wie schnell, wie oft, unter welchen Bedingungen. Es ist damit zugleich das Abnahmekriterium. Robertson und Robertson (2012) verlangen, das Prüfkriterium so zu formulieren, dass sich für eine Lösung entscheiden lässt, ob sie die Anforderung erfüllt.</p>
+<p>Zu einem guten Prüfkriterium gehören:</p>
+<ul>
+<li>eine Messgröße (Antwortzeit, Anteil unzustellbarer Schreiben, Zeit bis zur Wirkung einer Änderung),</li>
+<li>ein Grenzwert (höchstens 2 Sekunden, höchstens 1 %),</li>
+<li>die Bedingungen, unter denen gemessen wird (300 gleichzeitig angemeldete Benutzer),</li>
+<li>das Verfahren, mit dem bei der Abnahme gemessen wird (Lasttest, Auswertung, Test mit abgeschaltetem Nachbarsystem).</li>
+</ul>
+<p>Nicht jede Eigenschaft lässt sich ohne Weiteres in Zahlen fassen. Flexibilität und Robustheit werden deshalb oft über ein Szenario geprüft: Was muss geschehen, wenn sich eine Freigabegrenze ändert oder der Zahlungsverkehr ausfällt? Auch ein Szenario ist prüfbar, solange am Ende eindeutig »erfüllt« oder »nicht erfüllt« steht.</p>
+<p>Unabdingbar oder wünschenswert<br>
+Den zweiten Punkt, den Siedersleben hervorhebt, zeigt die Marke je Zeile: Unabdingbare Anforderungen müssen erfüllt sein, sonst wird das System nicht abgenommen; alle anderen sind wünschenswert und werden gegeneinander abgewogen. Wer diese Einteilung früh trifft, weiß im Konflikt, welche Anforderung nachgeben muss.</p>
+<p>Die Werte stammen aus dem Schadensystem und sind erfunden.</p>
+
+<h2 id="folie-65"><a href="./#/65">Folie 65</a> — Querschnittskonzepte</h2>
+<p>Was sind Querschnittskonzepte?<br>
+Querschnittskonzepte (Siedersleben, 2003, S. 63) fassen die Konzepte zusammen, die bestimmte Aspekte des Verhaltens oder Aussehens des gesamten Systems betreffen. Querschnittlich heißt: Sie gehören nicht zu einem einzelnen Anwendungsfall, Dialog oder Batch, sondern gelten in allen. Würde man sie in jedem Baustein für sich regeln, entstünden Widersprüche; deshalb werden sie einmal für das ganze System festgelegt, und die übrigen Bausteine verweisen darauf. Siedersleben ordnet sie im weiteren Sinne den nichtfunktionalen Anforderungen zu. Sofern der Umfang es erfordert, wird für ein Querschnittskonzept ein eigenes Konzept erstellt, etwa ein Berechtigungskonzept.</p>
+<p>Die Beispiele<br>
+Siedersleben nennt drei Beispiele:</p>
+<ul>
+<li>Mandantenfähigkeit: Ein System bedient mehrere Mandanten, etwa die Gesellschaften eines Konzerns. Sie nutzen dieselbe Software, ihre Daten bleiben voneinander getrennt.</li>
+<li>Berechtigungen: Festgelegt wird, wer welche Funktionen ausführen und welche Daten sehen darf.</li>
+<li>Historisierung: Änderungen überschreiben den alten Stand nicht, sondern legen einen neuen mit seinem Gültigkeitszeitraum an. So lässt sich auch später zeigen, was zu einem bestimmten Zeitpunkt galt.</li>
+</ul>
+<p>Die übrigen vier stammen aus der Volere-Schablone (Robertson und Robertson, o. J., Edition 20), die sie als Unterabschnitte der nichtfunktionalen Anforderungen führt — dieselbe Schablone wie beim Baustein N1:</p>
+<ul>
+<li>Nachweisbarkeit (15d Audit Requirements): Fachlich wichtige Vorgänge — wer einen Schadenfall abgelehnt oder eine Zahlung freigegeben hat — bleiben für Revision und Prüfer nachweisbar. Gemeint ist die fachliche Anforderung, was nachgewiesen werden muss, nicht die technische Protokollierung, mit der Entwickler Fehler suchen.</li>
+<li>Datenschutz (15c Privacy Requirements): Für personenbezogene Daten ist einheitlich geregelt, wozu sie verwendet werden, wer sie einsehen darf und wann sie gelöscht werden.</li>
+<li>Mehrsprachigkeit (11b Personalization and Internationalization Requirements): Texte, Datums- und Betragsformate richten sich nach Benutzer oder Empfänger. Die Schablone begründet das damit, dass Benutzer sich nicht mit den kulturellen Konventionen der Entwickler abfinden müssen sollen.</li>
+<li>Datenintegrität (15b Integrity Requirements): Daten sind überall nach denselben Regeln vor unbefugter oder versehentlicher Änderung geschützt.</li>
+</ul>
+<p>Bewusst nicht aufgenommen sind Sammlungen aus der Softwarearchitektur wie die querschnittlichen Konzepte von arc42 (etwa Logging, Persistenz, Ausnahmebehandlung). Sie beschreiben, wie ein Konzept technisch umgesetzt wird, und gehören in die Systemkonstruktion. Die Spezifikation legt fest, was fachlich verlangt ist.</p>
+
+<h2 id="folie-66"><a href="./#/66">Folie 66</a> — Wozu eine Leseanleitung?</h2>
+<p>Wozu eine Leseanleitung?<br>
+Die Leseanleitung (Siedersleben, 2003, S. 63) enthält Empfehlungen für die verschiedenen Lesergruppen: Wer sollte was in welcher Reihenfolge lesen? Sie lässt die verschiedenen Arten von Lesern — Siedersleben nennt Management, Endbenutzer und Entwickler — wissen, welche Teile der Spezifikation sie lesen sollten.</p>
+<p>Nötig ist sie aus drei Gründen:</p>
+<ul>
+<li>Die Lesergruppen sind heterogen (vgl. die Folie »Lesergruppen der Softwarespezifikation«): Sie haben verschiedene Aufgaben, verschiedene Interessen und sprechen oft verschiedene Sprachen. Der Fachbereich will wissen, ob seine Arbeit richtig beschrieben ist, das Entwicklungsteam, was es bauen soll, die Qualitätssicherung, woran sie die Abnahme prüft, das Management, was das Projekt kostet und wann es fertig ist.</li>
+<li>Die Spezifikation ist umfangreich. Siedersleben beschreibt 17 Bausteine; allein die Anwendungsfälle eines Systems dürfen nach ihm 100 Seiten umfassen (S. 49). Ohne Hinweis liest jeder entweder alles oder nach Gefühl — beides kostet Zeit, und das Zweite lässt Wichtiges aus.</li>
+<li>Siedersleben stellt seinen Bausteinen eine Regel voran: Es werden nur Papiere erstellt, die auch ihren Leser finden (S. 49). Die Leseanleitung macht diese Regel sichtbar. Findet sich für einen Baustein in keiner Spalte ein Leser, ist das ein Hinweis, dass er entbehrlich ist.</li>
+</ul>
+<p>Was sie außerdem enthält<br>
+Die Leseanleitung erklärt die grafischen Notationen, die in der Spezifikation vorkommen — etwa die Bedeutung der Pfeile in der Dialoglandkarte oder die Notation des Datenmodells —, und gibt eine Übersicht über die Namenskonventionen des Projekts, etwa wie Anwendungsfälle, Dialoge und Batches benannt werden. Beides hilft vor allem Lesern, die nicht täglich mit Modellen arbeiten.</p>
+<p>Leseanleitung und Glossar gehören nach Siedersleben zum informellen Teil der Spezifikation.</p>
+
+<h2 id="folie-67"><a href="./#/67">Folie 67</a> — Beispiel: Leseanleitung für das Schadensystem</h2>
+<p>Das Beispiel zeigt, wie eine Leseanleitung für die Spezifikation des Schadensystems aussehen könnte. Es gilt nur für dieses eine Projekt. Welche Bausteine ein Projekt überhaupt anfertigt und in welcher Tiefe, entscheidet es selbst — Siedersleben versteht die Bausteine als Baukasten, nicht als Pflicht (2003, S. 50). Ebenso hängt von Projekt und Lesergruppe ab, wer welchen Baustein in welcher Reihenfolge liest. Eine Leseanleitung wird deshalb für jede Spezifikation neu geschrieben und mit den Lesergruppen abgestimmt. Üblich ist eine Übersicht in Tabellenform am Anfang der Spezifikation — Bausteine gegen Lesergruppen — und dazu je Lesergruppe ein kurzer Absatz, der den Weg begründet. Die Lesergruppen sind die von der Folie »Lesergruppen der Softwarespezifikation«.</p>
+<p>So stünde es in der Leseanleitung:</p>
+<p>Für Projektleitung und Management: Lesen Sie zuerst die Ziele und Rahmenbedingungen (P1): Sie sind die Vereinbarung, an der das Projekt gemessen wird. Der Architekturüberblick (P2) zeigt, mit welchen Systemen das neue zusammenarbeitet. In der Inbetriebnahme (S3) stehen Stichtag und point of no return, in der Datenmigration (S2) ihr Aufwand. Von den nichtfunktionalen Anforderungen (N1) genügen die unabdingbaren.</p>
+<p>Für den Fachbereich: Beginnen Sie mit den Zielen (P1). In den Geschäftsprozessen (F1) und Anwendungsfällen (F2) finden Sie Ihre Arbeit wieder — prüfen Sie, ob sie stimmt. Dialoge (B1) und Druckausgaben (B3) zeigen Masken und Schreiben, die Batches (B2), was nachts geschieht. Die Inbetriebnahme (S3) sagt, was sich am Stichtag für Sie ändert. Unbekannte Begriffe stehen im Glossar (E2).</p>
+<p>Für das Design- und Entwicklungsteam: Sie lesen fast alles — in dieser Reihenfolge: Nach Zielen (P1) und Umfeld (P2) kommen die nichtfunktionalen Anforderungen und Querschnittskonzepte (N1, N2), denn sie prägen die Architektur. Dann die Anwendungsfälle und -funktionen (F2, F3), dann Datenmodell und Datentypen (D1, D2): Auf sie beziehen sich Dialoge, Batches und Schnittstellen (B1, B2, S1).</p>
+<p>Für die Qualitätsbeauftragten: Nach den Zielen (P1) kommen die nichtfunktionalen Anforderungen (N1): Ihre Prüfkriterien sind die Abnahmekriterien. Aus den Anwendungsfällen und -funktionen (F2, F3) leiten Sie die Testfälle ab, aus den Fehlerfällen von Batch (B2), Datenmigration (S2) und Inbetriebnahme (S3) die Tests für den Ernstfall.</p>
+<p>Was das Beispiel zeigt</p>
+<ul>
+<li>Die Reihenfolge ist nicht die des Dokuments, und sie ist keine feste Regel. Das Entwicklungsteam liest die nichtfunktionalen Anforderungen früh, weil sie die Architektur prägen; die Qualitätssicherung liest sie als Zweites, weil die Prüfkriterien die Abnahme bestimmen.</li>
+<li>Auch die Gründlichkeit gehört dazu: Nicht jeder Baustein muss von jeder Gruppe gründlich gelesen werden; manches genügt zu überfliegen, das Glossar schlägt man bei Bedarf nach.</li>
+<li>Kein Baustein bleibt ohne Leser. Bliebe eine Zeile leer, wäre der Baustein nach der Regel »nur Papiere, die ihren Leser finden« entbehrlich.</li>
+</ul>
+<p>Die Zuordnung ist eine eigene Darstellung zum Schadensystem; in einem echten Projekt wird sie mit den Lesergruppen abgestimmt.</p>
+
+<h2 id="folie-68"><a href="./#/68">Folie 68</a> — Was ist ein Glossar?</h2>
+<p>Was ist ein Glossar?<br>
+Das Glossar enthält Definitionen der wichtigen Begriffe des Anwendungsbereichs (Siedersleben, 2003, S. 63). Es fasst alle Definitionen in einer Übersicht in fachlicher und/oder alphabetischer Ordnung zusammen. Das IREB-Glossar (Glinz, 2020) bestimmt es knapp als Sammlung von Definitionen der Begriffe, die in einem Anwendungsbereich von Bedeutung sind.</p>
+<p>Wozu?<br>
+In einem Projekt arbeiten Menschen zusammen, die verschiedene Sprachen sprechen (vgl. die Folie »Lesergruppen der Softwarespezifikation«). Der Fachbereich sagt »Schaden« und meint mal die Beule am Fahrzeug, mal den Vorgang in der Schadenabteilung; das Entwicklungsteam braucht für beides einen eigenen Namen. Das Glossar legt fest, welches Wort was bedeutet, und verhindert so Missverständnisse, die sonst erst im fertigen System auffallen.</p>
+<p>Was hineingehört<br>
+Nach Pohl und Rupp (2021) gehören in das Glossar die kontextspezifischen Fachbegriffe, Alltagsbegriffe, die im Kontext eine besondere Bedeutung haben, sowie Abkürzungen und Akronyme. Synonyme (verschiedene Wörter, dieselbe Bedeutung: Selbstbeteiligung, Selbstbehalt) und Homonyme (dasselbe Wort, verschiedene Bedeutungen: Schaden) werden gekennzeichnet.</p>
+<p>Wie es dargestellt wird<br>
+Üblich ist eine Tabelle mit einer Zeile je Begriff: Begriff, Definition, Synonyme und Abgrenzung, oft auch ein Beispiel und ein Verweis auf das Datenmodell oder andere Bausteine. Alphabetisch geordnet findet man einen Begriff schnell; fachlich geordnet — etwa nach Vertrag, Schaden, Abrechnung — sieht man, welche Begriffe zusammengehören. Siedersleben lässt beides zu.</p>
+<p>Regeln für den Umgang<br>
+Ein Glossar nützt nur, wenn es gepflegt wird. Pohl und Rupp (2021) nennen dafür unter anderem: Es wird zentral verwaltet, eine Person ist dafür verantwortlich, es wird über das ganze Projekt gepflegt, die Stakeholder stimmen die Definitionen gemeinsam ab, und es ist für alle verbindlich.</p>
+<p>Glossar und Datenmodell<br>
+Die Begriffe im Glossar können zu denen im Datenmodell redundant sein (Siedersleben, 2003, S. 63). Das ist gewollt: Das Datenmodell beschreibt Entitätstypen, Attribute und Beziehungen präzise für die Entwicklung, das Glossar erklärt die Begriffe in Sätzen für alle Leser. Es enthält außerdem Begriffe, die im Datenmodell gar nicht vorkommen.</p>
+
+<h2 id="folie-69"><a href="./#/69">Folie 69</a> — Ein Glossar für das Schadensystem</h2>
+<p>Der Auszug zeigt acht Begriffe aus dem Glossar des Schadensystems in alphabetischer Ordnung.</p>
+<p>Die Spalten</p>
+<ul>
+<li>Begriff und Definition: Die Definition ist ein Satz in der Sprache des Fachbereichs, ohne Fachjargon der IT. Sie soll so genau sein, dass zwei Leser denselben Fall gleich einordnen.</li>
+<li>Synonyme und Abgrenzung: Synonyme werden genannt, damit man den Begriff auch unter dem anderen Wort findet; festgelegt wird aber eines (»Selbstbeteiligung«, nicht »Selbstbehalt«). Die Abgrenzung nennt Begriffe, mit denen man den Begriff leicht verwechselt.</li>
+<li>Bezug: der Baustein, in dem der Begriff präzisiert wird — ein Entitätstyp oder Attribut im Datenmodell (D1), ein Datentyp (D2), ein Geschäftsprozess (F1) oder eine Anwendungsfunktion (F3).</li>
+</ul>
+<p>Schaden und Schadenfall<br>
+Das wichtigste Paar im Auszug: Im Alltag heißt beides »Schaden«. Fachlich ist der Schaden die Beeinträchtigung selbst, der Schadenfall der Vorgang, unter dem die Versicherung ihn bearbeitet. Ein Unfall mit zwei beschädigten Fahrzeugen kann zwei Schadenfälle auslösen. Das Glossar trennt die beiden Begriffe; das Datenmodell kennt nur den Schadenfall als Entitätstyp.</p>
+<p>Glossar und Datenmodell<br>
+Die meisten Begriffe tauchen auch im Datenmodell auf — Gutachter, Schadenfall und Versicherungsnehmer als Entitätstypen, die Selbstbeteiligung als Attribut des Vertrags, die Schadennummer als Datentyp. Diese Redundanz ist nach Siedersleben (2003, S. 63) erlaubt. Andere Begriffe wie »Regulierung« oder »Deckung« beschreiben Abläufe und Zusagen und stehen deshalb in den Geschäftsprozessen und Anwendungsfunktionen.</p>
+<p>Die Definitionen sind eine eigene Darstellung zum Schadensystem und fachlich vereinfacht.</p>
+
+<h2 id="folie-70"><a href="./#/70">Folie 70</a> — Allgemeine Leitsätze der Spezifikation</h2>
+<p>Siedersleben stellt die Leitsätze an den Anfang seines Kapitels über die Bausteine (2003, S. 49). Sie gelten für alle Bausteine und beschreiben einen Mittelweg zwischen zwei Irrwegen.</p>
+<p>Zu wenig</p>
+<ul>
+<li>Der vollständige Verzicht auf die Spezifikation, wie er um 2000 im Umfeld von Extreme Programming gelegentlich propagiert wurde, ist nach Siedersleben »mit Sicherheit ein Irrweg« und diskreditiert andere wertvolle Ideen von XP, etwa die des permanenten Tests. Wie die agilen Verfahren das Gespräch an die Stelle des Dokuments setzen, ohne auf das Aufschreiben zu verzichten, zeigt die Folie »Wie es weiterging: vom Dokument zum Gespräch«.</li>
+<li>Die Beschränkung auf Bilder, etwa auf Klassendiagramme, wirkt sparsamer als sie ist: »Bilder sind hilfreich und ein Bild sagt bekanntlich mehr als tausend Worte. Aber tausend Bilder sagen weniger als hundert Seiten sorgfältig geschriebene und sinnvoll illustrierte Dokumentation. Die Beschränkung auf Bilder ist gefährlich: Am Anfang erscheint alles einfach und übersichtlich, aber am Ende droht das Chaos. […] Software wird geschrieben, nicht gezeichnet« (S. 49). Mit Bildern sind Modelle gemeint, etwa Diagramme der UML. Ein Modell ist präzise und für das IT-Projektteam gut lesbar, für den Fachbereich oft nicht (vgl. die Folie »Lesergruppen der Softwarespezifikation«). Erst der Text erklärt, was ein Modell bedeutet und warum es so ist. Die Bausteine wiederholen das mehrfach: Für jeden Geschäftsprozess braucht man ein paar Seiten Erläuterungen (S. 53), und bei den Anwendungsfällen kommt es noch mehr auf den Text an als bei den Geschäftsprozessen (S. 54).</li>
+</ul>
+<p>Zu viel<br>
+Viele Projekte haben sich »buchstäblich zu Tode spezifiziert« und Berge von Dokumenten erstellt, die keiner liest, die für Anwender und Programmierer unverständlich und schon zum Erstellungszeitpunkt veraltet sind (S. 49).</p>
+<p>Der Mittelweg<br>
+Wichtige Dinge muss man aufschreiben. Siedersleben nennt dafür zwei Gründe: Nur was aufgeschrieben ist, kann man verbindlich kommunizieren, und erst beim Niederschreiben werden Unstimmigkeiten und Lücken offenbar — »das weiß jeder, der eine Diplomarbeit verfasst hat« (S. 49). Unabhängig von jeder Methode gelten dabei zwei Regeln.</p>
+<p>Regel 1: Es werden nur Papiere erstellt, die auch ihren Leser finden, denn alles andere ist vertane Zeit. In den Bausteinen zeigt sich die Regel an drei Stellen:</p>
+<ul>
+<li>Die Bausteine sind ein Baukasten; jedes Projekt entscheidet, welche Bausteine in welcher Tiefe ausgeführt werden (S. 50). Wer jeden Baustein vollständig ausfüllt, landet bei der Überspezifikation.</li>
+<li>Anwendungsfunktionen (F3) sind Algorithmen aus Sicht des Anwenders, etwa eine Bonitätsprüfung oder die Zinsrechnung. Oft sind sie schon beschrieben: die Bonitätsprüfung in firmeneigenen Papieren, die Zinsrechnung in Lehrbüchern. Für sie gibt es deshalb bewusst keine Standardgliederung; sie würde nur dazu verleiten, bekannte Tatsachen noch einmal in anderer Form aufzuschreiben, und das wäre »projektinterne Arbeitsbeschaffung« (S. 55). Die Spezifikation verweist auf die vorhandene Darstellung und prüft sie aus DV-Sicht auf Konsistenz und Vollständigkeit — dabei sind Überraschungen nicht selten.</li>
+<li>Die Leseanleitung (E1) sagt jeder Lesergruppe, welche Teile der Spezifikation sie lesen sollte (S. 63).</li>
+</ul>
+<p>Regel 2: Nur kurze Papiere sind gute Papiere. Was kurz heißt, hängt von der Zielgruppe ab. Die Bausteine nennen dafür Größenordnungen:</p>
+<ul>
+<li>Der Manager liest am liebsten nur eine Seite, höchstens drei (S. 49). Siedersleben nennt die Zahl allgemein, nicht zu einem bestimmten Baustein; die Ziele und Rahmenbedingungen (P1) etwa beschreiben das Projekt »auf wenigen Seiten« (S. 52).</li>
+<li>Ein mittleres Projekt hat etwa 30 Anwendungsfälle (F2) von im Mittel drei Seiten, zusammen rund 90 Seiten. Dokumente dieser Größenordnung lassen sich mit vernünftigem Aufwand schreiben, und sie werden auch gelesen (S. 54) — »aber bitte keine tausend« (S. 49).</li>
+<li>Die Feldliste eines Dialogs (B1) ist »selten länger als eine Seite pro Formular« (S. 59).</li>
+<li>Hängt das Verhalten eines Dialogs (B1) von seinem Zustand ab, beschreibt man es mit einem Interaktionsdiagramm (IAD), das sich auch als UML-Zustandsdiagramm notieren lässt. Die Kunst liegt in der Beschränkung auf die wesentlichen Zustände; als grobe Regel soll ein IAD nicht mehr als sieben Zustände enthalten (S. 60).<br>
+Kurz bleibt die Spezifikation außerdem, wenn Wiederkehrendes einmal beschrieben und danach nur noch darauf verwiesen wird: der Standardablauf für Anlegen, Ändern und Löschen (S. 55), die Standardaktionen der Dialoge (S. 60) und die feldbezogenen Prüfungen, die am Datentyp stehen statt an jedem Feld (S. 56).</li>
+</ul>
+<p>Der Leser ist das Maß<br>
+Beide Regeln machen den Leser zum Maßstab: Ein Papier entsteht nur, wenn es jemand liest, und seine Länge richtet sich danach, wer es liest. Denselben Gedanken nutzt Siedersleben schon für die Abgrenzung gegen die Systemkonstruktion: Was der Fachbereich verstehen und für die Abnahme beurteilen muss, gehört zum WAS (S. 43 f.; vgl. die Folie »Inhaltliche Abgrenzung gegen die System-Konstruktion«).</p>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

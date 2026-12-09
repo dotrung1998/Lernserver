@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V04 — Modellierung mittels Unified Modeling Language (UML) — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Foliennotizen</div>
+    <h1>V04 — Modellierung mittels Unified Modeling Language (UML)</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="./">Zu den Folien</a> · <a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<h2 id="folie-2"><a href="./#/2">Folie 2</a> — Darstellungskonventionen</h2>
+<p>Dies ist eine Foliennotiz — so sehen die Detailinformationen aus, auf die der Hinweis am Folienfuß verweist.</p>
+<p>Nicht jede Folie hat eine. Wo eine steht, enthält sie, was auf der Folie keinen Platz hat: Erläuterungen, Belege und Zahlen, Begriffserklärungen und Hinweise zur Einordnung.</p>
+<p>Die Notizen ersetzen weder die Vorlesung noch die Literatur. Sie sollen helfen, den Gedankengang einer Folie bei der Nachbereitung nachzuvollziehen.</p>
+
+<h2 id="folie-6"><a href="./#/6">Folie 6</a> — Ein weiteres Beispiel für ein Modell aus unserer Alltagswelt</h2>
+<p>Der vollständige Netzplan enthält so viele Linien und Haltestellen, dass man ihn aus der Entfernung kaum lesen kann. Die Skizze nimmt nur einen kleinen Ausschnitt heraus: die S-Bahn-Linien S2 und S8 auf der gemeinsamen Stammstrecke sowie die U-Bahn-Linien U5 und U6. An diesem Ausschnitt lassen sich die Zeichen zeigen, aus denen der ganze Plan aufgebaut ist.</p>
+<p>Haltestelle: ein kleiner Kreis auf einer Linie. Dort hält der Zug.<br>
+Umsteigehalt: ein großer Kreis, an dem sich mehrere Linien treffen (Laim, Hauptbahnhof, Marienplatz, Odeonsplatz, Ostbahnhof).<br>
+Linie: ein farbiger Strang mit einem Linienzeichen an beiden Enden (S8). Die Linie legt fest, welche Halte ein Zug in welcher Reihenfolge anfährt.<br>
+S-Bahn und U-Bahn: Die Art des Verkehrsmittels steckt in der Form des Linienzeichens — abgerundet für die S-Bahn, eckig für die U-Bahn.<br>
+Tarifzone: eine getönte Fläche (M, 1, …). In welcher Zone eine Haltestelle liegt, bestimmt den Fahrpreis.</p>
+<p>Der Plan bildet damit nur ab, was man für die Fahrt braucht: welche Linie wohin fährt, wo man umsteigt und was die Fahrt kostet. Straßen, Entfernungen und die genaue Lage der Haltestellen lässt er weg (Verkürzungsmerkmal), denn für die Frage, wie man von A nach B kommt, sind sie nicht nötig (pragmatisches Merkmal). Wer die Zeichen kennt, kann jeden Plan dieser Art lesen. Das gilt ebenso für die UML: Ihre Diagramme bestehen aus wenigen Zeichen, deren Bedeutung festgelegt ist.</p>
+<p>Die Skizze ist eine eigene Darstellung und kein Ausschnitt aus dem Plan des MVV: Sie übernimmt Namen und Linienverlauf, nicht die Gestaltung. Viele Haltestellen fehlen; Sendlinger Tor etwa ist in Wirklichkeit ein großer Umsteigehalt, hier aber nur ein Halt der U6.</p>
+
+<h2 id="folie-9"><a href="./#/9">Folie 9</a> — Anwendungsfälle (Use-Cases)</h2>
+<p>Die Use-Cases der UML sind kein neues Thema: In V03 standen sie als Baustein F2 „Anwendungsfälle“ in der Bausteingruppe „Abläufe und Funktionen“ der Spezifikation nach Siedersleben (2003, S. 53–55), zwischen den Geschäftsprozessen (F1) und den Anwendungsfunktionen (F3). Die Menge der Anwendungsfälle legt dort den Funktionsumfang des Systems fest; jeder Anwendungsfall ist eine Folge von Interaktionen zwischen Akteuren und dem System und liefert ein für den Anwender sinnvolles Ergebnis. Das deckt sich mit der Definition der UML auf dieser Folie.</p>
+<p>Der Baustein sagt, was in der Spezifikation stehen muss; die UML sagt, wie man es aufschreibt. Für F2 liefert sie beide Bestandteile: Das Use-Case-Diagramm gibt den Überblick über die Anwendungsfälle eines Systems, ihre Akteure und ihre Beziehungen untereinander, die Use-Case-Spezifikation beschreibt jeden einzelnen Anwendungsfall als Text.</p>
+<p>Siedersleben gewichtet die beiden Bestandteile deutlich: Ein Use-Case-Diagramm sage nicht viel, auf den Text komme es an, denn er definiere den Funktionsumfang. Auch die feine Unterscheidung zwischen «include» und «extend», die in den folgenden Folien behandelt wird, hält er für Anwender eher verwirrend. Das Diagramm ersetzt die Spezifikation also nicht, es ordnet sie.</p>
+
+<h2 id="folie-11"><a href="./#/11">Folie 11</a> — Ein Use-Case-Diagramm und seine Bestandteile</h2>
+<p>Was im Diagramm steht und was nicht<br>
+In der unteren Abbildung gehört nur die durchgezogene Linie zwischen Akteur und Use-Case zur Notation: die Assoziation. Die grünen Pfeile „Anfrage/Trigger“ und „Ergebnis“ sind Erläuterung, wie alle grünen Beschriftungen in den Abbildungen dieses Foliensatzes, und werden nicht gezeichnet.</p>
+<p>Die Assoziation sagt nur, dass der Akteur am Use-Case beteiligt ist — ob er ihn anstößt oder nur mitwirkt und was am Ende herauskommt, zeigt sie nicht. Höchstens die Richtung des Informationsflusses lässt sich angeben: Eine gerichtete Assoziation zeigt, dass Information nur in Pfeilrichtung fließt (Rupp und Queins 2012, S. 252–253; mehr dazu auf der Folie „Akteur und Use-Case“). Den Auslöser und das Ergebnis selbst benennt auch sie nicht.</p>
+<p>Auslöser und Ergebnis gehören in die Use-Case-Spezifikation, den zweiten Bestandteil der Beschreibung neben dem Diagramm. Die Schablone dazu, die weiter hinten in diesem Abschnitt folgt, hat dafür eigene Abschnitte: 09 „Auslösendes Ereignis“, 12 „Nachbedingung“ und 13 „Ergebnis“.</p>
+<p>Wer auslöst<br>
+Ausgelöst wird ein Use-Case meist von einer Person, aber nicht immer: Auch ein Nachbarsystem oder ein Zeitpunkt kann ihn anstoßen, etwa der nächtliche Mahnlauf einer Bibliothek. In der UML ist auch ein solcher Auslöser ein Akteur, denn ein Akteur ist eine Rolle außerhalb des Systems, nicht notwendig ein Mensch. Die Zeit wird dabei oft als eigener Akteur gezeichnet.</p>
+<p>Mehrfach instanziiert<br>
+Ein Use-Case im Diagramm ist eine Art von Ablauf, kein einzelner Ablauf. Leihen zwanzig Kunden gleichzeitig ein Buch aus, laufen zwanzig Instanzen von „Buch ausleihen“ nebeneinander.</p>
+
+<h2 id="folie-14"><a href="./#/14">Folie 14</a> — Ein Use-Case-Diagramm und seine Bestandteile</h2>
+<p>Ein Use-Case-Diagramm beschreibt zunächst, welches Verhalten es gibt — welche Use-Cases, welche Akteure. Welche Einheit dieses Verhalten realisiert, ist eine zweite Frage, die man oft erst später beantworten kann oder will. Die UML trennt beides: Ein Diagramm ohne Systemgrenze ist vollständig und gültig.</p>
+<p>Wer die Zuordnung später vornimmt, zieht zuerst die Systemgrenze (was gehört zum System, was ist Umgebung) und verteilt dann die Use-Cases auf Subsysteme. Ein Subsystem ist ein Teil des Systems mit eigener Verantwortung; im Diagramm ist es ein Rechteck mit dem Stereotyp «subsystem» innerhalb des Systems.</p>
+<p>Nicht jeder Use-Case muss in einem Subsystem liegen. „Einsatz koordinieren“ betrifft Feuerwehr, Rettungsdienst und Polizei zugleich und gehört deshalb zum Gesamtsystem. Dieser Use-Case ist gegenüber dem Beispiel bei Rupp und Queins ergänzt.</p>
+
+<h2 id="folie-15"><a href="./#/15">Folie 15</a> — Ein Use-Case-Diagramm und seine Bestandteile</h2>
+<p>Ein Use-Case-Diagramm gibt den Überblick: welche Use-Cases es gibt, welche Akteure daran beteiligt sind und wie die Use-Cases zusammenhängen. Was innerhalb eines Use-Case geschieht, zeigt es nicht. Dafür ist eine eigene Verhaltensbeschreibung nötig.</p>
+<p>Die UML erlaubt, diese Beschreibung an den Use-Case zu hängen. Im Beispiel steht das Verhalten von „Benutzerauthentifizierung“ als Aktivitätsdiagramm in einem Rahmen; dessen Kopf „usecase Benutzerauthentifizierung“ sagt, wessen Verhalten der Rahmen beschreibt. Die gestrichelten Linien zum Use-Case sind nur Veranschaulichung: Sie zeigen, dass der Rahmen den Use-Case gleichsam aufklappt.</p>
+<p>Wann sich das lohnt<br>
+Für einen kurzen, geradlinigen Ablauf genügt der Text der Use-Case-Spezifikation. Hat ein Use-Case viele Schritte, Verzweigungen, Wiederholungen oder parallele Abläufe, wird der Text schnell unübersichtlich; dann hilft eine grafische Beschreibung zusätzlich. Am häufigsten ist dafür das Aktivitätsdiagramm, das in dieser Vorlesung direkt auf die Use-Case-Diagramme folgt. Hängt das Verhalten vor allem von Zuständen ab, eignet sich ein Zustandsdiagramm; geht es um den Nachrichtenaustausch zwischen Akteur und System, ein Sequenzdiagramm.</p>
+<p>Das Diagramm ergänzt die Use-Case-Spezifikation, es ersetzt sie nicht: Vorbedingungen, Auslöser, Ergebnis oder Qualitätsanforderungen stehen weiterhin dort.</p>
+
+<h2 id="folie-17"><a href="./#/17">Folie 17</a> — Ein Use-Case-Diagramm und seine Bestandteile</h2>
+<p>Die Linie zwischen Akteur und Use-Case ist eine Assoziation. Sie muss binär sein: An ihr sind genau zwei Partner beteiligt, ein Akteur und ein Use-Case.</p>
+<p>Ohne Pfeil — wie beim Notar und beim Erblasser — legt die Assoziation keine Richtung fest. Es gilt, was die Folie sagt: Zwischen Use-Case und Akteur findet ein wechselseitiger Austausch von Signalen und Daten statt.</p>
+<p>Um den Ein- und Ausgabefluss darzustellen, dürfen die Assoziationen gerichtet sein (Rupp und Queins 2012, S. 252). Der Pfeil zeigt dann, in welche Richtung die Information fließt. Im Beispiel zeigt er vom Use-Case zum Gericht: Das Gericht erhält Information aus »Testament erstellen«, liefert aber selbst nichts in den Use-Case hinein. Es ist im Sinne der ersten Aussage auf der Folie passiv beteiligt. Ein zweites Beispiel aus dem Buch: Zwischen dem Besucher einer Diskothek und dem Use-Case »Musik hören« zeigt eine gerichtete Assoziation, »dass der Informationsfluss nur einseitig in Richtung Akteur verläuft« (S. 253).</p>
+<p>Die Pfeilspitze ist dieselbe wie die Navigierbarkeit im Klassendiagramm, wo sie anzeigt, dass die Instanzen der einen Klasse die der anderen in Pfeilrichtung »kennen« (S. 150). Am Use-Case lesen Rupp und Queins sie als Richtung des Informationsflusses. Wer auslöst und was genau übergeben wird, zeigt der Pfeil nicht; das steht in der Use-Case-Spezifikation.</p>
+
+<h2 id="folie-18"><a href="./#/18">Folie 18</a> — Ein Use-Case-Diagramm und seine Bestandteile</h2>
+<p>Die Generalisierung zwischen Akteuren zeichnet man wie zwischen Klassen: als Linie mit hohlem Dreieck, das auf den allgemeineren Akteur zeigt. Hier zeigt es vom Vorgesetzten auf den Mitarbeiter und liest sich »ein Vorgesetzter ist ein Mitarbeiter«.</p>
+<p>Der spezialisierte Akteur erbt die Assoziationen des allgemeinen. Ein Vorgesetzter kann also wie jeder Mitarbeiter »Urlaub beantragen«, ohne dass diese Linie ein zweites Mal gezeichnet wird. Dazu kommen seine eigenen Use-Cases »Urlaub genehmigen« und »Personen einstellen«. Umgekehrt gilt das nicht: Ein Mitarbeiter ohne Führungsaufgabe nimmt an den Use-Cases des Vorgesetzten nicht teil.</p>
+<p>Die Generalisierung lohnt sich, wenn mehrere Rollen einen gemeinsamen Kern von Use-Cases haben. Ohne sie müsste jede gemeinsame Assoziation an jedem Akteur einzeln stehen, und das Diagramm würde schnell unübersichtlich.</p>
+<p>Rupp und Queins (2012, S. 254) zeigen denselben Gedanken mit einem Augenzwinkern: »Auch ein Chef ist ein Mensch und macht Fehler.« Die Abbildung hier überträgt ihn auf ein Personalsystem, damit alle Use-Cases auch Leistungen eines Systems sind.</p>
+
+<h2 id="folie-20"><a href="./#/20">Folie 20</a> — Ein Use-Case-Diagramm und seine Bestandteile</h2>
+<p>Eine «include»-Beziehung verhält sich wie ein Funktionsaufruf: Use-Case A ruft an einer bestimmten Stelle seines Ablaufs Use-Case B auf. Die Schritte von A heißen hier A1 bis A4, die von B heißen B1 bis B3; die Aufrufstelle B() liegt zwischen A2 und A3.</p>
+<p>Ausgeführt wird zuerst A1 und A2. An der Aufrufstelle springt die Ausführung nach B, und B1, B2 und B3 laufen vollständig ab. Danach kehrt sie an die Stelle hinter dem Aufruf zurück, und A setzt mit A3 und A4 fort. Die Ausführung ist damit eine einzige Folge: A1, A2, B1, B2, B3, A3, A4. B läuft innerhalb der Ausführung von A, genau an der Stelle des Aufrufs, und nicht neben A oder danach.</p>
+<p>Der Pfeil im Diagramm zeigt vom einbindenden Use-Case A zum eingebundenen Use-Case B, also in Richtung des Aufrufs. A ist ohne B nicht vollständig: Das Verhalten von B gehört bei jeder Ausführung von A dazu. Das unterscheidet «include» von «extend», bei dem das Verhalten nur unter einer Bedingung hinzukommt.</p>
+
+<h2 id="folie-21"><a href="./#/21">Folie 21</a> — Ein Use-Case-Diagramm und seine Bestandteile</h2>
+<p>Das Diagramm verkettet zwei «include»-Beziehungen: »ins Flugzeug einsteigen« bindet »Personenkontrolle durchlaufen« ein, und diese bindet »am Schalter einchecken« ein. Wie auf der vorigen Folie verhalten sich die Use-Cases wie Funktionen, die einander aufrufen — hier sogar verschachtelt.</p>
+<p>Die Schritte darunter sind ein angenommenes Beispiel, die Literatur zeigt nur das Diagramm. Einsteigen (E) beginnt mit E1 und ruft danach die Personenkontrolle (P) auf. Die Personenkontrolle beginnt mit P1 und ruft danach das Einchecken (C) auf. Ausgeführt wird deshalb E1, P1, dann das ganze Einchecken (C1 bis C3), danach der Rest der Personenkontrolle (P2, P3) und zuletzt der Rest des Einsteigens (E2, E3). Jeder eingebundene Use-Case läuft vollständig ab, bevor der aufrufende an der Stelle hinter dem Aufruf fortsetzt.</p>
+<p>Wo der Aufruf steht, legt der einbindende Use-Case fest: am Anfang, in der Mitte oder am Ende seines Ablaufs. Das Diagramm zeigt diese Stelle nicht, sie steht erst in der Beschreibung des Ablaufs.</p>
+<p>Die Folge rechts zeigt das als eine einzige Ausführung von »ins Flugzeug einsteigen«: Das Einchecken liegt innerhalb der Personenkontrolle, die Personenkontrolle innerhalb des Einsteigens. Der Passagier ist an allen drei Use-Cases beteiligt, der Grenzpolizist nur an der Personenkontrolle.</p>
+
+<h2 id="folie-22"><a href="./#/22">Folie 22</a> — Ein Use-Case-Diagramm und seine Bestandteile</h2>
+<p>Bei «extend» spielen zwei Use-Cases verschiedene Rollen, und die Begriffe »erweitert« und »erweiternd« sind leicht zu verwechseln. Eine Merkhilfe: Der erweiterte Use-Case ist der, mit dem etwas geschieht — er wird erweitert. Der erweiternde ist der, der etwas tut — er erweitert.</p>
+<p>Der erweiterte Use-Case — hier »Personenkontrolle durchlaufen« — ist ein gewöhnlicher, vollständiger Use-Case. Jeder Passagier durchläuft die Kontrolle, und in aller Regel endet sie ohne Besonderheiten. Er gibt aber an, wo er erweitert werden darf: Diese Stellen heißen Erweiterungspunkte und stehen mit Namen im Abschnitt »extension points« seiner Ellipse, hier »Festnahme«.</p>
+<p>Der Erweiterungspunkt ist der Schlüssel zum Verständnis. Er ist eine benannte Stelle im Ablauf, kein eigener Ablauf: Der erweiterte Use-Case sagt damit nur »hier darf etwas hinzukommen«, nicht was.</p>
+<p>Der erweiternde Use-Case — hier »Passagier festnehmen« — bringt dieses Zusätzliche mit. Er läuft nicht immer, sondern nur, wenn eine Bedingung erfüllt ist, etwa wenn bei der Kontrolle ein gesuchter Passagier erkannt wird; dann setzt er am Erweiterungspunkt ein, und danach geht die Kontrolle weiter.</p>
+<p>Der Pfeil der «extend»-Beziehung zeigt vom erweiternden zum erweiterten Use-Case. Das wirkt zunächst verkehrt herum, folgt aber aus der Verteilung des Wissens: Die Festnahme weiß, in welche Kontrolle und an welche Stelle sie gehört; die Personenkontrolle kennt nur ihre Erweiterungspunkte, nicht die Use-Cases, die dort einsetzen. Bei «include» ist es umgekehrt: Dort ruft der einbindende Use-Case den eingebundenen ausdrücklich auf.</p>
+<p>Der Ablauf darunter zeigt dasselbe in Schritten; die Schritte der beiden Use-Cases sind ein angenommenes Beispiel. Die Personenkontrolle besteht aus P1 »Bordkarte vorzeigen«, P2 »Ausweis vorzeigen« und P3 »Kontrolle abschließen«, dazwischen liegt der Erweiterungspunkt »Festnahme«. Die Bedingung {Passagier wird gesucht} hängt als Notiz an der Stelle, an der die Erweiterung einsetzen kann.<br>
+Im ersten Durchlauf ist die Bedingung nicht erfüllt: Am Erweiterungspunkt geschieht nichts, die Kontrolle läuft mit P3 weiter — P1, P2, P3.<br>
+Im zweiten Durchlauf ist sie erfüllt: Am Erweiterungspunkt läuft »Passagier festnehmen« ein (F1 »Passagier anhalten«, F2 »Passagier abführen«), danach setzt die Kontrolle hinter dem Erweiterungspunkt fort — P1, P2, F1, F2, P3.<br>
+In beiden Fällen ist die Personenkontrolle ein vollständiger Ablauf; die Festnahme kommt nur hinzu, wenn es nötig ist.</p>
+<p>Die Definitionen der UML, wie sie Rupp und Queins (2012) zitieren:<br>
+Extend — eine Beziehung von einem erweiternden Anwendungsfall zu einem erweiterten Anwendungsfall, die angibt, wie und wann das im erweiternden Anwendungsfall definierte Verhalten in das im erweiterten Anwendungsfall definierte Verhalten eingefügt werden kann.<br>
+Extension Point — ein Erweiterungspunkt identifiziert einen Punkt im Verhalten eines Anwendungsfalls, an dem dieses Verhalten durch das Verhalten eines anderen (erweiternden) Anwendungsfalls erweitert werden kann, wie durch eine extend-Beziehung angegeben.</p>
+
+<h2 id="folie-24"><a href="./#/24">Folie 24</a> — Ein Use-Case-Diagramm und seine Bestandteile</h2>
+<p>Die Bedingung steht als Notiz an der «extend»-Beziehung und nennt den Erweiterungspunkt, an dem sie geprüft wird: {Koffer enthält Sprengstoff} am Punkt Gepäckprüfung. Die Personenkontrolle hat weitere Erweiterungspunkte (Leibesvisitation, Metalldetektion); an ihnen hängt in diesem Diagramm keine Erweiterung. Welchen Erweiterungspunkt »Person festnehmen« bedient, zeigt die «extend»-Kante selbst nicht — sie endet nur am Rand des Use-Case. Das steht allein in der Notiz (extension point: Gepäckprüfung) und muss dort mit einem Eintrag in der Liste des erweiterten Use-Case übereinstimmen.</p>
+<p>Die Schritte unter dem Diagramm sind ein angenommenes Beispiel. Im ersten Durchlauf enthält der Koffer keinen Sprengstoff: Die Personenkontrolle läuft mit P1, P2 und P3 ab, »Person festnehmen« wird nicht ausgeführt. Im zweiten Durchlauf ist die Bedingung erfüllt: Am Punkt Gepäckprüfung läuft »Person festnehmen« ein (F1, F2), danach geht es hinter dem Erweiterungspunkt mit P3 weiter.</p>
+
+<h2 id="folie-25"><a href="./#/25">Folie 25</a> — Ein Use-Case-Diagramm und seine Bestandteile</h2>
+<p>Das Beispielmodell verbindet beide Beziehungen. »Musik-CD erstellen« bindet »Musik-CD brennen« und »Booklet erstellen« per «include» ein: Diese beiden laufen bei jeder Ausführung mit. »CD beschriften« erweitert »Musik-CD erstellen« dagegen per «extend» am Erweiterungspunkt »Beschriftung«, und zwar nur unter der Bedingung {Benutzer wünscht Beschriftung}.</p>
+<p>Die Schritte rechts sind ein angenommenes Beispiel. »Musik-CD erstellen« hat selbst nur den Schritt M1 »Titel auswählen«; »Musik-CD brennen« und »Booklet erstellen« sind keine Schritte von »Musik-CD erstellen«, sondern eigene Use-Cases, die an ihrer Aufrufstelle eingebunden werden — wie ein Funktionsaufruf, und zwar bei jeder Ausführung (deshalb die kleine Ellipse und «include» an der Stelle). Ihre eigenen Schritte stehen in ihrer eigenen Beschreibung. Wünscht der Benutzer keine Beschriftung, läuft M1, dann »Musik-CD brennen«, dann »Booklet erstellen«. Wünscht er sie, läuft nach »Musik-CD brennen« am Erweiterungspunkt »CD beschriften« ein (C1, C2), danach geht es mit »Booklet erstellen« weiter.</p>
+<p>Der Unterschied in der Ausführung: Ein «include» läuft immer, ein «extend» nur, wenn am Erweiterungspunkt die Bedingung erfüllt ist. Der Pfeil zeigt bei «include» vom einbindenden zum eingebundenen Use-Case, bei «extend» vom erweiternden zum erweiterten.</p>
+
+<h2 id="folie-28"><a href="./#/28">Folie 28</a> — Eine Schablone zur Use-Case-Spezifikation</h2>
+<p>In einer Spezifikation erscheint die Schablone nicht auf zwei Teile verteilt, sondern als eine Tabelle je Use Case: Bezeichner, Name und die Verwaltungsangaben (01–09) stehen in derselben Tabelle wie Akteure, Bedingungen und Szenarien (10–17).</p>
+<p>Nicht jeder Abschnitt trifft auf jeden Use Case zu. Ein einfacher Use Case hat womöglich kein Alternativ- oder Ausnahmeszenario, und nicht jeder hat einen eigenen Querbezug zu Qualitätsanforderungen. Die Tabelle zeigt deshalb, was zu beschreiben ist, wenn alle Aspekte zutreffen; Abschnitte, die für einen Use Case nicht zutreffen, entfallen.</p>
+
+<h2 id="folie-30"><a href="./#/30">Folie 30</a> — UML-Aktivitätsdiagramm</h2>
+<p>Wie die Use-Cases sind auch die Aktivitätsdiagramme kein neues Thema: In der Spezifikation nach Siedersleben (2003), die in V03 behandelt wurde, stehen Abläufe in der Bausteingruppe „Abläufe und Funktionen“. Vor allem zwei Bausteine brauchen eine Notation für Abläufe:</p>
+<ul>
+<li>F1 Geschäftsprozesse (S. 52 f.): Ein Geschäftsprozess ist eine zeitliche und logische Folge von Aktivitäten der realen Geschäftswelt, unabhängig davon, ob und wie DV-Systeme ihn unterstützen. Siedersleben nennt UML-Aktivitätsdiagramme ausdrücklich als eine mögliche Notation, neben ereignisgesteuerten Prozessketten und BPMN. Die Bahnen (Swimlanes) des Aktivitätsdiagramms ordnen jede Aktivität einem Akteur zu, so wie im Beispiel „Kfz-Schaden regulieren“ in V03. Zwei Warnungen gelten weiter: Prozessmodelle sind keine Flussdiagramme, und Grafik allein genügt nicht — zu jedem Geschäftsprozess gehören ein paar Seiten Erläuterung.</li>
+<li>F2 Anwendungsfälle (S. 53–55): Die Standardgliederung eines Anwendungsfalls enthält den Ablauf sowie alternative Abläufe, Erweiterungen und Sonderfälle. Ist der Ablauf umfangreich, ergänzt ein Aktivitätsdiagramm den Text (vgl. die Folie „Detaillierte Verhaltensbeschreibung eines Use-Case“): Entscheidungsknoten und Bedingungen zeigen, wo die alternativen Abläufe abzweigen und wieder zusammenlaufen.</li>
+</ul>
+<p>Daneben kann das Aktivitätsdiagramm auch in anderen Bausteinen helfen, überall dort, wo ein Ablauf mit Fallunterscheidungen zu beschreiben ist:</p>
+<ul>
+<li>F3 Anwendungsfunktionen (S. 55): fachliche Algorithmen mit vielen Fallunterscheidungen, etwa die Deckungsprüfung im Schadensystem. Eine Standardgliederung gibt es dort bewusst nicht; oft genügt ein Verweis auf eine vorhandene Darstellung, etwa die Versicherungsbedingungen.</li>
+<li>B2 Batch (S. 58–61): Der Steckbrief eines Batches nennt unter „Ablauf“, welche Anwendungsfälle er ganz oder zum Teil bearbeitet, und unter „Fehler“, was geschieht, wenn etwas schiefgeht.</li>
+<li>S3 Inbetriebnahme (S. 61 f.): Der Ablauf einer Umstellung, etwa einer Stichtagsumstellung am Wochenende, mit dem point of no return und dem Abbruch samt Rückkehr zum Altsystem als alternativem Weg.</li>
+</ul>
+<p>Nicht jeder Ablauf ist ein Aktivitätsdiagramm: Hängt das Verhalten eines Dialogs (B1) von seinem Zustand ab, beschreibt man es besser mit einem Zustandsdiagramm (S. 60), das am Ende dieser Vorlesung folgt.</p>
+
+<h2 id="folie-31"><a href="./#/31">Folie 31</a> — UML-Aktivitätsdiagramm</h2>
+<p>Die Notationselemente des Aktivitätsdiagramms, vom Grundgerüst zu den spezielleren Elementen:</p>
+<p>Aktion — ein einzelner Schritt im Ablauf, der in diesem Diagramm nicht weiter zerlegt wird (Rechteck mit abgerundeten Ecken).<br>
+Kontrollfluss — der Pfeil von einem Knoten zum nächsten: Ist eine Aktion beendet, geht es entlang des Pfeils weiter.<br>
+Startknoten — der gefüllte Kreis, an dem der Ablauf beginnt.<br>
+Endknoten — der Kreis mit Punkt; erreicht der Ablauf ihn, endet die ganze Aktivität.<br>
+Entscheidungsknoten — die Raute, an der sich der Ablauf in alternative Wege verzweigt; genau einer davon wird genommen.<br>
+Bedingung — die Bedingung in eckigen Klammern an einem ausgehenden Pfeil (Guard); sie legt fest, welcher Weg gilt. Die Bedingungen an einer Raute sollten sich gegenseitig ausschließen.<br>
+Zusammenführung — dieselbe Raute, an der alternative Wege wieder zu einem werden.<br>
+Fork — der Balken, an dem sich ein Ablauf in nebenläufige, also gleichzeitig mögliche Abläufe teilt.<br>
+Join — der Balken, an dem nebenläufige Abläufe aufeinander warten und sich wieder vereinigen.<br>
+Objektfluss — ein Objektknoten (Rechteck) im Fluss zeigt, welche Daten oder Gegenstände von einer Aktion zur nächsten weitergegeben werden.<br>
+Komplexe Aktion — eine strukturierte Aktion («structured»), die selbst wieder einen Ablauf enthält; so lassen sich Diagramme hierarchisch gliedern.</p>
+<p>Im Überblick ordnen sich die Elemente in vier Gruppen: die Grundelemente, aus denen jeder Ablauf besteht (Aktion, Kontrollfluss, Start- und Endknoten), die Verzweigung (Entscheidung, Bedingung, Zusammenführung), die Nebenläufigkeit (Fork, Join) und schließlich Objekte und Hierarchie (Objektfluss, komplexe Aktion).</p>
+
+<h2 id="folie-37"><a href="./#/37">Folie 37</a> — UML-Klassendiagramm</h2>
+<p>Auch die Klassendiagramme schließen an die Spezifikation nach Siedersleben (2003) an, die in V03 behandelt wurde. Dort bilden das Datenmodell (D1) und das Datentypenverzeichnis (D2) die Bausteingruppe „Daten“ (S. 55–58).</p>
+<ul>
+<li>D1 Datenmodell: Seine Grundbegriffe finden sich im Klassendiagramm wieder. Aus Entitätstypen werden Klassen, aus Beziehungstypen Assoziationen, aus den Kardinalitäten (1:1, 1:n, n:m) Multiplizitäten, und die Attribute bleiben Attribute. Siedersleben lässt die Notation offen: Ob das Datenmodell als Entity-Relationship-Diagramm, als UML-Klassendiagramm oder textbasiert (e.g., Mermaid, PlantUML) aufgeschrieben wird, ist zweitrangig.</li>
+<li>D2 Datentypenverzeichnis: Jedes Attribut hat genau einen Datentyp. Im Klassendiagramm steht er hinter dem Attributnamen, etwa selbstbeteiligung: Betrag. Gemeint ist ein fachlicher Datentyp wie Betrag, Kfz-Kennzeichen oder IBAN, nicht ein technischer Grundtyp wie String oder Integer. Was Betrag bedeutet, welches Format und welchen Wertebereich er hat und welche Prüfungen gelten, steht nicht im Diagramm, sondern einmal im Datentypenverzeichnis; das Diagramm nennt nur den Namen. Die UML erlaubt, solche Typen selbst als Datentyp («dataType») oder als Aufzählung («enumeration») zu modellieren.</li>
+</ul>
+<p>Datenmodell ist nicht Klassenmodell: Die Frage im Merksatz nennt Daten und Verhalten. In der Spezifikation geht es nur um die Daten; ein Datenmodell kennt noch keine Operationen. Welche Operation zu welcher Klasse gehört, ist eine Entwurfsentscheidung der Systemkonstruktion. Die Funktionen beschreibt die Spezifikation in den Anwendungsfällen (F2) und Anwendungsfunktionen (F3). Wer im Datenmodell schon Operationen verteilt, nimmt den Entwurf vorweg.</p>
+<p>Das Datenmodell ist zudem der Bezugspunkt vieler anderer Bausteine, die deshalb auf das Klassendiagramm verweisen:</p>
+<ul>
+<li>B1 Dialogspezifikation (S. 58–61): Die Feldliste eines Dialogs nennt zu jedem Feld seinen Datentyp und das Attribut im Datenmodell.</li>
+<li>S1 Nachbarsystemschnittstellen und S2 Datenmigration (S. 61 f.): Die Daten an einer Schnittstelle und das Ziel jeder Spalte des Altsystems beziehen sich auf das neue Datenmodell.</li>
+<li>E2 Glossar (S. 63): Die Namen der Klassen und Attribute sind Begriffe der Fachsprache und stehen mit ihrer Definition im Glossar.</li>
+</ul>
+
+<h2 id="folie-38"><a href="./#/38">Folie 38</a> — UML-Klassendiagramm</h2>
+<p>Zentrales Konzept objektorientierter Modellierung sind die Objekte bzw. deren Abstraktion zu Klassen. Letztere werden mit Klassendiagrammen modelliert. Der Diagrammtyp stellt das „Innenleben“ der Objekte dar, d. h. ihre Attribute und Operationen, sowie ihre Beziehungen nach außen, d. h. Generalisierungs-, Assoziations- und Abhängigkeitsbeziehungen.</p>
+<p>Objekt — ein einzelnes Exemplar, im Objektdiagramm als Rechteck mit unterstrichenem Namen (himbeerToni).<br>
+Klasse — die UML 2 versteht darunter eine Sammlung von Exemplaren, die über gemeinsame Eigenschaften, Einschränkungen und Semantik verfügen. Jede Klasse ist somit ein abstrahierter Sammelbegriff für eine Menge gleichartiger Dinge. Der Klassenbegriff macht damit nichts anderes als wir im täglichen Leben, wenn wir vereinfachend von „unseren Freunden“ sprechen, die wir zu einer Party einladen; nur in Sonderfällen würden wir sie einzeln aufzählen. Die gestrichelten Pfeile «instanceOf» sagen: Dieses Objekt ist ein Exemplar jener Klasse.<br>
+Attribute — ein Klassendiagramm sagt nicht nur, dass es eine Klasse gibt, sondern auch, welche Eigenschaften ihre Exemplare haben. Diese Eigenschaften heißen Attribute; sie beschreiben Charakteristika wie Häufigkeit, Datentyp und weitere Einschränkungen. Bei den Objekten sind sie mit konkreten Werten belegt: Für das Objekt HimbeerToni steht „Georg Mayer“ als Name, „München“ als Wohnort und 1970-12-12 als Geburtsdatum.<br>
+Operationen — das Verhalten, das die Objekte der Klasse anbieten, hier flirten() und tanzen().<br>
+Beziehungen — Gast und Gastgeber sind spezielle Partyteilnehmer (Generalisierung) und erben deren Attribute und Operationen; ein Gastgeber lädt beliebig viele Gäste ein (Assoziation).</p>
+<p>Die Darstellung konkreter Objekte ist für das Klassendiagramm weniger relevant und typischerweise dem Objektdiagramm vorbehalten; sie steht hier nur, um den Unterschied zwischen Objekt und Klasse zu zeigen.</p>
+<p>Das Beispiel folgt Rupp und Queins (2012); die Gäste neben HimbeerToni und ihre Angaben sind angenommen.</p>
+
+<h2 id="folie-39"><a href="./#/39">Folie 39</a> — UML-Klassendiagramm</h2>
+<p>Die Elemente des Klassendiagramms am Beispiel einer Party, vom Grundgerüst zu den spezielleren Elementen:</p>
+<p>Klasse — ein Rechteck mit bis zu drei Abschnitten: Name, Attribute, Operationen (hier »Gastgeber«).<br>
+Klassenname — steht fett und zentriert im obersten Abschnitt (hier »Zutat«).<br>
+Attribut — eine Eigenschaft der Klasse, notiert als name : Typ, auf Wunsch mit Vorgabewert (= false) und Multiplizität ([1..<em>]). Das Zeichen davor gibt die Sichtbarkeit an: + öffentlich, - privat, # geschützt, ~ im Paket. Ein Schrägstrich (/betrunken) kennzeichnet ein abgeleitetes Attribut, das sich aus anderen berechnen lässt.<br>
+Operation — eine Leistung der Klasse, notiert mit Parametern in Klammern; in, out und inout geben die Richtung eines Parameters an.<br>
+Assoziation — eine Beziehung zwischen Klassen, als einfache Linie (hier zwischen Gastgeber und Barmixer).<br>
+Multiplizität — wie viele Objekte an einem Ende der Assoziation beteiligt sind: 1 genau eines, 1..</em> mindestens eines, * beliebig viele.<br>
+Assoziationsende — der Rollenname am Ende der Linie sagt, welche Rolle die Objekte dieser Klasse in der Beziehung spielen (der Gastgeber ist »chef«, der Barmixer »angestellter«).<br>
+Assoziationsname — benennt die Beziehung als Ganzes (»Produktion« zwischen Cocktail und Barmixer).<br>
+Gerichtete Assoziation — die Pfeilspitze zeigt die Navigierbarkeit: Ein Gastgeber kennt seine Gäste, die Gäste müssen den Gastgeber über diese Beziehung nicht kennen.<br>
+Generalisierung — das hohle Dreieck zeigt auf die allgemeinere Klasse: Gast und Gastgeber sind Partyteilnehmer und erben deren Attribute und Operationen.<br>
+Abstrakte Klasse — der kursive Name zeigt, dass es von »Partyteilnehmer« keine eigenen Objekte gibt, nur von ihren Spezialisierungen.<br>
+Aggregation — die hohle Raute: eine Teil-Ganzes-Beziehung, bei der die Teile auch ohne das Ganze bestehen (Besucher einer Feier).<br>
+Komposition — die gefüllte Raute: eine strenge Teil-Ganzes-Beziehung, bei der das Teil an genau ein Ganzes gebunden ist und mit ihm entsteht und vergeht (Zutat und Cocktail).</p>
+<p>Die Abbildung ist nach Rupp und Queins (2012) nachgezeichnet.</p>
+
+<h2 id="folie-40"><a href="./#/40">Folie 40</a> — UML-Klassendiagramm</h2>
+<p>Die folgenden Klassendiagramme rund um die Ausleihe sind Datenmodelle im Sinne des Bausteins D1 aus V03 (Siedersleben 2003, S. 55–57). Von den Elementen der vorigen Folie bleiben dafür nur Klassen, Attribute und Beziehungen samt Multiplizitäten; die Klassen haben keinen Abschnitt für Operationen.</p>
+<p>Der Grund: Ein Datenmodell beschreibt, welche Daten das System fachlich kennt, nicht, wie es sie verarbeitet. Die Funktionen beschreibt die Spezifikation in den Anwendungsfällen (F2) und Anwendungsfunktionen (F3). Welche Operation zu welcher Klasse gehört, ist eine Entwurfsentscheidung der Systemkonstruktion; wer sie schon im Datenmodell verteilt, nimmt den Entwurf vorweg. Datenmodell ist also nicht Klassenmodell, auch wenn beide dieselbe Notation benutzen.</p>
+<p>Das Beispiel: Ein Kunde erstellt Reservierungen und tätigt Ausleihen; eine Reservierung liegt für genau ein Leihobjekt vor. Buch, DVD und Zeitschrift sind spezielle Leihobjekte (Generalisierung) und erben dessen Attribute Bezeichnung, Freigabealter und Genre.</p>
+
+<h2 id="folie-44"><a href="./#/44">Folie 44</a> — UML-Zustandsdiagramm</h2>
+<p>Auch die Zustandsdiagramme schließen an die Spezifikation nach Siedersleben (2003) an, die in V03 behandelt wurde. Ein Beispiel ist die Dialogspezifikation (B1) in der Bausteingruppe „Benutzerschnittstelle“ (S. 58–61), und zwar an zwei Stellen:</p>
+<ul>
+<li>Verhalten eines Dialogs: Oft hängt das Verhalten eines Dialogs von seinem Zustand ab. Im Schadensystem wirkt der Knopf „Gutachter beauftragen“ erst, wenn die Deckung bestätigt ist; ändert die Sachbearbeitung danach das Kennzeichen, ist die Deckung wieder offen. Siedersleben beschreibt solches Verhalten mit einem Interaktionsdiagramm (IAD), das sich als UML-Zustandsdiagramm notieren lässt: Zustände des Dialogs, Benutzeraktionen als Ereignisse an den Übergängen. Die Kunst liegt in der Beschränkung auf die wesentlichen Zustände; als grobe Regel soll ein IAD nicht mehr als sieben Zustände enthalten (S. 60). Sein Beispiel ist ein Pflegedialog mit den Zuständen „kein Objekt ausgewählt“ und „Objekt ausgewählt“, Bearbeiten ist nur im zweiten möglich.</li>
+<li>Dialoglandkarte: Für die Übersicht, wie die Dialoge ineinander übergehen, gibt es keine feste Notation. Wer es strenger mag, nimmt ein Zustandsdiagramm: Jeder Dialog ist ein Zustand, jeder Wechsel ein Übergang, das auslösende Ereignis steht am Übergang — auch ein Systemereignis wie „Sitzung abgelaufen“.</li>
+</ul>
+<p>Daneben passt das Zustandsdiagramm überall dort, wo ein fachliches Objekt im Lauf eines Prozesses verschiedene Zustände durchläuft. Im Schadensystem ist das der Schadenfall: angelegt, gedeckt, beim Gutachter, geprüft, reguliert. Der Status ist ein Attribut im Datenmodell (D1, S. 55–58); welche Werte er annehmen kann und in welcher Folge, ergibt sich aus dem Geschäftsprozess (F1). Ein Zustandsdiagramm hält diesen Lebenszyklus fest — so wie das Buch der Bibliothek in den folgenden Beispielen, der ausleihbar oder ausgeliehen ist.</p>
+
+<h2 id="folie-45"><a href="./#/45">Folie 45</a> — UML-Zustandsdiagramm</h2>
+<p>Die Notationselemente des Zustandsdiagramms, vom Grundgerüst zu den spezielleren Elementen:</p>
+<p>Zustand — eine Situation, in der sich ein Objekt eine Zeit lang befindet und auf ein Ereignis wartet (Rechteck mit abgerundeten Ecken, Name darin).<br>
+Zustandsübergang — der Pfeil von einem Zustand in den nächsten. Er trägt die Beschriftung Ereignis [Bedingung] / Effekt: Tritt das Ereignis ein und ist die Bedingung erfüllt, wechselt das Objekt den Zustand, und der Effekt wird ausgeführt. Alle drei Teile sind optional.<br>
+Startzustand — der gefüllte Kreis; von ihm geht der erste Übergang in den Anfangszustand aus.<br>
+Finaler Zustand — der Kreis mit Punkt; erreicht der Automat ihn, ist er beendet.<br>
+Hierarchisierung — ein zusammengesetzter Zustand enthält selbst wieder Zustände (Unterzustände). Befindet sich das Objekt in einem Unterzustand, ist es zugleich im umgebenden Zustand.<br>
+Nebenläufige Zustandsmaschinen — ein Zustand, durch eine gestrichelte Linie in Bereiche geteilt, in denen je ein eigener Automat gleichzeitig läuft.</p>
+<p>Im Überblick ordnen sich die Elemente in vier Gruppen: die Grundelemente, aus denen jeder Zustandsautomat besteht (Zustand und Zustandsübergang), Anfang und Ende (Startzustand, finaler Zustand), die Hierarchie (zusammengesetzter Zustand mit Unterzuständen) und die Nebenläufigkeit (Bereiche, die gleichzeitig aktiv sind).</p>
+
+<h2 id="folie-50"><a href="./#/50">Folie 50</a> — Diagramme als Text</h2>
+<p>In Übung 6 stehen die Diagramme als Text in Dateien, in Mermaid oder PlantUML. Das hat Vorteile: Ein Sprachmodell kann sie schreiben, Git vergleicht sie Zeile für Zeile, und jeder Editor genügt. Eines leistet diese Form nicht: Sie kennt kein gemeinsames Modell hinter den Dateien.</p>
+<p>Der Name „Leihobjekt“ steht im Klassendiagramm, im Aktivitätsdiagramm und im Zustandsdiagramm. Für uns ist jedes Mal dasselbe gemeint. Für Mermaid und PlantUML sind es gleich lautende Zeichenfolgen in drei Dateien. Wird eine geändert, bleiben die anderen, wie sie sind, und kein Programm meldet den Widerspruch.</p>
+<p>Suchen und Ersetzen oder ein Coding Agent können alle Stellen ändern. Beide arbeiten aber am Text: Sie müssen jede Schreibweise finden (Leihobjekt, Leihobjekte, Leihobjekts) und richtig entscheiden, ob dort wirklich dasselbe gemeint ist. Ob es vollständig geschehen ist, muss man nachprüfen, etwa mit git diff.</p>
+
+<h2 id="folie-51"><a href="./#/51">Folie 51</a> — Projekt, Modell und Diagramme</h2>
+<p>Modellierungswerkzeuge wie Visual Paradigm ordnen ihre Inhalte in drei Ebenen.</p>
+<p>Projekt — der Rahmen für alles, was zu einem Vorhaben gehört. Es wird zuerst angelegt; gespeichert wird immer das ganze Projekt. In Visual Paradigm: Project &gt; New.<br>
+Modell — der Bestand der Elemente: Klassen, Akteure, Use-Cases, Aktivitäten, Beziehungen. Der Modellbaum zeigt sie unabhängig davon, in welchen Diagrammen sie vorkommen. Beziehungen kann er ausblenden: In Visual Paradigm erscheinen sie im Model Explorer erst nach Rechtsklick &gt; Show Relationships.<br>
+Diagramm — eine Sicht auf einen Teil des Modells. Ein Projekt kann beliebig viele Diagramme verschiedener Art enthalten, auch mehrere derselben Art. In Visual Paradigm: Diagram &gt; New, dann die Diagrammart wählen und einen Namen vergeben. Die Bezeichnungen können je nach Version abweichen.</p>
+<p>Wer in einem Diagramm eine neue Klasse zeichnet, legt zugleich ein Element im Modell an. Wer dieselbe Klasse in einem zweiten Diagramm braucht, zeichnet sie nicht neu, sondern zieht sie aus dem Modellbaum hinein. Sonst stehen zwei Klassen mit gleichem Namen im Modell, und der Vorteil des Werkzeugs ist dahin.</p>
+
+<h2 id="folie-52"><a href="./#/52">Folie 52</a> — Die Auswahl an Diagrammarten ist groß</h2>
+<p>Die UML 2.5.1 unterscheidet 14 Diagrammarten: sieben Strukturdiagramme, welche zeigen, woraus ein System besteht, und sieben Verhaltensdiagramme, welche zeigen, was darin geschieht. Vier der Verhaltensdiagramme (Sequenz, Kommunikation, Timing, Interaktionsübersicht) fasst die UML als Interaktionsdiagramme zusammen.</p>
+<p>Für diese Vorlesung und die Übung sind vier davon relevant: Use-Case-, Aktivitäts-, Klassen- und Zustandsdiagramm. Die übrigen muss man nicht kennen, um mit einem Werkzeug zu arbeiten; ihre Zahl erklärt aber, warum der Auswahldialog beim Anlegen eines Diagramms so lang ist.</p>
+<p>Werkzeuge bieten über die UML hinaus weitere Notationen an, etwa BPMN für Geschäftsprozesse, Entity-Relationship-Diagramme für Datenbanken oder SysML für technische Systeme. Welche davon enthalten sind, hängt vom Werkzeug und seiner Ausgabe ab.</p>
+
+<h2 id="folie-53"><a href="./#/53">Folie 53</a> — Ein Modellelement, mehrere Sichten</h2>
+<p>Diagramme zeigen ein System aus verschiedenen Perspektiven. Was im Datenmodell eine Klasse ist, begegnet einem in anderen Diagrammen wieder. Datenmodell, Objektfluss und Zustandsautomat kennen Sie aus den vorigen Abschnitten. Hier kommt ein Klassendiagramm hinzu, das aus dem Datenmodell nur die Generalisierung zu Buch, DVD und Zeitschrift zeigt:</p>
+<p>Datenmodell — die Klasse Leihobjekt mit ihren Attributen und Beziehungen (Folie „Das Klassendiagramm als Datenmodell“). Frage: Welche Daten kennt das System?<br>
+Ausschnitt — dieselbe Klasse in einem zweiten Klassendiagramm, das nur die Generalisierung zu Buch, DVD und Zeitschrift zeigt. Es ist kein zweites Leihobjekt, sondern eine kleinere Sicht auf dasselbe.<br>
+Objektfluss — im Aktivitätsdiagramm der Ausleihe (Folie „Datenfluss / Objektfluss“) reicht die Aktion „Leihobjekt identifizieren“ ein Leihobjekt an „Verfügbarkeit prüfen“ weiter. Der Objektknoten steht für ein Objekt, sein Typ ist die Klasse aus dem Datenmodell. Die Karte zeigt nur einen Ausschnitt ohne Start- und Endknoten.<br>
+Zustände — das Zustandsdiagramm beschreibt den Lebenslauf eines Leihobjekts (Folie „Ein einfacher Zustandsautomat“), hier auf zwei Zustände verkürzt.</p>
+<p>Die Sichten prüfen einander. Taucht im Objektfluss ein Typ auf, den das Datenmodell nicht kennt, sollte man prüfen, ob er dort erfasst werden muss. Kennt das Zustandsdiagramm den Zustand „ausgeliehen“, muss sich dieser aus den Daten ergeben, etwa aus einem Attribut oder aus einer offenen Ausleihe.</p>
+
+<h2 id="folie-54"><a href="./#/54">Folie 54</a> — Modell und Diagramm ändern</h2>
+<p>Jedes Element steht einmal im Modell. Diagramme enthalten keine Kopien davon, sondern zeigen es an.</p>
+<p>Umbenennen — Der Name ist eine Eigenschaft des Elements. Er wird einmal geändert, und jedes Diagramm, in welchem das Element vorkommt, zeigt den neuen Namen.<br>
+Freier Text — Der Name der Aktion „Leihobjekt identifizieren“ enthält zwar das Wort, verweist aber auf nichts. Er bleibt stehen und muss von Hand angepasst werden. Das Werkzeug hält nur zusammen, was im Modell wirklich verknüpft ist.<br>
+Entfernen — Wird das Element nur aus einem Diagramm entfernt, bleibt es im Modell und in allen übrigen Diagrammen erhalten. Nur diese eine Sicht zeigt es nicht mehr.<br>
+Löschen — Wird es aus dem Modell gelöscht, verschwindet es aus allen Klassendiagrammen, mit ihm seine Beziehungen. Der Objektknoten ist ein eigenes Element des Aktivitätsdiagramms und bleibt stehen, seine Klasse gibt es im Modell aber nicht mehr. Visual Paradigm zeigt ihren Namen am Knoten weiter an, jedoch nur noch als Text ohne Verknüpfung: Das Diagramm sieht unversehrt aus. Andere Werkzeuge können sich hier anders verhalten.<br>
+Zustandsautomat — Das Zustandsdiagramm fehlt auf dieser Folie. Der Zustandsautomat ist ein eigenes Element und hat einen eigenen Namen. Gehört er der Klasse als Verhalten, wird er mit ihr gelöscht. Ob das Werkzeug seinen Namen beim Umbenennen der Klasse mitführt, zeigt der Versuch.</p>
+<p>Entfernen und Löschen liegen in der Bedienung nah beieinander. Vor dem Löschen lohnt der Blick, welches von beiden das Werkzeug anbietet.</p>
+<p>Verknüpft ist der Objektknoten nur, wenn seine Klasse als Typ eingetragen ist. Ein Objektknoten, welchem man lediglich den Namen „Leihobjekt“ gibt, ist wieder nur freier Text. In Visual Paradigm steht der Typ in der Spezifikation des Objektknotens (Open Specification).</p>
+<p>Mermaid und PlantUML kennen diesen Zusammenhang nicht: Dort gibt es kein Element hinter dem Namen, also auch nichts, was nachziehen könnte.</p>
+
+<h2 id="folie-55"><a href="./#/55">Folie 55</a> — Dokumentation am Modellelement</h2>
+<p>Ein Diagramm zeigt immer nur einen Teil dessen, was das Modell weiß. Wählt man ein Element aus, führt das Werkzeug seine Eigenschaften auf, jeweils mit ihrer Ausprägung: Name, Sichtbarkeit, abstrakt oder nicht, bei Attributen den Datentyp, bei Assoziationsenden die Multiplizität.</p>
+<p>Zu den Eigenschaften gehört eine Beschreibung. Darin steht, was mit dem Element gemeint ist und wovon es sich abgrenzt. Beschreiben lassen sich nicht nur Klassen, sondern auch Attribute, Beziehungen, Akteure, Use-Cases und ganze Diagramme. Was am Element steht, gilt überall, wo es vorkommt, und geht bei einer Umbenennung nicht verloren.</p>
+<p>In Visual Paradigm öffnet man die Eigenschaften mit einem Rechtsklick auf das Element über Open Specification; für den Text gibt es zusätzlich den Bereich Description (Anleitung: <a href="https://visual-paradigm.com/support/documents/vpuserguide/12/512/85162_descriptionp.html">https://visual-paradigm.com/support/documents/vpuserguide/12/512/85162_descriptionp.html</a>). Andere Werkzeuge nennen dieselben Felder anders, e.g. Properties, Documentation oder Notes.</p>
+<p>Der Bezug zur Spezifikation aus V03: Die Beschreibung einer Klasse ist das, was im Glossar (E2) als Definition steht; die Beschreibung eines Datentyps gehört ins Datentypenverzeichnis (D2); die Beschreibung eines Use-Case kann auf seine Use-Case-Spezifikation verweisen.</p>
+<p>Eine Notiz im Diagramm ist etwas anderes: Sie steht als Zeichen in dieser einen Sicht und erläutert, was der Betrachter gerade dort wissen soll.</p>
+
+<h2 id="folie-56"><a href="./#/56">Folie 56</a> — Text oder Modellierungswerkzeug?</h2>
+<p>Die Frage ist nicht, welches Mittel besser ist, sondern wozu man modelliert.</p>
+<p>Text eignet sich für einzelne Diagramme, welche nah am Quellcode liegen und mit ihm geändert werden: eine Skizze in der README, ein Ablauf in einem Pull Request, ein Entwurf, den ein Sprachmodell liefert. Der Vergleich über Git ist dort ein großer Vorteil.</p>
+<p>Ein Modellierungswerkzeug lohnt sich, sobald mehrere Diagramme dasselbe System beschreiben und zusammenpassen müssen, etwa in einer Spezifikation mit Geschäftsprozessen, Anwendungsfällen und Datenmodell. Der Aufwand ist höher: Das Werkzeug will gelernt sein, und der Stand liegt meist in einer Projektdatei, welche Git nicht zeilenweise vergleichen kann.</p>
+<p>Auch in den verfügbaren Diagrammarten unterscheiden sie sich: Mermaid bietet Use-Case-Diagramme erst ab Version 12 und nur als Beta (usecase-beta), statt des Aktivitätsdiagramms nur ein Flussdiagramm; PlantUML deckt mehr Diagrammarten ab. Ein Werkzeug prüft außerdem manche Regel der Notation schon beim Zeichnen.</p>
+<p>Siedersleben (2003) zählt zu den Spielregeln des Datenmodells, dass das Werkzeug wichtig sei: Datenmodelle sind in der Praxis so groß, dass sich ihre Informationen nicht von Hand zusammenhalten lassen (vgl. V03, Baustein D1).</p>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+import{h as e}from"./modules/shiki-ClkvIjiy.js";import{g as t}from"./index-C1213yez.js";import"./ThmLockup-CWNpgcVN.js";function n(n,r){let{isPrintMode:i}=t();return{s:e(()=>Math.max(0,Math.min(r,n.schritt))),ruhig:i}}export{n as t};

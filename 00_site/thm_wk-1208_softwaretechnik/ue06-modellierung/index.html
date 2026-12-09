@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übung 6 — Modellieren von Hand und mit dem Agenten — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Übung</div>
+    <h1>Übung 6 — Modellieren von Hand und mit dem Agenten</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<p>Softwaretechnik · THM, Campus Friedberg, Fachbereich MND · Prof. Dr. Carsten Lucke</p>
+<!-- Der Name des Übungsrepositorys steht nur hier. -->
+<p><strong>Übungsrepository:</strong> <code>https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen</code> <a class="extern" href="https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen" target="_blank" rel="noopener" title="In neuem Fenster öffnen">↗</a></p>
+<p class="nur-github"><em>Diese Datei ist die Quelle des Übungsblatts. Die
+animierte Abbildung erscheint nur in der veröffentlichten Fassung auf der
+Seite der Veranstaltung.</em></p>
+<h2 id="worum-es-geht">Worum es geht</h2>
+<p>Die Vorlesung 4 hat vier Diagrammarten der UML eingeführt: Use-Case-,
+Aktivitäts-, Klassen- und Zustandsdiagramme. Diese Übung wendet sie auf den
+Terminplaner für die THM an, den Sie aus den Übungen 2 und 3 kennen, und
+zwar jedes Diagramm auf zwei Wegen:</p>
+<ul>
+<li><strong>Von Hand</strong>, d.h. mit Bleistift auf Papier. Hier treffen Sie jede
+Entscheidung selbst: Was ist ein Use-Case, wo verzweigt der Ablauf,
+welche Multiplizität hat eine Assoziation? Ihre Zeichnung ist danach der
+Maßstab, an dem Sie messen, was der Agent liefert.</li>
+<li><strong>Mit dem Agenten</strong>, d.h. mit opencode in einer textbasierten Notation.
+Ein Diagramm steht dann als Text in einer Datei, aus welchem ein Programm
+das Bild zeichnet. Das kann ein Sprachmodell schreiben, und Git kann es
+Zeile für Zeile vergleichen.</li>
+</ul>
+<p>Zwei solche Notationen probieren Sie aus: <strong>PlantUML</strong> für das Use-Case-
+und das Aktivitätsdiagramm, <strong>Mermaid</strong> für das Klassen- und das
+Zustandsdiagramm. Die Aufteilung ist nicht beliebig: Mermaid bietet
+Use-Case-Diagramme erst ab Version 12 und nur als Beta, statt des
+Aktivitätsdiagramms nur ein Flussdiagramm; dafür stellt GitHub Mermaid in
+Markdown-Dateien unmittelbar als Bild dar.</p>
+<p>Der Agent übernimmt dabei in jeder Aufgabe eine andere Rolle: Er zeichnet
+nach einer Beschreibung (Aufgabe 1), er ändert ein bestehendes Modell
+(Aufgabe 2), er arbeitet nach Regeln, die Sie ihm geben (Aufgabe 3), und er
+prüft ein Modell, welches Sie selbst geschrieben haben (Aufgabe 4).</p>
+<p>Sie beginnen in der Übung. Was dort nicht fertig wird, bearbeiten Sie zu
+Hause. Alle Aufgaben bearbeiten Sie allein. Am Ende liegen in Ihrem
+Verzeichnis im Übungsrepository vier Fotos, vier Diagramme als Text und
+Ihre Notizen zum Vergleich, welche Sie als Pull Request einreichen.</p>
+<!-- Die vier Beschreibungen stehen gleichlautend in
+     exercises/uebungsrepo/ue06/fall.md. Ändert sich eine, an beiden
+     Stellen anpassen. -->
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p><strong>Bonuspunkte.</strong> Für diese Übung gibt es <strong>2 Bonuspunkte</strong> (2 Prozentpunkte
+auf das Klausurergebnis). Diese erhält nur, wer <strong>bis zur Frist im
+Moodle-Kurs</strong> selbst einen Pull Request mit Inhalten gestellt hat; wie,
+steht in <a href="#aufgabe-5--einreichen">Aufgabe 5</a>.</p>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Inhalt</th>
+<th>Wie</th>
+<th>Zeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#aufgabe-0--vorbereiten">Aufgabe 0</a></td>
+<td>Auf den neuen Stand kommen, Branch und Verzeichnis anlegen, Darstellung einrichten</td>
+<td>Rechner und Browser</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-1--use-case-diagramm-der-agent-zeichnet-nach-einer-beschreibung">Aufgabe 1</a></td>
+<td>Use-Case-Diagramm des Terminplaners — der Agent zeichnet nach einer Beschreibung (PlantUML)</td>
+<td>Papier und Rechner</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-2--aktivit%C3%A4tsdiagramm-der-agent-%C3%A4ndert-ein-modell">Aufgabe 2</a></td>
+<td>Aktivitätsdiagramm „Zeitfenster buchen“ — der Agent ändert ein Modell (PlantUML)</td>
+<td>Papier und Rechner</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-3--klassendiagramm-der-agent-folgt-ihren-regeln">Aufgabe 3</a></td>
+<td>Klassendiagramm als Datenmodell — der Agent folgt Ihren Regeln (Mermaid)</td>
+<td>Papier und Rechner</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-4--zustandsdiagramm-der-agent-pr%C3%BCft-ihr-modell">Aufgabe 4</a></td>
+<td>Zustandsdiagramm eines Zeitfensters — Sie schreiben, der Agent prüft (Mermaid)</td>
+<td>Papier und Rechner</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><a href="#vor-der-n%C3%A4chsten-vorlesung--ein-system-vier-sichten">Vor der nächsten Vorlesung</a></td>
+<td>Was Ihre vier Diagramme gemeinsam haben</td>
+<td>Rechner</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-5--einreichen">Aufgabe 5</a></td>
+<td>Ergebnisse einreichen</td>
+<td>Rechner und Browser</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="#zu-hause-vertiefen">Zu Hause vertiefen</a></td>
+<td>Weitere Aufgaben von Hand, Notationen nachlesen</td>
+<td>zu Hause</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Jede Aufgabe schließt mit Kontrollfragen. Diese dienen der Selbstkontrolle:
+Wer sie beantworten kann, ohne nachzusehen, hat verstanden, worauf es in der
+Aufgabe ankam. Eine Musterlösung der Diagramme gibt es nicht auf dieser
+Seite; verglichen wird in der Übung.</p>
+<p>Das Blatt beschreibt wie bisher opencode. Wer mit einem anderen Agenten
+arbeitet, folgt den Aufgaben sinngemäß.</p>
+<h3 id="von-hand-heißt">Von Hand heißt</h3>
+<ul>
+<li><strong>Bleistift und Papier</strong>, ein Radiergummi und, wer mag, ein Lineal.
+Diagramme werden selten im ersten Anlauf richtig; der Bleistift lässt
+sich korrigieren.</li>
+<li><strong>Die Folien der Vorlesung 4 dürfen daneben liegen</strong>, denn die Notation
+müssen Sie nicht auswendig können. Kein Sprachmodell, keine Suche im Netz
+und kein Modellierungswerkzeug.</li>
+<li><strong>Erst die Zeichnung, dann der Agent.</strong> Fotografieren Sie Ihre Zeichnung,
+bevor Sie den Agenten fragen, und bessern Sie sie danach nicht mehr nach.
+Was Ihnen beim Vergleich auffällt, gehört in Ihre Notizen, nicht in die
+Zeichnung.</li>
+<li><strong>Jede Aufgabe in einer neuen Sitzung.</strong> Beginnen Sie in opencode mit
+<code>/new</code>, bevor Sie dem Agenten eine neue Aufgabe geben. Sonst steht noch im
+Kontext, was er in der Aufgabe davor gelesen hat, und er modelliert
+danach statt nach der Beschreibung, um die es gerade geht.</li>
+</ul>
+<h2 id="aufgabe-0--vorbereiten">Aufgabe 0 — Vorbereiten</h2>
+<p class="angabe">Rechner und Browser, 10 Minuten</p>
+<ol>
+<li>
+<p>Bringen Sie Ihren Fork und Ihren Rechner auf den neuen Stand, wie im
+Übungsblatt 1 unter
+<a href="https://carstenlucke.github.io/thm_wk-1208_softwaretechnik/ue01-git-github/#vor-der-n%C3%A4chsten-%C3%BCbung--auf-den-neuen-stand-kommen">Vor der nächsten Übung</a>
+beschrieben, d.h. <strong>Sync fork</strong> im Browser, danach lokal <code>git switch main</code>
+und <code>git pull</code>. Anschließend gibt es bei Ihnen das Verzeichnis <code>ue06/</code>.</p>
+</li>
+<li>
+<p>Legen Sie für diese Übung einen eigenen Branch an. Ersetzen Sie dabei
+<code>mmustermann</code> hier und in allen weiteren Schritten durch Ihren
+GitHub-Benutzernamen in Kleinbuchstaben.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-70" id="rk-70-1" value="Terminal" checked><label for="rk-70-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-70" id="rk-70-2" value="Visual Studio Code"><label for="rk-70-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git switch -c ue06-mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>unten links auf den Branchnamen klicken, <strong>Create new branch…</strong> wählen und <code>ue06-mmustermann</code> eingeben.</p></div></div></div>
+</li>
+<li>
+<p>Kopieren Sie das Verzeichnis <code>ue06/_vorlage</code> nach <code>ue06/mmustermann</code>.
+Die Vorlage selbst bleibt unverändert.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-71" id="rk-71-1" value="Terminal" checked><label for="rk-71-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-71" id="rk-71-2" value="Visual Studio Code"><label for="rk-71-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>cp -r ue06/_vorlage ue06/mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>im Explorer den Ordner <code>_vorlage</code> kopieren, in <code>ue06</code> einfügen (<strong>Copy</strong>, <strong>Paste</strong>) und die Kopie in <code>mmustermann</code> umbenennen (<strong>Rename…</strong>).</p></div></div></div>
+</li>
+<li>
+<p><strong>Darstellung einrichten.</strong> Ein Diagramm als Text wird erst durch ein
+Programm zum Bild. Richten Sie für beide Notationen eines ein:</p>
+<ul>
+<li><strong>Mermaid</strong> in VS Code: Installieren Sie unter <strong>Extensions</strong> die
+Erweiterung <em>Markdown Preview Mermaid Support</em> (von Matt Bierner).
+Danach zeigt die Vorschau einer Markdown-Datei (<strong>Open Preview to the
+Side</strong>) Mermaid-Blöcke als Diagramm. Ohne Installation geht es im
+Browser unter <a href="https://mermaid.live">https://mermaid.live</a>; GitHub stellt Mermaid in
+Markdown-Dateien ohnehin dar.</li>
+<li><strong>PlantUML</strong> im Browser: Auf <a href="https://www.plantuml.com/plantuml/uml/">https://www.plantuml.com/plantuml/uml/</a>
+fügen Sie den Text in das Feld ein und klicken auf <strong>Submit</strong>. Wer
+lieber in VS Code bleibt, installiert die Erweiterung <em>PlantUML</em> (von
+jebbs) und stellt in den Einstellungen <code>plantuml.render</code> auf
+<code>PlantUMLServer</code>; sonst verlangt sie eine lokale Java-Installation.</li>
+</ul>
+<p>Beide Wege im Browser schicken Ihr Diagramm an einen fremden Server. Für
+den Terminplaner ist das unbedenklich; für Modelle aus einem echten
+Projekt wäre vorher zu klären, ob Sie das dürfen.</p>
+</li>
+<li>
+<p>Legen Sie Papier und Bleistift bereit.</p>
+</li>
+</ol>
+<p>In <code>ue06/mmustermann/</code> liegt nun <code>vergleich.md</code>, in welche Sie Ihre
+Beobachtungen aus allen Aufgaben eintragen. Die Fotos und die Diagramme
+kommen in den Aufgaben hinzu.</p>
+<p>Eine Ebene darüber liegt
+<a href="https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen/blob/main/ue06/fall.md"><code>ue06/fall.md</code></a>
+mit den vier Beschreibungen, nach denen Sie modellieren. Sie stehen
+gleichlautend auch in diesem Blatt, und zwar bei der jeweiligen Aufgabe. Der
+Agent liest sie aus der Datei: Er wird im Wurzelverzeichnis Ihres Klons
+gestartet, von dort aus lautet der Pfad <code>ue06/fall.md</code>. Fehlt die Datei bei
+Ihnen, ist Ihr Fork nicht auf dem neuen Stand (Schritt 1).</p>
+<aside class="info"><p class="info-kopf">Hinweis</p>
+<p><strong>Fotos ohne Standort.</strong> Viele Smartphones speichern im Foto, wo es
+aufgenommen wurde, und das Übungsrepository ist öffentlich. Schalten Sie
+die Standortangabe der Kamera vorher ab, oder legen Sie statt des Fotos
+ein Bildschirmfoto davon ab; darin steht kein Standort.</p>
+</aside>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfrage</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-64" id="rk-64-1" value="Frage" checked><label for="rk-64-1">Frage</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-64" id="rk-64-2" value="Musterantwort"><label for="rk-64-2">Musterantwort</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Ihr Klassendiagramm in Mermaid zeigt GitHub als Bild, Ihr Use-Case-Diagramm
+in PlantUML dagegen nur als Text. Woran liegt das?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Ihr Klassendiagramm in Mermaid zeigt GitHub als Bild, Ihr Use-Case-Diagramm
+in PlantUML dagegen nur als Text. Woran liegt das?</div>GitHub erkennt in Markdown-Dateien Codeblöcke der Sprache <code>mermaid</code> und
+zeichnet sie beim Anzeigen selbst. Eine Datei <code>.puml</code> ist für GitHub
+dagegen gewöhnlicher Text; zum Bild wird sie erst durch ein
+PlantUML-Programm, welches lokal läuft (mit Java) oder auf einem Server.
+Am Modell ändert das nichts: In beiden Fällen ist der Text die Quelle,
+das Bild nur eine Darstellung davon.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-1--use-case-diagramm-der-agent-zeichnet-nach-einer-beschreibung">Aufgabe 1 — Use-Case-Diagramm: Der Agent zeichnet nach einer Beschreibung</h2>
+<p class="angabe">Papier und Rechner, 20 Minuten</p>
+<p>Aus Übung 3 kennen Sie die Stakeholder und den Systemkontext des
+Terminplaners. Nun geht es um seine Funktionalität aus der Sicht derer, die
+ihn benutzen, d.h. um seine Use-Cases.</p>
+<blockquote>
+<p><strong>Beschreibung 1 — Was der Terminplaner leistet.</strong> Lehrende bieten im
+Terminplaner Sprechstunden an. Eine Sprechstunde legen sie mit Datum,
+Beginn, Ende und Ort an; der Terminplaner teilt sie dabei in Zeitfenster
+zu 15 Minuten. Studierende buchen ein freies Zeitfenster und können ihre
+Buchung wieder stornieren. Ist eine Sprechstunde ausgebucht, können sie
+sich beim Buchen auf eine Warteliste setzen lassen. Lehrende können eine
+Sprechstunde absagen; der Terminplaner benachrichtigt dann alle, die ein
+Zeitfenster gebucht haben. Storniert jemand eine Buchung, benachrichtigt
+er die Lehrperson. Wer bucht, storniert, anlegt oder absagt, meldet sich
+zuvor mit dem Hochschulkonto an; ob die Anmeldung gilt, prüft der
+Anmeldedienst des Rechenzentrums. Sekretariate legen Sprechstunden für
+die Lehrenden an, welche sie betreuen. Jede Buchung lässt sich als
+iCal-Datei herunterladen.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>Von Hand, 10 Minuten.</strong> Zeichnen Sie das Use-Case-Diagramm des
+Terminplaners: Systemgrenze, Akteure, Use-Cases und ihre Beziehungen.
+Prüfen Sie für jede Beziehung zwischen Use-Cases, ob sie immer gilt oder
+nur unter einer Bedingung. Wo Sie ein «extend» zeichnen, nennen Sie den
+Erweiterungspunkt.</p>
+</li>
+<li>
+<p><strong>Fotografieren.</strong> Legen Sie das Foto als
+<code>ue06/mmustermann/hand-usecase.jpg</code> ab (<code>.png</code> geht ebenso).</p>
+</li>
+<li>
+<p><strong>Den Agenten zeichnen lassen.</strong> Starten Sie opencode im
+Wurzelverzeichnis Ihres Klons und schicken Sie:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Lies Beschreibung 1 in ue06/fall.md und erstelle daraus ein UML-Use-Case-Diagramm in PlantUML. Speichere es als ue06/mmustermann/usecase.puml (mein Benutzername ist mmustermann).</code></pre>
+</li>
+<li>
+<p><strong>Darstellen.</strong> Lassen Sie sich <code>usecase.puml</code> als Bild zeigen (siehe
+Aufgabe 0, Schritt 4). Meldet PlantUML einen Fehler, geben Sie die
+Meldung dem Agenten zurück.</p>
+</li>
+<li>
+<p><strong>Vergleichen.</strong> Legen Sie Ihr Foto neben das Bild und halten Sie in
+<code>vergleich.md</code> unter „Aufgabe 1“ fest, was Ihnen auffällt. Achten Sie
+vor allem auf:</p>
+<ul>
+<li><strong>Erfundenes und Fehlendes.</strong> Stehen im Diagramm des Agenten
+Use-Cases oder Akteure, von denen Beschreibung 1 nichts sagt? Fehlt
+etwas, was Sie gezeichnet haben?</li>
+<li><strong>Use-Case oder Schritt?</strong> Ist jeder Use-Case etwas, was ein Akteur
+mit einem Ergebnis abschließt, oder nur ein Schritt darin
+(„Zeitfenster auswählen“)?</li>
+<li><strong>«include» und «extend».</strong> Hat der Agent beide so gewählt wie Sie,
+und zeigen die Pfeile in die richtige Richtung? Steht ein
+Erweiterungspunkt im erweiterten Use-Case?</li>
+<li><strong>Der Anmeldedienst.</strong> Ist er ein Akteur, ein Use-Case oder fehlt er?</li>
+</ul>
+</li>
+<li>
+<p><strong>Eine Korrektur selbst vornehmen.</strong> Suchen Sie die Stelle im Diagramm
+des Agenten, die Ihnen am wenigsten gefällt, und ändern Sie sie selbst
+im Text von <code>usecase.puml</code>, nicht über den Agenten. Die Syntax lässt
+sich am Text des Agenten ablesen; Einzelheiten stehen unter
+<a href="https://plantuml.com/de/use-case-diagram">https://plantuml.com/de/use-case-diagram</a>. Notieren Sie in
+<code>vergleich.md</code>, was Sie geändert haben und warum.</p>
+</li>
+<li>
+<p><strong>Festhalten.</strong> Legen Sie einen Commit an; übertragen wird er erst in
+Aufgabe 5.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-72" id="rk-72-1" value="Terminal" checked><label for="rk-72-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-72" id="rk-72-2" value="Visual Studio Code"><label for="rk-72-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue06/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Use-Case-Diagramm für mmustermann anlegen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben Ihren Dateien klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+</li>
+</ol>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-65" id="rk-65-1" value="Fragen" checked><label for="rk-65-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-65" id="rk-65-2" value="Musterantworten"><label for="rk-65-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Angenommen, ein Agent ergänzt den Use-Case „Profil bearbeiten“, von dem
+die Beschreibung nichts sagt. Ein Terminplaner braucht so etwas
+vermutlich. Warum gehört er trotzdem nicht ins Diagramm?</li>
+<li>Warum ist „Auf Warteliste setzen“ ein «extend» und „Benachrichtigen“
+ein «include»? Woher kommt jeweils der Pfeil?</li>
+<li>Ist „Anmelden“ ein Use-Case des Terminplaners?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Angenommen, ein Agent ergänzt den Use-Case „Profil bearbeiten“, von dem
+die Beschreibung nichts sagt. Ein Terminplaner braucht so etwas
+vermutlich. Warum gehört er trotzdem nicht ins Diagramm?</div>Das Diagramm sagt aus, was der Terminplaner leisten soll, und dient
+später als Grundlage der Spezifikation und damit der Abnahme. Was der
+Agent ergänzt, ist eine Annahme, keine Anforderung: Niemand hat sie
+geäußert, und niemand hat sie bestätigt. Solche Lücken gehören als Frage
+an den Fachbereich, nicht stillschweigend ins Modell. Sprachmodelle
+ergänzen gern, was bei Systemen dieser Art üblich ist; gerade das ist an
+einem Ergebnis schwer zu erkennen, wenn man die Beschreibung nicht kennt.</li><li><div class="frage-wdh">Warum ist „Auf Warteliste setzen“ ein «extend» und „Benachrichtigen“
+ein «include»? Woher kommt jeweils der Pfeil?</div>„Auf Warteliste setzen“ kommt nur unter einer Bedingung vor, d.h. wenn
+die Sprechstunde ausgebucht ist. „Zeitfenster buchen“ ist auch ohne ihn
+vollständig. Das ist ein «extend»: Der Pfeil geht vom erweiternden
+Use-Case („Auf Warteliste setzen“) zum erweiterten („Zeitfenster
+buchen“), welcher den Erweiterungspunkt (z.B. „ausgebucht“) nennt.
+„Benachrichtigen“ gehört dagegen immer zu „Sprechstunde absagen“ und
+zu „Buchung stornieren“ und wird von beiden genutzt: Beim Absagen geht
+die Nachricht an alle, die ein Zeitfenster gebucht haben, beim
+Stornieren an die Lehrperson. Das ist ein «include»: Der Pfeil geht vom
+einbindenden Use-Case zum eingebundenen. Wer wegen der verschiedenen
+Empfänger zwei Use-Cases modelliert („Teilnehmende benachrichtigen“ und
+„Lehrperson benachrichtigen“), bindet jeden ebenfalls per «include»
+ein.</li><li><div class="frage-wdh">Ist „Anmelden“ ein Use-Case des Terminplaners?</div>Mit der Anmeldung schließt niemand etwas ab, was er vom Terminplaner
+will; wer sich anmeldet, will buchen, stornieren oder anlegen. Sie ist
+deshalb eher eine Vorbedingung dieser Use-Cases und steht als solche in
+ihrer Spezifikation (Abschnitt „Vorbedingung“ der Schablone aus
+Vorlesung 3). Ein «include» „Anmelden“ an jedem Use-Case ist ebenfalls
+verbreitet, macht das Diagramm aber voll, ohne mehr zu sagen. Der
+Anmeldedienst ist dagegen ein Akteur: ein System außerhalb des
+Terminplaners, mit welchem dieser zusammenarbeitet.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-2--aktivitätsdiagramm-der-agent-ändert-ein-modell">Aufgabe 2 — Aktivitätsdiagramm: Der Agent ändert ein Modell</h2>
+<p class="angabe">Papier und Rechner, 20 Minuten</p>
+<p>Ein Use-Case-Diagramm nennt nur, welche Use-Cases es gibt. Wie ein
+Use-Case abläuft, zeigt ein Aktivitätsdiagramm. Hier geht es um
+„Zeitfenster buchen“ aus Aufgabe 1.</p>
+<blockquote>
+<p><strong>Beschreibung 2 — Ein Zeitfenster buchen.</strong> Die Studentin wählt eine
+Sprechstunde aus. Ist sie noch nicht angemeldet, meldet sie sich zuerst
+mit ihrem Hochschulkonto an. Der Terminplaner zeigt ihr die freien
+Zeitfenster der Sprechstunde; sie wählt eines aus und trägt ihr Anliegen
+ein. Der Terminplaner prüft, ob das Zeitfenster noch frei ist, denn
+andere buchen zur selben Zeit. Ist es inzwischen vergeben, zeigt er ihr
+erneut die freien Zeitfenster. Ist es frei, trägt er die Buchung ein.
+Danach geschieht dreierlei zugleich: Der Terminplaner schickt der
+Studentin eine Bestätigung mit iCal-Datei, benachrichtigt die Lehrperson
+und vermerkt das Zeitfenster als gebucht. Sind alle drei erledigt, ist
+die Buchung abgeschlossen.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>Von Hand, 10 Minuten.</strong> Zeichnen Sie das Aktivitätsdiagramm mit zwei
+Bahnen (Partitionen), „Studentin“ und „Terminplaner“. Jede Aktion steht
+in der Bahn dessen, der sie ausführt. Achten Sie auf Start- und
+Endknoten, auf Verzweigung und Zusammenführung sowie auf Gabelung und
+Vereinigung.</p>
+</li>
+<li>
+<p><strong>Fotografieren.</strong> Legen Sie das Foto als
+<code>ue06/mmustermann/hand-aktivitaet.jpg</code> ab.</p>
+</li>
+<li>
+<p><strong>Den Agenten zeichnen lassen.</strong> Beginnen Sie in opencode mit <code>/new</code> eine
+neue Sitzung, denn aus Aufgabe 1 kennt der Agent die Warteliste noch,
+und Beschreibung 2 nennt sie mit Absicht nicht. Schicken Sie:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Lies Beschreibung 2 in ue06/fall.md und erstelle daraus ein UML-Aktivitätsdiagramm in PlantUML, mit den Bahnen „Studentin“ und „Terminplaner“. Speichere es als ue06/mmustermann/aktivitaet.puml (mein Benutzername ist mmustermann).</code></pre>
+</li>
+<li>
+<p><strong>Darstellen und vergleichen.</strong> Lassen Sie sich das Diagramm zeigen und
+vergleichen Sie es mit Ihrem Foto. Verbessern Sie, was nicht stimmt,
+ob selbst im Text oder über den Agenten. Halten Sie in <code>vergleich.md</code>
+unter „Aufgabe 2“ fest, was Sie gefunden haben. Prüfen Sie vor allem:
+Wird jede Verzweigung wieder zusammengeführt? Führt der Rückweg „ist
+inzwischen vergeben“ an die richtige Stelle? Ist „zugleich“ als
+Gabelung mit Vereinigung gezeichnet?</p>
+</li>
+<li>
+<p><strong>Den Stand festhalten.</strong> Legen Sie einen Commit an, ehe Sie das Modell
+ändern lassen; so lässt sich die Änderung danach genau ablesen.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-73" id="rk-73-1" value="Terminal" checked><label for="rk-73-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-73" id="rk-73-2" value="Visual Studio Code"><label for="rk-73-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue06/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Aktivitätsdiagramm für mmustermann anlegen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben Ihren Dateien klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+</li>
+<li>
+<p><strong>Eine Änderung beauftragen.</strong> Beschreibung 2 schweigt dazu, was
+geschieht, wenn gar kein Zeitfenster mehr frei ist. Aufgabe 1 hat die
+Antwort, d.h. die Warteliste. Schicken Sie:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Ergänze ue06/mmustermann/aktivitaet.puml: Ist beim Anzeigen kein Zeitfenster mehr frei, bietet der Terminplaner der Studentin die Warteliste an. Nimmt sie an, setzt er sie auf die Warteliste, und der Ablauf endet. Ändere sonst nichts am Diagramm.</code></pre>
+</li>
+<li>
+<p><strong>Die Änderung lesen.</strong> Sehen Sie nach, was der Agent geändert hat:</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-74" id="rk-74-1" value="Terminal" checked><label for="rk-74-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-74" id="rk-74-2" value="Visual Studio Code"><label for="rk-74-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git diff</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf <code>aktivitaet.puml</code> klicken; links steht der festgehaltene Stand, rechts der neue.</p></div></div></div>
+<p>Hat der Agent nur ergänzt, was der Auftrag verlangt, oder auch an
+anderen Stellen etwas umgestellt? Ist die neue Verzweigung korrekt in
+den Ablauf eingefügt, und endet der Weg über die Warteliste in einem
+Endknoten? Notieren Sie es in <code>vergleich.md</code>.</p>
+</li>
+<li>
+<p><strong>Festhalten.</strong></p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-75" id="rk-75-1" value="Terminal" checked><label for="rk-75-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-75" id="rk-75-2" value="Visual Studio Code"><label for="rk-75-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue06/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Warteliste im Aktivitätsdiagramm für mmustermann ergänzen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben Ihren Dateien klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+</li>
+</ol>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-66" id="rk-66-1" value="Fragen" checked><label for="rk-66-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-66" id="rk-66-2" value="Musterantworten"><label for="rk-66-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>An welchen Stellen braucht Ihr Diagramm einen Zusammenführungsknoten, und
+was bedeutete es, ihn wegzulassen?</li>
+<li>Beschreibung 2 sagt nicht, was geschieht, wenn kein Zeitfenster mehr frei
+ist. Warum beginnen Sie vor Schritt 3 eine neue Sitzung, statt dem
+Agenten zu lassen, was er aus Aufgabe 1 weiß?</li>
+<li>Was zeigt Ihnen <code>git diff</code> nach Schritt 6, was zwei Bilder des Diagramms
+nicht zeigen?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">An welchen Stellen braucht Ihr Diagramm einen Zusammenführungsknoten, und
+was bedeutete es, ihn wegzulassen?</div>Nach der Verzweigung „angemeldet?“, wo der Weg über die Anmeldung und
+der direkte Weg wieder zusammenkommen, und vor „freie Zeitfenster
+anzeigen“, wo der Rückweg „ist inzwischen vergeben“ einmündet. Hat eine
+Aktion mehrere eingehende Kanten, beginnt sie in der UML erst, wenn an
+allen ein Token anliegt. Ohne Zusammenführungsknoten wartete die Aktion
+also auf einen Weg, welcher nie kommt, und der Ablauf bliebe stehen.</li><li><div class="frage-wdh">Beschreibung 2 sagt nicht, was geschieht, wenn kein Zeitfenster mehr frei
+ist. Warum beginnen Sie vor Schritt 3 eine neue Sitzung, statt dem
+Agenten zu lassen, was er aus Aufgabe 1 weiß?</div>Weil die Lücke sonst nicht auffiele. Aus Aufgabe 1 steht die Warteliste
+noch im Kontext; der Agent nähme sie womöglich von selbst in den Ablauf
+auf, obwohl Beschreibung 2 sie nicht nennt. Was im Kontext steht, prägt
+die Antwort, ob es zur Aufgabe gehört oder nicht. Ohne diesen Vorrat
+übergeht der Agent eine Lücke oder füllt sie mit etwas, was plausibel
+klingt (e.g., einer Fehlermeldung). Richtig wäre, sie zu benennen und
+nachzufragen; das lässt sich ihm auch auftragen („Wo die Beschreibung
+etwas offenlässt, frage nach, statt es zu ergänzen“).</li><li><div class="frage-wdh">Was zeigt Ihnen <code>git diff</code> nach Schritt 6, was zwei Bilder des Diagramms
+nicht zeigen?</div>Zeile für Zeile, was hinzugekommen und was entfallen ist, und damit auch,
+ob der Agent mehr geändert hat als verlangt. Auf zwei Bildern lässt sich
+das nur durch genaues Hinsehen finden, und eine kleine Umstellung fällt
+leicht durch. Weil das Diagramm Text ist, lässt sich jede Änderung daran
+wie Code in einem Pull Request prüfen und kommentieren.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-3--klassendiagramm-der-agent-folgt-ihren-regeln">Aufgabe 3 — Klassendiagramm: Der Agent folgt Ihren Regeln</h2>
+<p class="angabe">Papier und Rechner, 25 Minuten</p>
+<p>Die Vorlesung 3 hat das Datenmodell (Baustein D1) mit seinen Spielregeln
+eingeführt, die Vorlesung 4 das Klassendiagramm, mit dem es sich
+aufschreiben lässt. Dort stand auch, was generierte Entwürfe gern falsch
+machen. Hier sehen Sie es selbst.</p>
+<blockquote>
+<p><strong>Beschreibung 3 — Die Daten des Terminplaners.</strong> Jede Person im
+Terminplaner hat ein Hochschulkonto mit Kennung und Namen. Lehrende
+führen zusätzlich einen Titel, Studierende einen Studiengang. Eine
+Lehrperson bietet beliebig viele Sprechstunden an; jede Sprechstunde
+gehört zu genau einer Lehrperson. Eine Sprechstunde hat ein Datum, einen
+Beginn, ein Ende und einen Ort und besteht aus mindestens einem
+Zeitfenster. Ein Zeitfenster gehört zu genau einer Sprechstunde und wird
+mit ihr gelöscht. Für jedes Zeitfenster gibt es höchstens eine Buchung.
+Eine Buchung nennt die Studentin oder den Studenten, welche gebucht haben,
+den Zeitpunkt der Buchung und das Anliegen. Ein Sekretariat hat eine
+Bezeichnung und einen Raum und betreut mehrere Lehrende; jede Lehrperson
+wird von höchstens einem Sekretariat betreut.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>Von Hand, 12 Minuten.</strong> Zeichnen Sie das Klassendiagramm als
+Datenmodell: Klassen mit Attributen und fachlichen Datentypen,
+Assoziationen mit Multiplizitäten an beiden Enden, wo es passt
+Generalisierung und Komposition. Operationen gehören nicht in ein
+Datenmodell.</p>
+</li>
+<li>
+<p><strong>Fotografieren.</strong> Legen Sie das Foto als
+<code>ue06/mmustermann/hand-klassen.jpg</code> ab.</p>
+</li>
+<li>
+<p><strong>Ohne Regeln generieren lassen.</strong> Beginnen Sie in opencode mit <code>/new</code>
+eine neue Sitzung und schicken Sie:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Lies Beschreibung 3 in ue06/fall.md und erstelle daraus ein UML-Klassendiagramm in Mermaid. Speichere es als Mermaid-Block in ue06/mmustermann/klassen.md (mein Benutzername ist mmustermann).</code></pre>
+</li>
+<li>
+<p><strong>Prüfen.</strong> Öffnen Sie die Vorschau von <code>klassen.md</code> und prüfen Sie
+das Diagramm des Agenten an Ihrem Foto und an den Spielregeln für
+Datenmodelle. Zählen Sie in <code>vergleich.md</code> unter „Aufgabe 3“, wie oft
+es dagegen verstößt:</p>
+<ul>
+<li>künstliche Schlüssel wie <code>id</code>, welche die Beschreibung nicht nennt,</li>
+<li>technische Typen wie <code>string</code>, <code>int</code> oder <code>date</code> statt fachlicher
+Datentypen wie <code>Kennung</code>, <code>Uhrzeit</code> oder <code>Raum</code>,</li>
+<li>Attribute, Klassen oder Operationen, von denen die Beschreibung nichts
+sagt,</li>
+<li>Multiplizitäten, die fehlen oder vom Text abweichen,</li>
+<li>eine einfache Assoziation, wo die Beschreibung ein Ganzes und seine
+Teile nennt, die mit ihm gelöscht werden.</li>
+</ul>
+</li>
+<li>
+<p><strong>Die Regeln aufschreiben.</strong> In <code>vergleich.md</code> steht unter „Aufgabe 3“
+ein eigener Abschnitt mit der Überschrift <code>### Meine Regeln für Datenmodelle</code>. Schreiben Sie dort, als Liste, die Regeln, nach denen
+der Agent hätte arbeiten sollen, so knapp und eindeutig, dass er sie
+befolgen kann. Gute Regeln nennen, was er tun soll, nicht nur, was er
+lassen soll. In den Abschnitt gehören allein die Regeln, Ihre
+Beobachtungen stehen darüber: In Schritt 6 schicken Sie den Agenten
+genau zu dieser Überschrift, und was dort steht, nimmt er als Anweisung.</p>
+</li>
+<li>
+<p><strong>Mit Regeln generieren lassen.</strong> Beginnen Sie mit <code>/new</code> eine neue
+Sitzung, damit der Agent den ersten Versuch nicht kennt, und schicken
+Sie denselben Auftrag mit Ihren Regeln und einer neuen Datei:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Lies Beschreibung 3 in ue06/fall.md und erstelle daraus ein UML-Klassendiagramm in Mermaid. Halte dich dabei an die Regeln im Abschnitt „Meine Regeln für Datenmodelle“ in ue06/mmustermann/vergleich.md. Speichere es als Mermaid-Block in ue06/mmustermann/klassen-regeln.md (mein Benutzername ist mmustermann).</code></pre>
+</li>
+<li>
+<p><strong>Vergleichen.</strong> Zählen Sie die Verstöße erneut. Was haben die Regeln
+behoben, was nicht? Wo der Agent eine Regel nicht befolgt hat: Ist die
+Regel unklar, oder hat er sie übergangen? Halten Sie es in
+<code>vergleich.md</code> fest.</p>
+</li>
+<li>
+<p><strong>Festhalten.</strong></p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-76" id="rk-76-1" value="Terminal" checked><label for="rk-76-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-76" id="rk-76-2" value="Visual Studio Code"><label for="rk-76-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue06/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Klassendiagramm für mmustermann anlegen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben Ihren Dateien klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+</li>
+</ol>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-67" id="rk-67-1" value="Fragen" checked><label for="rk-67-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-67" id="rk-67-2" value="Musterantworten"><label for="rk-67-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Die Datenbank des Terminplaners wird später vermutlich einen Schlüssel
+<code>id</code> haben. Warum gehört er trotzdem nicht ins Datenmodell?</li>
+<li>Zwischen Sprechstunde und Zeitfenster: Assoziation, Aggregation oder
+Komposition? Woran in der Beschreibung machen Sie es fest?</li>
+<li>Ihre Regeln brauchen Sie bei jedem Datenmodell wieder, in jedem Projekt.
+Wo stehen sie besser als im Prompt?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Die Datenbank des Terminplaners wird später vermutlich einen Schlüssel
+<code>id</code> haben. Warum gehört er trotzdem nicht ins Datenmodell?</div>Das Datenmodell beschreibt die Daten aus fachlicher Sicht, d.h. das WAS.
+Ob und wie die Datenbank einen künstlichen Schlüssel vergibt, entscheidet
+die Systemkonstruktion, d.h. das WIE. Fachlich wird eine Person schon
+durch ihre Kennung bestimmt. Ein <code>id</code> im Datenmodell nähme eine
+Entscheidung der Konstruktion vorweg und sähe aus, als hätte der
+Fachbereich sie verlangt.</li><li><div class="frage-wdh">Zwischen Sprechstunde und Zeitfenster: Assoziation, Aggregation oder
+Komposition? Woran in der Beschreibung machen Sie es fest?</div>Komposition: Ein Zeitfenster gehört zu genau einer Sprechstunde und wird
+mit ihr gelöscht, d.h. es existiert nicht ohne sie. Am Ganzen steht die
+gefüllte Raute, mit der Multiplizität 1; am Teil steht <code>1..*</code>, denn eine
+Sprechstunde besteht aus mindestens einem Zeitfenster. Eine Aggregation
+sagte nur, dass die Teile zum Ganzen gehören, nicht aber, dass sie mit
+ihm enden.</li><li><div class="frage-wdh">Ihre Regeln brauchen Sie bei jedem Datenmodell wieder, in jedem Projekt.
+Wo stehen sie besser als im Prompt?</div>In einem Skill wie dem aus Übung 5: Er gilt in jedem Projekt und kommt in
+den Kontext, sobald eine Aufgabe nach einem Datenmodell verlangt. Gelten
+die Regeln nur in einem Repository, gehören sie in dessen <code>AGENTS.md</code>.
+Im Prompt müssten sie bei jedem Auftrag neu stehen, und vergessen ist
+schnell eine.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-4--zustandsdiagramm-der-agent-prüft-ihr-modell">Aufgabe 4 — Zustandsdiagramm: Der Agent prüft Ihr Modell</h2>
+<p class="angabe">Papier und Rechner, 20 Minuten</p>
+<p>Diesmal tauschen Sie die Rollen: Sie schreiben das Diagramm selbst, und der
+Agent prüft es, ohne etwas zu ändern.</p>
+<blockquote>
+<p><strong>Beschreibung 4 — Die Zustände eines Zeitfensters.</strong> Ein Zeitfenster ist
+nach dem Anlegen frei. Bucht jemand, ist es gebucht; wird die Buchung
+storniert, ist es wieder frei. Stornieren lässt sich nur bis zwei Stunden
+vor Beginn. Lehrende können ein freies Zeitfenster sperren und wieder
+freigeben. Solange ein Zeitfenster angeboten wird, d.h. frei, gebucht
+oder gesperrt ist, kann die Lehrperson die ganze Sprechstunde absagen;
+das Zeitfenster ist dann abgesagt. Ist der Beginn erreicht, gilt ein
+gebuchtes Zeitfenster als wahrgenommen, ein freies oder gesperrtes
+verfällt. Abgesagte, wahrgenommene und verfallene Zeitfenster ändern sich
+nicht mehr.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>Von Hand, 8 Minuten.</strong> Zeichnen Sie das Zustandsdiagramm eines
+Zeitfensters. Fassen Sie zusammen, was zusammengehört, und schreiben Sie
+an jeden Übergang sein Ereignis und, wo nötig, eine Bedingung in eckigen
+Klammern.</p>
+</li>
+<li>
+<p><strong>Fotografieren.</strong> Legen Sie das Foto als
+<code>ue06/mmustermann/hand-zustand.jpg</code> ab.</p>
+</li>
+<li>
+<p><strong>Selbst in Mermaid schreiben.</strong> Übertragen Sie Ihre Zeichnung selbst,
+ohne Agenten, in die Datei <code>ue06/mmustermann/zustand.md</code>. Als Vorlage
+dient das Zustandsdiagramm einer Tür; es enthält alle Elemente der
+Syntax, welche Sie für das Zeitfenster brauchen:</p>
+<pre class="shiki thm" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-string)">```mermaid</span></span>
+<span class="line"><span style="color:var(--code-token-string)">stateDiagram-v2</span></span>
+<span class="line"><span style="color:var(--code-token-string)">    [*] --> benutzbar</span></span>
+<span class="line"><span style="color:var(--code-token-string)">    state benutzbar {</span></span>
+<span class="line"><span style="color:var(--code-token-string)">        [*] --> geschlossen</span></span>
+<span class="line"><span style="color:var(--code-token-string)">        geschlossen --> offen : öffnen</span></span>
+<span class="line"><span style="color:var(--code-token-string)">        offen --> geschlossen : schließen</span></span>
+<span class="line"><span style="color:var(--code-token-string)">        geschlossen --> verriegelt : abschließen [Schlüssel passt]</span></span>
+<span class="line"><span style="color:var(--code-token-string)">        verriegelt --> geschlossen : aufschließen</span></span>
+<span class="line"><span style="color:var(--code-token-string)">    }</span></span>
+<span class="line"><span style="color:var(--code-token-string)">    benutzbar --> defekt : Schloss bricht</span></span>
+<span class="line"><span style="color:var(--code-token-string)">    defekt --> [*]</span></span>
+<span class="line"><span style="color:var(--code-token-string)">```</span></span></code></pre>
+<p><code>[*]</code> ist Start- bzw. Endknoten, <code>state … { … }</code> ein zusammengesetzter
+Zustand mit Unterzuständen, und was nach dem Doppelpunkt steht, ist die
+Beschriftung des Übergangs. Ein Übergang vom zusammengesetzten Zustand
+gilt aus jedem seiner Unterzustände. Prüfen Sie in der Vorschau, ob Ihr
+Diagramm so aussieht wie Ihre Zeichnung.</p>
+</li>
+<li>
+<p><strong>Prüfen lassen, im Modus Plan.</strong> Beginnen Sie in opencode mit <code>/new</code>
+eine neue Sitzung und schalten Sie mit <code>Umschalt + Tab</code> in den Modus
+<strong>Plan</strong>; dort ändert der Agent keine Dateien. Schicken Sie:</p>
+<pre class="terminal agent"><code><span class="prompt">› </span>Prüfe das Zustandsdiagramm in ue06/mmustermann/zustand.md gegen Beschreibung 4 in ue06/fall.md und gegen die Notation der UML. Ändere nichts. Nenne jede Abweichung einzeln, jeweils mit der Stelle in der Beschreibung oder der Regel der Notation, gegen die sie verstößt. Was du für richtig hältst, brauchst du nicht zu nennen.</code></pre>
+</li>
+<li>
+<p><strong>Urteilen.</strong> Gehen Sie die Abweichungen einzeln durch und entscheiden
+Sie selbst: berechtigt oder nicht? Tragen Sie in <code>vergleich.md</code> unter
+„Aufgabe 4“ jede ein, mit Ihrem Urteil und einem Satz Begründung.
+Berechtigte beheben Sie selbst in <code>zustand.md</code>. Zeichnung und Foto
+bleiben, wie sie sind.</p>
+</li>
+<li>
+<p><strong>Festhalten.</strong></p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-77" id="rk-77-1" value="Terminal" checked><label for="rk-77-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-77" id="rk-77-2" value="Visual Studio Code"><label for="rk-77-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue06/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Zustandsdiagramm für mmustermann anlegen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben Ihren Dateien klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+</li>
+</ol>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-68" id="rk-68-1" value="Fragen" checked><label for="rk-68-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-68" id="rk-68-2" value="Musterantworten"><label for="rk-68-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Was gewinnen Sie durch den Oberzustand „angeboten“?</li>
+<li>Der Agent meldet Ihnen eine Abweichung. Wie prüfen Sie, ob er recht hat?</li>
+<li>Aufgabe 2 und Aufgabe 4 handeln beide vom Buchen. Was zeigt das
+Zustandsdiagramm, was das Aktivitätsdiagramm nicht zeigt?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Was gewinnen Sie durch den Oberzustand „angeboten“?</div>Das Absagen gilt aus drei Zuständen, d.h. frei, gebucht und gesperrt.
+Ohne Oberzustand bräuchte es drei gleiche Übergänge nach „abgesagt“;
+mit ihm genügt einer, welcher vom Oberzustand ausgeht und damit aus
+jedem Unterzustand gilt. Das Diagramm wird übersichtlicher, und es sagt
+genau, was die Beschreibung sagt: „solange ein Zeitfenster angeboten
+wird“. Kommt später ein vierter Unterzustand hinzu, gilt der Übergang
+auch für ihn.</li><li><div class="frage-wdh">Der Agent meldet Ihnen eine Abweichung. Wie prüfen Sie, ob er recht hat?</div>Sie schlagen nach, worauf er sich beruft: den Satz in Beschreibung 4
+oder die Regel der UML. Steht dort, was er behauptet, hat er recht.
+Bemängelt er z.B., am Übergang „stornieren“ fehle eine Bedingung, finden
+Sie in Beschreibung 4 „Stornieren lässt sich nur bis zwei Stunden vor
+Beginn“ — der Einwand ist berechtigt.
+Steht dort etwas anderes oder gar nichts dazu, irrt er. Deshalb verlangt
+der Auftrag zu jeder Abweichung die Stelle, auf die sie sich stützt. Am
+Ton der Antwort lässt sich das nicht ablesen, denn ein Sprachmodell
+formuliert einen falschen Einwand ebenso überzeugt wie einen richtigen.</li><li><div class="frage-wdh">Aufgabe 2 und Aufgabe 4 handeln beide vom Buchen. Was zeigt das
+Zustandsdiagramm, was das Aktivitätsdiagramm nicht zeigt?</div>Das Zustandsdiagramm zeigt ein Objekt, das Zeitfenster, über seine ganze
+Lebensdauer: in welchen Zuständen es sein kann und welches Ereignis es
+von einem in den anderen bringt, gleich in welchem Ablauf. Das
+Aktivitätsdiagramm zeigt einen Ablauf, das Buchen, als Folge von
+Aktionen verschiedener Beteiligter. Im Aktivitätsdiagramm ist „gebucht“
+nur das Ergebnis einer Aktion; Sperren, Absagen und Verfallen kommen dort
+nicht vor.</li></ul></div></div>
+</aside>
+<h2 id="vor-der-nächsten-vorlesung--ein-system-vier-sichten">Vor der nächsten Vorlesung — Ein System, vier Sichten</h2>
+<p class="angabe">Auf Ihrem Rechner, 10 Minuten</p>
+<p>Ihre vier Diagramme zeigen dasselbe System aus vier Sichten: wer es wofür
+nutzt, wie ein Ablauf darin verläuft, welche Daten es hält und welche
+Zustände ein Zeitfenster durchläuft. Sie liegen aber in vier Dateien,
+welche nichts voneinander wissen. Füllen Sie in <code>vergleich.md</code> den
+Abschnitt „Ein System, vier Sichten“ aus; er gehört zur Einreichung:</p>
+<ol>
+<li><strong>Was kommt mehrfach vor?</strong> Tragen Sie in die Tabelle ein, welche
+Elemente in mehr als einem Diagramm vorkommen, etwa das Zeitfenster
+oder die Lehrperson, und unter welchem Namen und in welcher Form
+(Akteur, Klasse, Objektknoten …) jeweils.</li>
+<li><strong>Passt es zusammen?</strong> Notieren Sie, wo die Diagramme einander
+widersprechen oder nicht zueinander passen, z.B. ein Use-Case, dessen
+Ablauf im Aktivitätsdiagramm anders heißt, oder ein Zustand, für den es
+im Klassendiagramm keinen Ort gibt.</li>
+<li><strong>Eine Umbenennung.</strong> Der Fachbereich möchte statt „Zeitfenster“ künftig
+„Termin“ sagen. Zählen Sie, an wie vielen Stellen in wie vielen Dateien
+Sie das ändern müssten.</li>
+</ol>
+<p>In der nächsten Vorlesung lernen Sie ein Modellierungswerkzeug kennen. Dort
+steht jedes Element einmal im Modell, und die Diagramme sind Ansichten
+darauf. Ihre Antworten auf die drei Fragen zeigen, wozu das gut ist und was
+es kostet. Installieren müssen Sie vorher nichts.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-78" id="rk-78-1" value="Terminal" checked><label for="rk-78-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-78" id="rk-78-2" value="Visual Studio Code"><label for="rk-78-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue06/mmustermann</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Vergleich der Diagramme für mmustermann ergänzen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf das <strong>+</strong> neben <code>vergleich.md</code> klicken, die Nachricht eintragen und <strong>Commit</strong> wählen.</p></div></div></div>
+<h2 id="aufgabe-5--einreichen">Aufgabe 5 — Einreichen</h2>
+<p class="angabe">Rechner und Browser, 5 Minuten</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p>Für diese Übung gibt es 2 Bonuspunkte. Diese erhält nur, wer bis zur
+Frist im Moodle-Kurs selbst einen Pull Request mit Inhalten gestellt hat.</p>
+</aside>
+<git-szene orte="original fork lokal" titel="Aufgabe 5: die Ergebnisse einreichen">
+<script type="text/plain">
+original init main 1d1adde abf1145 d2f7a90 4e8b6a3 9c3e5f0 b72e1c4
+fork von original
+lokal clone fork
+lokal switch -c ue06-mmustermann
+lokal commit 5c0a7e1
+lokal commit a83f2d9
+lokal commit 0e9b4c6
+lokal commit 7d21f8a
+lokal commit c4e6b03
+lokal commit 2f8d5a7
+= Vor dem Einreichen: Auf dem Branch `ue06-mmustermann` liegen lokal sechs Commits: einer je Diagramm, einer für die Warteliste und einer für den Vergleich.
+> $ git status
+> $ git push -u origin ue06-mmustermann
+lokal push
+> Browser: Compare & pull request
+pr open ue06-mmustermann
+</script>
+<h3 id="1-nachsehen-ob-alles-festgehalten-ist">1. Nachsehen, ob alles festgehalten ist</h3>
+<p>Am Bild ändert sich nichts, denn <code>git status</code> zeigt nur, was sich seit dem
+letzten Commit geändert hat. Steht dort noch <code>vergleich.md</code>, haben Sie die
+Notizen nach dem letzten Commit ergänzt; legen Sie dafür einen weiteren
+Commit an.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-79" id="rk-79-1" value="Terminal" checked><label for="rk-79-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-79" id="rk-79-2" value="Visual Studio Code"><label for="rk-79-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git status</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>die Ansicht <strong>Source Control</strong> öffnen. Unter <strong>Changes</strong> steht nichts mehr, oder nur Dateien aus <code>ue06/mmustermann/</code>.</p></div></div></div>
+<p>Steht dort etwas anderes (e.g., <code>ue06/fall.md</code> oder eine Datei aus
+<code>_vorlage</code>), haben Sie eine Datei verändert, welche Sie nicht ändern
+sollten.</p>
+<h3 id="2-branch-übertragen">2. Branch übertragen</h3>
+<p>Der Push legt den Branch im Fork an und überträgt dabei alle Commits.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-80" id="rk-80-1" value="Terminal" checked><label for="rk-80-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-80" id="rk-80-2" value="Visual Studio Code"><label for="rk-80-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git push -u origin ue06-mmustermann</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in <strong>Source Control</strong> auf <strong>Publish Branch</strong> klicken.</p></div></div></div>
+<h3 id="3-pull-request-stellen">3. Pull Request stellen</h3>
+<p>Mit dem Pull Request bitten Sie darum, den Branch in <code>main</code> des
+Originalrepositorys zu übernehmen.</p>
+<ol>
+<li>Öffnen Sie Ihren Fork im Browser und klicken Sie auf <strong>Compare &amp; pull
+request</strong>.</li>
+<li>Prüfen Sie die Richtung: links das Originalrepository mit <code>main</code> (base),
+rechts Ihr Fork mit <code>ue06-mmustermann</code> (compare).</li>
+<li>Geben Sie als Titel <code>Übung 6: Ergebnisse von mmustermann</code> an und klicken
+Sie auf <strong>Create pull request</strong>.</li>
+<li>Öffnen Sie im Pull Request den Reiter <strong>Files changed</strong>: Die beiden
+Mermaid-Diagramme erscheinen dort als Bild, die PlantUML-Dateien als
+Text.</li>
+</ol>
+</git-szene>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfrage</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-69" id="rk-69-1" value="Frage" checked><label for="rk-69-1">Frage</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-69" id="rk-69-2" value="Musterantwort"><label for="rk-69-2">Musterantwort</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Im Pull Request kommentiert jemand eine einzelne Zeile in
+<code>aktivitaet.puml</code>. Was wäre daran bei einem Foto oder einer Bilddatei
+anders?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Im Pull Request kommentiert jemand eine einzelne Zeile in
+<code>aktivitaet.puml</code>. Was wäre daran bei einem Foto oder einer Bilddatei
+anders?</div>Ein Bild lässt sich nur als Ganzes kommentieren, und eine neue Fassung
+zeigt GitHub nur als anderes Bild. Am Text dagegen hängt der Kommentar
+an genau dem Element, um welches es geht, und die nächste Fassung zeigt
+Zeile für Zeile, ob die Anmerkung umgesetzt wurde. So werden auch Modelle
+im Team geprüft, wie Code.</li></ul></div></div>
+</aside>
+<h2 id="zu-hause-vertiefen">Zu Hause vertiefen</h2>
+<p class="angabe">Zu Hause, nach Belieben</p>
+<ul>
+<li><strong>Weitere Aufgaben von Hand.</strong> Diese Aufgaben stammen aus den Übungen der
+vergangenen Semester. Zeichnen Sie sie auf Papier; wer mag, lässt danach
+einen Agenten dieselbe Aufgabe lösen und vergleicht wie oben.
+<ul>
+<li><em>Aktivitätsdiagramm.</em> Der Kunde betritt zunächst den Onlineshop, um
+danach Artikel in einen Warenkorb zu legen. Klickt er auf „Kaufen“,
+fragt das System ihn, ob er ein registrierter Kunde sei. Ist dies der
+Fall, kann er sich direkt einloggen, ansonsten muss er sich zunächst
+registrieren. Ist der Kunde eingeloggt, kann er die Artikel bezahlen.
+Danach werden zeitgleich drei Mitteilungen versandt: eine
+Bestellbestätigung an den Kunden, ein Hinweis an das Lager und ein
+Hinweis an die Inkasso-Abteilung. Nach dem Versand der Mitteilungen ist
+der Prozess beendet. Passt zu Aufgabe 2.</li>
+<li><em>Klassendiagramm.</em> Ein Onlineshop beinhaltet Artikel, die von Kunden
+bestellt werden können. Ein Kunde besitzt eine Kundennummer, einen
+Vornamen, einen Nachnamen und ein oder zwei Anschriften (jeweils
+bestehend aus Straße, PLZ und Ort). Aus Sicherheitsgründen kann ein
+Kunde höchstens 10 Artikel bestellen. Die Artikel besitzen eine
+Artikelnummer und einen Preis (bestehend aus Betrag und Währung). Sie
+werden von Redakteuren angelegt; ein Redakteur kann beliebig viele
+Artikel anlegen. Einzelne Redakteure besitzen zudem ein Löschrecht und
+können beliebig viele Artikel auch wieder löschen. Daher gibt es die
+Rollen „Redakteur“ und „Senior Redakteur“. Alle Redakteure besitzen
+eine Personalnummer. Passt zu Aufgabe 3.</li>
+<li><em>Zustandsdiagramm.</em> Modellieren Sie die Zustände einer Ampel aus dem
+Straßenverkehr, einschließlich der Störung, bei welcher sie gelb
+blinkt. Passt zu Aufgabe 4.</li>
+</ul>
+</li>
+<li><strong>Die Notationen nachlesen.</strong> Was PlantUML kann, steht unter
+<a href="https://plantuml.com/de/">https://plantuml.com/de/</a>, je Diagrammart auf einer eigenen Seite; was
+Mermaid kann, unter <a href="https://mermaid.js.org/intro/">https://mermaid.js.org/intro/</a>. Achten Sie darauf,
+was jeweils fehlt: Das Use-Case-Diagramm gibt es in Mermaid erst ab
+Version 12 und nur als Beta, und seine Flussdiagramme sind keine
+Aktivitätsdiagramme der UML.</li>
+<li><strong>Ein Skill für Datenmodelle.</strong> Machen Sie aus Ihren Regeln in Aufgabe 3
+einen Skill, wie Sie ihn in Übung 5 für das Corporate Design geschrieben
+haben, und erproben Sie ihn an der Aufgabe zum Onlineshop. Passt zu
+Aufgabe 3.</li>
+</ul>
+<h2 id="zum-weiterlesen">Zum Weiterlesen</h2>
+<ul>
+<li>Rupp, C. &amp; Queins, S. 2012. <em>UML 2 glasklar: Praxiswissen für die
+UML-Modellierung</em>, Carl Hanser Verlag. Zu dieser Übung
+gehören die Kapitel zum Use-Case-Diagramm (S. 241–262), zum
+Aktivitätsdiagramm (S. 263–327), zum Klassendiagramm (S. 107–169) und
+zum Zustandsdiagramm (S. 329–400).</li>
+<li>Siedersleben, J. (Hrsg.) 2003. <em>Softwaretechnik – Praxiswissen für
+Softwareingenieure</em>, 2. Auflage, Carl Hanser Verlag. Die Spielregeln für
+das Datenmodell, auf welche Aufgabe 3 zurückgreift, stehen beim Baustein
+D1.</li>
+</ul>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

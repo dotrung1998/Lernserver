@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V90 — KI-Agenten und Coding Agents — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Foliennotizen</div>
+    <h1>V90 — KI-Agenten und Coding Agents</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="./">Zu den Folien</a> · <a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<h2 id="folie-1"><a href="./#/1">Folie 1</a> — V90 — KI-Agenten und Coding Agents</h2>
+<p>Der Exkurs klärt, was hinter Werkzeugen wie opencode steckt, mit denen Sie seit<br>
+Ü04 arbeiten: vom Sprachmodell über den Chatbot zum KI-Agenten und<br>
+schließlich zum Coding Agent, der in Ihrem Repository Dateien liest,<br>
+schreibt und Befehle ausführt.</p>
+<p>Der Mittelteil zeigt Agenten live. Welche Demo gezeigt wird, entscheidet<br>
+sich in der Vorlesung; im Foliensatz stehen alle drei.</p>
+
+<h2 id="folie-2"><a href="./#/2">Folie 2</a> — Ein Exkurs</h2>
+<p>Der Foliensatz ist ein Exkurs innerhalb der Vorlesung Softwaretechnik. Er<br>
+liefert einen ersten Einstieg und einen groben Überblick: vom Sprachmodell<br>
+über den Chatbot zum KI-Agenten und schließlich zum Coding Agent und zur<br>
+Arbeit mit ihm.</p>
+<p>Einige Dinge verdienen durchaus eine tiefere Behandlung. Sehr detailliert<br>
+auf Coding Agents und Agentic Coding einzugehen, würde aber den Rahmen<br>
+sprengen. Die Themenfelder, die der Foliensatz anspricht, haben jedes für<br>
+sich den Umfang, um in einer eigenen Vorlesung oder Veranstaltung<br>
+behandelt zu werden. Weil wir hier in der Softwaretechnik sind, werden sie<br>
+nur sehr grob eingeführt und betrachtet.</p>
+
+<h2 id="folie-4"><a href="./#/4">Folie 4</a> — Darstellungskonventionen</h2>
+<p>Dies ist eine Foliennotiz — so sehen die Detailinformationen aus, auf die der Hinweis am Folienfuß verweist.</p>
+<p>Nicht jede Folie hat eine. Wo eine steht, enthält sie, was auf der Folie keinen Platz hat: Erläuterungen, Belege und Zahlen, Begriffserklärungen und Hinweise zur Einordnung.</p>
+<p>Die Notizen ersetzen weder die Vorlesung noch die Literatur. Sie sollen helfen, den Gedankengang einer Folie bei der Nachbereitung nachzuvollziehen.</p>
+
+<h2 id="folie-5"><a href="./#/5">Folie 5</a> — Was steckt hinter ChatGPT &amp; Co.?</h2>
+<p>Hinter ChatGPT &amp; Co. steckt ein Large Language Model, kurz LLM, auf Deutsch<br>
+ein großes Sprachmodell. Die drei Wörter beschreiben, was es ist.</p>
+<p><strong>Large:</strong> Ein Modell besteht aus Milliarden von Zahlen, den Parametern.<br>
+Beim Training werden sie so lange verstellt, bis das Modell gut vorhersagt.<br>
+Trainiert wird auf Billionen Tokens — mehr Text, als ein Mensch in tausend<br>
+Leben lesen könnte, darunter sehr viel Quelltext.</p>
+<p><strong>Language:</strong> Ein Modell sieht keine Buchstaben und keine ganzen Wörter,<br>
+sondern Tokens. Häufige Wörter sind ein einziges Token, seltene werden in<br>
+Teile zerlegt. Wie genau ein Wort zerlegt wird, hängt vom Modell ab; die<br>
+Zerlegung von „Anforderungsanalyse“ auf der Folie stammt vom Tokenizer von<br>
+GPT-4o (o200k_base).</p>
+<p><strong>Model:</strong> Im Kern macht das Modell etwas erstaunlich Einfaches. Für jedes<br>
+Token, das es kennt, berechnet es eine Wahrscheinlichkeit, dass es als<br>
+Nächstes kommt. Mathematisch ist das eine bedingte Wahrscheinlichkeit:<br>
+P(nächstes Token | Text davor), gelesen „Wahrscheinlichkeit des nächsten<br>
+Tokens, gegeben den Text davor“. Dann wird ein Token ausgewählt, angehängt,<br>
+und das Ganze beginnt von vorn — Token für Token.</p>
+<p>Rechts steht ein Beispiel. Der Satz ist bereits in Tokens zerlegt, darunter<br>
+stehen die wahrscheinlichsten Fortsetzungen. Die Zahlen sind ausgedacht und<br>
+dienen nur der Veranschaulichung. Sie ergeben zusammen nicht 100 %, weil der<br>
+Rest sich auf alle anderen Tokens verteilt. Weil das Modell nicht immer das<br>
+wahrscheinlichste Token nimmt, sondern zieht, kann derselbe Prompt zu<br>
+unterschiedlichen Antworten führen.</p>
+<p>Im Beispiel ist der Einfachheit halber jedes Wort ein Token. Ein echter<br>
+Tokenizer zerlegt feiner; der von GPT-4o (o200k_base) macht aus den 8<br>
+Wörtern des Satzes 10 Tokens: „Nach“, „ der“, „ Vor“, „les“, „ung“,<br>
+„ gehe“, „ ich“, „ noch“, „ schnell“, „ zum“. Das Leerzeichen gehört meist<br>
+zum folgenden Token. Auch die Kandidaten sind nicht immer ein Token:<br>
+„ Training“, „ Arzt“ und „ Mond“ sind je eines, „ Super|markt“ sind zwei,<br>
+„ B|ä|cker“ drei. Vorhergesagt wird also zunächst nur „ B“; „Bäcker“<br>
+entsteht erst in drei Schritten. Andere Modelle zerlegen anders.</p>
+<p>Unten stehen zwei Reihen. Die Modelle sind das Gehirn, die Apps das Fenster,<br>
+in dem Sie mit ihnen reden. ChatGPT ist die App, das Modell darin heißt zum<br>
+Beispiel GPT-6.1. Copilot von Microsoft ist ebenfalls eine App, darin<br>
+arbeiten vor allem GPT-Modelle. Le Chat ist die App von Mistral, einem<br>
+Anbieter aus Frankreich. Claude und Gemini heißen als App und als Modell<br>
+gleich.</p>
+<p>Die Namen hinter einem Modell, etwa Sol und Terra bei GPT-6.1, sind<br>
+Varianten: größer und klüger oder kleiner und schneller. Llama (von Meta),<br>
+Mistral und DeepSeek gibt es auch zum Herunterladen, sie laufen dann auf dem<br>
+eigenen Rechner.</p>
+<p>Die Unterscheidung von Modell und App kehrt bei den Coding Agents wieder: In<br>
+opencode wählen Sie das Modell selbst, die App drumherum bleibt dieselbe.</p>
+
+<h2 id="folie-6"><a href="./#/6">Folie 6</a></h2>
+<p>Der erste Teil klärt, was einen KI-Agenten von einem Chatbot wie ChatGPT<br>
+unterscheidet, und führt die Begriffe ein, die für den Rest des Exkurses<br>
+gebraucht werden: Modell, Harness, Werkzeuge und die Schleife, in der ein<br>
+Agent arbeitet.</p>
+
+<h2 id="folie-7"><a href="./#/7">Folie 7</a> — Die große Veränderung: Vom Code zur Sprache</h2>
+<p>Die großen Sprachmodelle haben grundlegend verändert, wie Menschen digitale<br>
+Systeme steuern. Früher konnte das nur, wer programmieren konnte. Heute<br>
+reicht natürliche Sprache, das LLM übernimmt die Rolle des Dolmetschers.</p>
+<p>Die Folie zeigt drei Beispiele nacheinander, die Punkte unten zeigen,<br>
+welches gerade zu sehen ist.</p>
+<p><strong>Daten abfragen:</strong> Hinter dem Knopf „Und wenn es komplizierter wird?“<br>
+stecken 25 Zeilen TypeScript, die Primzahlen aus einem Zahlenstrom sammeln.<br>
+Einem Agenten genügen dafür zwei Sätze. Genau diese Aufgabe hat in der Demo<br>
+„The Counting Agents“ der Primzahl-Agent.</p>
+<p><strong>Skizze → 3D-Modell:</strong> Früher brauchte man ein 3D-Programm wie Blender oder<br>
+Code wie den auf der Folie. Er ist in OpenSCAD geschrieben und beschreibt<br>
+einen Quader mit einem Zylinder obendrauf — von einer Lok ist das noch weit<br>
+entfernt. Heute reichen ein Foto der Skizze und ein Satz dazu, heraus kommt<br>
+eine Datei für den 3D-Drucker. Die Sprache ist dabei nicht mehr nur Text,<br>
+das Modell versteht auch Bilder.</p>
+<p><strong>Notizen → Quiz-App:</strong> Früher brauchte man HTML und JavaScript, und der<br>
+Code auf der Folie ergibt gerade einmal einen einzigen Antwortknopf. Heute<br>
+fotografiert man seine Notizen ab, schreibt einen Satz dazu, und fertig ist<br>
+ein Quiz im Browser.</p>
+<p>Für die Softwaretechnik heißt das nicht, dass Programmieren überflüssig<br>
+wird. Es verschiebt sich, was die Arbeit ausmacht: Wer einen Agenten<br>
+beauftragt, muss sagen können, was entstehen soll — das ist der Kern der<br>
+Systemspezifikation aus V03.</p>
+
+<h2 id="folie-8"><a href="./#/8">Folie 8</a> — Kurze Umfrage</h2>
+<p>Die vier Stufen beschreiben, wie weit man mit KI-Werkzeugen gehen kann.</p>
+<p>Ein Chatbot beantwortet Fragen in seinem Fenster. Ein Coding Agent wie<br>
+opencode ist auf das Programmieren zugeschnitten: Er arbeitet im<br>
+Repository, liest Dateien, schreibt sie und führt Befehle aus. Daneben gibt<br>
+es allgemeine Agenten, die für Aufgaben jenseits des Programmierens gedacht<br>
+sind: Browser-Agenten klicken sich selbstständig durch Webseiten,<br>
+Recherche-Agenten suchen und lesen viele Quellen und fassen sie zusammen,<br>
+andere arbeiten im Postfach oder im Kalender. Aufgebaut sind beide Arten<br>
+gleich — ein Modell mit Werkzeugen in einer Schleife —, sie unterscheiden<br>
+sich in den Werkzeugen, die sie bekommen. Auf der obersten Stufe steht,<br>
+wer selbst ein Programm schreibt, das ein Modell über seine<br>
+Programmierschnittstelle (API) aufruft — vom kleinen Skript bis zum<br>
+eigenen Agenten mit Werkzeugen.</p>
+<p>Die Vorlesung geht dieselbe Treppe hinauf: vom Chatbot zum KI-Agenten,<br>
+dann Agenten bei der Arbeit, dann Coding Agents im Detail. Wie ein Agent<br>
+aufgebaut ist und wie seine Schleife als Programm aussieht, zeigen „Aufbau<br>
+eines KI-Agenten“ und „Die Agentenschleife als Programm“ — genug, um die<br>
+oberste Stufe selbst zu erreichen.</p>
+
+<h2 id="folie-9"><a href="./#/9">Folie 9</a> — Ihre Erfahrung aus Ü04</h2>
+<p>Die Frage knüpft an Ü04 an: Dort haben Sie opencode eingerichtet und im<br>
+eigenen Repository zum ersten Mal mit einem Coding Agent gearbeitet. Am<br>
+Ende der Vorlesung steht dieselbe Frage noch einmal, und der<br>
+„Vorher-nachher-Vergleich“ stellt beide Antwortrunden nebeneinander.</p>
+<p>Naheliegende Antworten aus Ü04: opencode liest die Dateien im Repository<br>
+selbst, statt dass man sie hineinkopiert. Es schreibt Dateien und führt<br>
+Befehle aus. Es fragt nach, bevor es etwas tut, das man ihm nicht erlaubt<br>
+hat. Und es arbeitet mehrere Schritte hintereinander, bis die Aufgabe<br>
+erledigt ist. Die Folie „Was ChatGPT kann — und wo es aufhört“ stellt dem<br>
+die Gegenseite gegenüber.</p>
+
+<h2 id="folie-10"><a href="./#/10">Folie 10</a> — Was ChatGPT kann — und wo es aufhört</h2>
+<p>Links steht, wofür die meisten ChatGPT nutzen: Texte schreiben, Fragen<br>
+beantworten lassen, Code schreiben, Ideen entwickeln. Allen vier ist<br>
+gemeinsam, dass ChatGPT eine Antwort schreibt. Abgeben, abschicken, in das<br>
+eigene Projekt einbauen — das machen Sie danach selbst. Auch beim Code: Sie<br>
+kopieren ihn in Ihren Editor, starten das Programm und sehen, ob es läuft.</p>
+<p>Rechts steht, warum das so ist. ChatGPT arbeitet in seinem eigenen<br>
+Fenster, Frage für Frage, und Sie sind die Brücke zur echten Welt. Die<br>
+vier Grenzen sind zugleich das, was ein Agent wie opencode anders macht:<br>
+Er liest und schreibt Dateien im Repository, arbeitet mehrere Schritte<br>
+hintereinander, nutzt Werkzeuge und sieht, ob ein Befehl geklappt hat.</p>
+<p>Der Einwand liegt nahe, dass ChatGPT doch Dateien erzeugen, im Web suchen<br>
+oder Code ausführen kann. Das stimmt, und genau das meint der Hinweis<br>
+unten: Die Anbieter bauen laufend Werkzeuge ein, die Chatbots wachsen in<br>
+Richtung Agent.</p>
+<p>Der Unterschied liegt also nicht im Wissen, sondern darin, wer den<br>
+nächsten Schritt macht und wie weit die Hände reichen.</p>
+
+<h2 id="folie-11"><a href="./#/11">Folie 11</a> — Der Alltag mit Chatbots: Copy &amp; Paste</h2>
+<p>Kaum ein Referat oder eine Ausarbeitung entsteht heute ganz ohne ChatGPT.<br>
+Meist läuft es so: Sie kopieren einen Absatz in den Chat, holen die Antwort<br>
+zurück ins Dokument und machen mit dem nächsten Absatz weiter. In vier<br>
+Schritten läuft ein Absatz einmal durch, im fünften ist der nächste dran.<br>
+Die Zeile unten sagt, was gerade passiert.</p>
+<p>Sie markieren Absatz 3 im Referat, kopieren ihn und fügen ihn in den<br>
+Chat ein. Die Informationen zwischen Dokument und Chat tragen dabei Sie hin<br>
+und her.</p>
+<p>Hinter ChatGPT steckt ein Modell, das Sprachmodell von vorhin.<br>
+ChatGPT selbst ist nur die App drumherum: Sie nimmt Ihre Eingabe und<br>
+schickt sie an das Modell, bei jedem Absatz aufs Neue. Diese App ist schon<br>
+ein kleiner Rahmen um das Modell, ein Agent bekommt später einen deutlich<br>
+größeren.</p>
+<p>Das Modell schreibt eine kürzere Fassung, und die App zeigt sie im<br>
+Chat an. Ob sie wirklich unter 1000 Zeichen liegt, müssen Sie selbst<br>
+nachzählen.</p>
+<p>Sie kopieren die Antwort zurück ins Referat. Absatz 3 ist jetzt neu<br>
+und färbt sich grün.</p>
+<p>Mit dem nächsten Absatz geht alles von vorn los: Im Chat steht<br>
+dieselbe Bitte, diesmal mit Absatz 4. Das Modell kennt nur, was Sie ihm<br>
+geben: den einen Absatz, nicht das ganze Referat, nicht die<br>
+Aufgabenstellung, nicht Ihre Quellen. Genau hier setzen Agenten an, denn sie<br>
+holen sich selbst, was sie brauchen.</p>
+<p>Beim Programmieren ist es dasselbe: Wer Code zwischen Chat und Editor hin-<br>
+und herkopiert, gibt dem Modell nur den Ausschnitt, den er für wichtig hält<br>
+— nicht das ganze Projekt, nicht die Fehlermeldung beim nächsten Start.</p>
+
+<h2 id="folie-12"><a href="./#/12">Folie 12</a> — Der Unterschied</h2>
+<p>Die Analogie fasst den Unterschied zusammen: Ein Chatbot ist ein passiver<br>
+Berater, ein Agent ein aktiver Macher. Beide wissen viel, aber nur der<br>
+Experte im Büro legt selbst Hand an.</p>
+<p>Daraus folgt auch, was sich an der Verantwortung ändert: Was der Experte am<br>
+Telefon sagt, setzen Sie um und sehen es dabei. Was der Experte im Büro tut,<br>
+sehen Sie erst, wenn Sie nachschauen.</p>
+
+<h2 id="folie-13"><a href="./#/13">Folie 13</a> — Wie arbeitet ein KI-Agent?</h2>
+<p>Ein Chatbot gibt eine Antwort. Ein Agent arbeitet iterativ: Er dreht Runde<br>
+um Runde, bis die Aufgabe erledigt ist.</p>
+<p>Aufs Referat übertragen heißt das: den Auftrag lesen (Verstehen), überlegen,<br>
+was zu tun ist (Planen), die Datei lesen und schreiben (Handeln), das<br>
+Ergebnis ansehen und entscheiden, ob es fertig ist oder noch eine Runde<br>
+braucht (Prüfen).</p>
+<p>Bei einem Coding Agent ist das Prüfen oft ganz handfest: Er startet die<br>
+Tests oder das Programm und liest die Ausgabe. Schlägt etwas fehl, ist das<br>
+der Anlass für die nächste Runde.</p>
+
+<h2 id="folie-14"><a href="./#/14">Folie 14</a> — Ein Agent bei der Arbeit</h2>
+<p>Es geht um dasselbe Referat wie beim Copy &amp; Paste, diesmal erledigt die<br>
+Arbeit ein Agent. In zehn Schritten läuft ein Auftrag einmal durch. Die<br>
+Zeile unten sagt, was gerade passiert, und im Harness leuchtet auf, was<br>
+dafür gebraucht wird.</p>
+<p>Das Modell kennen Sie schon. Neu ist der grüne Kasten in der Mitte, das<br>
+Harness: alles, was um das Modell herum gebaut ist. Was genau darin steckt,<br>
+sortiert die Folie „Aufbau eines KI-Agenten“. Die Schleife im Harness ist<br>
+der Kreislauf von der Folie davor, sie zählt die Runden mit.</p>
+<p>Sie geben den Auftrag, ein einziges Mal.</p>
+<p>Das Harness packt alles zusammen und schickt es ans Modell: Ihren<br>
+Auftrag, seine Anweisungen (Rolle und Aufgabe) und die Liste der Werkzeuge,<br>
+die es gibt. Die Schleife steht auf Runde 1.</p>
+<p>Das ist der wichtigste Moment: Das Modell kann nichts anfassen. Es<br>
+schreibt nur auf, welches Werkzeug es braucht, hier „Datei lesen“. Dieser<br>
+Wunsch kommt in den Verlauf. In der Fachsprache heißt das Tool Call.</p>
+<p>Das Harness prüft an den Leitplanken, ob der Agent das darf. Lesen<br>
+ist erlaubt, also führt es das Werkzeug aus und liest das Referat. Das ist<br>
+ein anderes Prüfen als im Kreislauf: Die Leitplanken prüfen vorher, ob ein<br>
+Werkzeug erlaubt ist. Im Kreislauf prüft das Modell hinterher, ob das<br>
+Ergebnis passt.</p>
+<p>Das Ergebnis geht zurück ans Modell, und alles andere geht noch<br>
+einmal mit: Anweisungen, Werkzeuge und der ganze bisherige Verlauf. Das<br>
+Modell selbst merkt sich nichts, es bekommt jedes Mal alles neu. Deshalb<br>
+leuchten die Anweisungen wieder auf. Das ist Runde 2.</p>
+<p>Jetzt kennt das Modell den Text und schreibt Absatz 3 kürzer,<br>
+wieder als Wunsch an ein Werkzeug.</p>
+<p>Auch Schreiben ist laut den Leitplanken erlaubt. Absatz 3 im Referat<br>
+wird gekürzt und färbt sich grün.</p>
+<p>In Runde 3 geht die Rückmeldung ans Modell: gespeichert, und der<br>
+Absatz hat jetzt 870 Zeichen. Wieder geht alles andere mit.</p>
+<p>Das Modell prüft das Ergebnis am Auftrag: unter 1000 Zeichen, das<br>
+Ziel ist erreicht. Es braucht kein Werkzeug mehr und meldet, dass es fertig<br>
+ist. Daran erkennt das Harness, dass die Schleife zu Ende ist. Das geht<br>
+nur, weil der Auftrag sagt, woran man „fertig“ erkennt. Hätte er nur<br>
+„mach den Absatz besser“ gelautet, müsste das Modell raten, wann es gut<br>
+genug ist.</p>
+<p>Das Ergebnis geht an Sie. Beim Copy &amp; Paste waren Sie die Brücke<br>
+zwischen Chat und Dokument, jetzt ist es das Harness.</p>
+
+<h2 id="folie-15"><a href="./#/15">Folie 15</a> — Vom Absatz zum ganzen Referat</h2>
+<p>Einen Absatz kürzen ist für einen Agenten eine kleine Aufgabe: drei<br>
+Runden, dann ist er fertig. Agenten können aber deutlich mehr. Hier bekommt<br>
+er einen größeren Auftrag zum selben Referat: Fakten prüfen, Zahlen<br>
+aktualisieren, Quellen ergänzen. Jedes Kästchen ist eine Runde, also eine<br>
+Anfrage ans Modell, und seine Farbe zeigt, welches Werkzeug sich das Modell<br>
+darin wünscht. Die Zahlen sind ausgedacht, liegen für so einen Auftrag aber<br>
+in einer realistischen Größenordnung.</p>
+<p>Der Auftrag verlangt außerdem zwei Berichte: vorher, was der Agent ändern<br>
+will, und am Ende, was er geändert hat. An diesen beiden Stellen sind Sie<br>
+gefragt.</p>
+<p>Verstehen: Der Agent liest Ihr Referat und die Aufgabenstellung.<br>
+Ohne diese beiden Runden wüsste er nicht, was überhaupt zu prüfen ist.</p>
+<p>Recherchieren: Für jede Zahl im Referat sucht er im Web und liest<br>
+die Seiten, die er findet. Das sind die meisten Runden. Hier zeigt sich<br>
+auch der Verlauf: Bei so vielen gelesenen Seiten wird er lang, und das<br>
+Harness fasst ihn bei Bedarf zusammen.</p>
+<p>Bevor der Agent etwas am Referat ändert, hält die Schleife an und<br>
+legt Ihnen seinen Plan vor: Vier Zahlen sind seiner Meinung nach veraltet.<br>
+Sie wissen, dass eine davon stimmt, und streichen sie. So ein Halt ist eine<br>
+Leitplanke: Ändern darf der Agent erst, wenn Sie zugestimmt haben. Je früher<br>
+Sie eingreifen, desto weniger muss hinterher zurückgenommen werden.</p>
+<p>Korrigieren: Der Agent ersetzt nur die Zahlen, die Sie freigegeben<br>
+haben, die gestrichene bleibt, wie sie ist. Jede Korrektur ist ein Paar aus<br>
+Absatz lesen und Absatz schreiben, genau wie auf der Folie „Ein Agent bei<br>
+der Arbeit“.</p>
+<p>Quellen ergänzen: Zu jeder Zahl kommt ein Beleg, am Ende ein<br>
+Quellenverzeichnis.</p>
+<p>Kontrolle: Mit einem kleinen Programm testet er, ob alle Links noch<br>
+funktionieren, und liest das Referat ein letztes Mal. Das ist das Prüfen<br>
+aus dem Kreislauf. Erst dann meldet das Modell, dass es fertig ist, und<br>
+schreibt den Bericht, den Sie verlangt haben.</p>
+<p>Am Ende prüfen Sie: Was hat der Agent geändert, und stimmt das? Der<br>
+Bericht macht das leichter, weil Sie nicht das ganze Referat neu lesen<br>
+müssen, sondern gezielt nachsehen können, was sich geändert hat. Geprüft<br>
+werden muss trotzdem, denn die Verantwortung für das Referat bleibt bei<br>
+Ihnen.</p>
+<p>Die beiden eingerahmten Runden kennen Sie vom Absatz kürzen auf der<br>
+Folie „Ein Agent bei der Arbeit“: erst lesen, dann schreiben. Der große<br>
+Auftrag besteht aus demselben Ablauf, nur viel öfter.<br>
+Wann Sie prüfen, legen Sie mit dem Auftrag fest: vorher den Plan, am Ende<br>
+den Bericht, oder beides. Coding Agents kennen dafür eigene Modi — einen,<br>
+in dem der Agent nur plant, und einen, in dem er baut.</p>
+
+<h2 id="folie-16"><a href="./#/16">Folie 16</a> — Aufbau eines KI-Agenten</h2>
+<p>Ein KI-Agent besteht aus zwei Teilen. Das Modell, also das Sprachmodell wie<br>
+GPT oder Claude, ist das Gehirn: Es denkt, plant und entscheidet.</p>
+<p>Das Harness ist alles drumherum. Das englische Wort bedeutet Geschirr, wie<br>
+beim Pferd: Das Pferd hat die Kraft, das Geschirr macht sie nutzbar. Das<br>
+Harness hat zwei Seiten, links die Werkzeuge, rechts die Steuerung.</p>
+<p>Die Werkzeuge sind die Hände und Augen des Agenten: Dateien lesen und<br>
+schreiben, Programme starten, im Web suchen. Das sind nur Beispiele. Ein<br>
+Agent kann auch E-Mails schreiben, Termine eintragen oder in einer<br>
+Datenbank nachsehen. Welche Werkzeuge er hat, legt fest, wer das Harness<br>
+baut.</p>
+<p>Die Steuerung ist das, was das Harness selbst leistet. Alle vier Bausteine<br>
+haben bei „Ein Agent bei der Arbeit“ schon aufgeleuchtet. Die Schleife<br>
+zählt die Runden, ob drei oder dreißig. Sie ruft das Modell immer wieder<br>
+auf, führt aus, was es sich wünscht, und gibt ihm das Ergebnis zurück, bis<br>
+die Aufgabe fertig ist.</p>
+<p>Die Anweisungen beschreiben Rolle und Aufgabe des Agenten, in den Demos<br>
+steht das in einer Textdatei. Bei Coding Agents ist das unter anderem die<br>
+Datei <code>AGENTS.md</code> im Repository.</p>
+<p>Der Verlauf enthält den Auftrag, die Antworten des Modells und die<br>
+Ergebnisse der Werkzeuge, und wenn er zu lang wird, eine Zusammenfassung<br>
+davon. Ist die Sitzung beendet, ist auch der Verlauf weg.</p>
+<p>Die Leitplanken legen fest, was der Agent ohne Nachfrage darf und was<br>
+nicht. Entscheiden tut immer das Modell, das Harness führt aus.</p>
+<p>Ein mittelmäßiges Modell mit gutem Harness schlägt oft ein besseres<br>
+Modell mit schlechtem Harness. Das Modell ist wichtig, aber erst das Harness<br>
+macht daraus einen Agenten, der etwas erledigt.</p>
+<p>Das erklärt auch den Hinweis „Die Grenze verschwimmt“ auf der Folie zu den<br>
+Grenzen von ChatGPT: Die Anbieter bauen ihren Chatbots Stück für Stück ein<br>
+größeres Harness.</p>
+<p>opencode, das Sie in Ü04 eingerichtet haben, ist ein solches Harness. Das<br>
+Modell darin wählen Sie selbst — etwa über GitHub Copilot oder ein<br>
+vorhandenes Abo.</p>
+
+<h2 id="folie-17"><a href="./#/17">Folie 17</a> — Warum Agenten gerade so gefragt sind</h2>
+<p>Die drei Karten geben einen Ausblick auf die Arbeitswelt, in der Sie<br>
+arbeiten werden.</p>
+<ul>
+<li><strong>Von Assistenz zu Autonomie:</strong> Das ist der Wandel, der gerade passiert.<br>
+KI hilft nicht mehr nur beim Schreiben, sondern erledigt ganze Abläufe.</li>
+<li><strong>Selbstkorrektur:</strong> Fehler sind nicht das Ende. Ein Agent prüft sein<br>
+Ergebnis und bessert in der nächsten Runde nach, wie im Agent-Kreislauf.<br>
+Das gelingt aber nur, wenn er ein Kriterium hat, an dem er prüfen kann.</li>
+<li><strong>Skalierbarkeit:</strong> Ein Unternehmen kann viele Agenten gleichzeitig<br>
+einsetzen, etwa in Marktforschung, Kundenservice oder Buchhaltung — und<br>
+in der Softwareentwicklung.</li>
+</ul>
+
+<h2 id="folie-18"><a href="./#/18">Folie 18</a></h2>
+<p>Im zweiten Teil arbeiten Agenten live. Gezeigt wird eine der Demos, manchmal<br>
+auch zwei. Der Quellcode aller drei Demos liegt öffentlich im Repository<br>
+<a href="http://github.com/carstenlucke/schnupper">github.com/carstenlucke/schnupper</a>.</p>
+
+<h2 id="folie-19"><a href="./#/19">Folie 19</a> — Woher die Demos stammen</h2>
+<p>Die Demos dieses Abschnitts stammen aus der Schnuppervorlesung „Vom Chatbot<br>
+zum KI-Agenten“, die sich an Schülerinnen und Schüler richtet. Ihre Folien<br>
+stehen auf GitHub Pages unter <a href="http://carstenlucke.github.io/schnupper">carstenlucke.github.io/schnupper</a>, der<br>
+Quellcode aller drei Demos im Repository <a href="http://github.com/carstenlucke/schnupper">github.com/carstenlucke/schnupper</a>.</p>
+<p>Die Demos laufen auf dem eigenen Rechner. Was dafür installiert sein muss<br>
+und wie man jede Demo startet, steht in der README des Repositorys.</p>
+
+<h2 id="folie-20"><a href="./#/20">Folie 20</a> — Welche Demo schauen wir uns an?</h2>
+<p>Die drei Demos sind unabhängige Abzweige von dieser Übersicht; was sie<br>
+gemeinsam zeigen, fasst der Rückblick danach zusammen. Im PDF folgen die<br>
+drei Demos einfach nacheinander.</p>
+<p>Alle drei Demos laufen auf dem eigenen Rechner und lassen sich nachbauen.<br>
+Wie man sie startet, steht in der README des Repositorys.</p>
+
+<h2 id="folie-21"><a href="./#/21">Folie 21</a> — Fünf Agenten, ein Produktlaunch</h2>
+<p>Die fünf Agenten arbeiten wie Abteilungen in einem Unternehmen: Jeder hat<br>
+eine eigene Rolle und liefert seinen Teil zum Produktlaunch, von der<br>
+Zielgruppe über Werbetexte und Posts bis zum Preis.</p>
+<p>Der Web-Entwickler fällt aus der Reihe. Er schreibt nicht nur Texte,<br>
+sondern baut etwas, das man im Browser öffnen kann: eine fertige Website<br>
+für das Produkt.</p>
+<p>Der Quellcode der Demo liegt im Repository <a href="http://github.com/carstenlucke/schnupper">github.com/carstenlucke/schnupper</a><br>
+im Verzeichnis <code>ship-it/</code>.</p>
+
+<h2 id="folie-22"><a href="./#/22">Folie 22</a> — Wer wartet auf wen?</h2>
+<p>Wie in einem echten Projekt hängen die Aufgaben voneinander ab. Zielgruppe<br>
+und Kalkulation brauchen nur die Produktbeschreibung und können sofort und<br>
+gleichzeitig loslegen.</p>
+<p>Alle anderen warten auf Ergebnisse: Das Marketing braucht die Zielgruppe,<br>
+Social Media braucht das Marketing. Die Website kommt erst, wenn<br>
+Zielgruppe, Marketing und Kalkulation fertig sind, denn sie setzt deren<br>
+Ergebnisse zusammen.</p>
+<p>Wer V02 im Kopf hat, erkennt die Abhängigkeiten eines Projektplans wieder:<br>
+Was nicht voneinander abhängt, kann parallel laufen.</p>
+
+<h2 id="folie-23"><a href="./#/23">Folie 23</a> — Jetzt sind Sie dran!</h2>
+<p>Die vier Ideen sind nur Anregungen, jede andere Produktidee funktioniert<br>
+genauso. Mehr als eine kurze Beschreibung in ganz normalem Deutsch<br>
+brauchen die Agenten nicht: Alles Weitere, von der Zielgruppe bis zur<br>
+Website, erarbeiten sie selbst.</p>
+
+<h2 id="folie-24"><a href="./#/24">Folie 24</a> — Los geht's!</h2>
+<p>Im Dashboard laufen die Agenten nacheinander los, und ihre Ergebnisse<br>
+erscheinen nach und nach.</p>
+<p>Bemerkenswert ist, wie die Agenten selbst aussehen: Sie sind nicht<br>
+programmiert, sondern in natürlicher Sprache beschrieben. Jeder Agent ist<br>
+eine Markdown-Datei. Oben stehen das Modell und die Werkzeuge, darunter<br>
+die Aufgabe in ganz normalem Deutsch. Das ist kein Code, so sagt man der<br>
+KI, was sie tun soll.</p>
+<p>Wer die Demo selbst ausprobieren möchte: Sie liegt im Repository<br>
+<a href="http://github.com/carstenlucke/schnupper">github.com/carstenlucke/schnupper</a> im Verzeichnis <code>ship-it/</code>, die README<br>
+dort beschreibt den Start.</p>
+
+<h2 id="folie-25"><a href="./#/25">Folie 25</a> — Wie gut war die KI?</h2>
+<p>Die Ergebnisse sehen auf den ersten Blick beeindruckend aus. Ein<br>
+kritischer Blick lohnt sich trotzdem, und das Daumen hoch oder runter ist<br>
+erst der Anfang. Spannender ist das Warum: Was genau überzeugt, was stört?<br>
+Was hat überrascht, was fehlt offensichtlich? Und würde ein echtes<br>
+Unternehmen das so verwenden?</p>
+<p>Zwei Dinge fallen dabei oft auf. Die Zahlen in der Kalkulation klingen<br>
+plausibel, sind aber teils fragwürdig, denn die KI hat sie sich<br>
+ausgedacht. Das nennt man Halluzination. Außerdem ging Ihre Produktidee<br>
+an einen Cloud-Dienst, und damit stellt sich die Frage nach dem<br>
+Datenschutz.</p>
+
+<h2 id="folie-27"><a href="./#/27">Folie 27</a> — Fünf Agenten zählen gemeinsam</h2>
+<p>Zählen kann jeder Taschenrechner, darum geht es in dieser Demo nicht. Die<br>
+Aufgabe ist so einfach gewählt, damit man den Agenten bei der Arbeit<br>
+zuschauen kann: Wer wartet auf wen, wer hinkt hinterher, wer macht Fehler?</p>
+<p>Der Primzahl-Agent ist als einziger so eingestellt, dass er „nachdenken“<br>
+darf. Das wirkt sich in der Demo sichtbar aus.</p>
+<p>Der Quellcode der Demo liegt im Repository <a href="http://github.com/carstenlucke/schnupper">github.com/carstenlucke/schnupper</a><br>
+im Verzeichnis <code>the-counting-agents/</code>.</p>
+
+<h2 id="folie-28"><a href="./#/28">Folie 28</a> — Wie reden die Agenten miteinander?</h2>
+<p>Der Zähler schreibt seine Zahlen in eine Datei, die drei Sammler lesen sie<br>
+dort. Niemand wartet auf eine Antwort: Jeder Agent merkt sich, bis wohin er<br>
+schon gelesen hat, und liest beim nächsten Mal ab dort weiter.</p>
+<p>Die Steuerung schreibt ihre Befehle in eine zweite Datei. Dort schauen alle<br>
+Agenten zuerst nach, bevor sie weiterarbeiten.</p>
+<p>Die Dateien enthalten ganz normalen Text. Man kann sie während der Demo<br>
+jederzeit anzeigen lassen, etwa mit dem Befehl <code>cat</code>, und mitlesen — kein<br>
+Zauber, nur Text. Fachlich ist das ein Append-only-Event-Log: Einträge<br>
+werden nur angehängt, nie geändert.</p>
+
+<h2 id="folie-29"><a href="./#/29">Folie 29</a> — Was ein Agent kann, bestimmt sein Werkzeugkasten</h2>
+<p>Auf der Folie „Aufbau eines KI-Agenten“ standen im Harness links die<br>
+Werkzeuge. Hier ist zu sehen, dass jeder Agent andere bekommt. Alle fünf<br>
+nutzen dasselbe Modell, verschieden sind nur Aufgabe und Werkzeugkasten.<br>
+Welche Werkzeuge ein Agent braucht, entscheidet seine Aufgabe.</p>
+<p>Die Tabelle liest man am besten Zeile für Zeile: Nur der Zähler darf Zahlen<br>
+veröffentlichen, nur die Steuerung darf Befehle schicken. Ein Sammler kann<br>
+nicht in den Bus schreiben — nicht, weil es ihm verboten ist, sondern weil<br>
+ihm das Werkzeug dafür fehlt.</p>
+<p>Die letzte Zeile betrifft die allgemeinen Werkzeuge wie die Shell oder das<br>
+Lesen und Schreiben beliebiger Dateien. Die hat keiner der Agenten, sie<br>
+werden ihnen beim Start weggenommen. Warum nicht einfach im Text der Aufgabe<br>
+verbieten? Weil die Werkzeuge dann zwar verboten, aber noch da wären. So<br>
+sind sie gar nicht da, und das wirkt stärker als jedes Verbot im Text.</p>
+<p>Das ist das Prinzip der geringsten Rechte (least privilege), das auch bei<br>
+Coding Agents gilt: Ein Agent, der keine Shell hat, kann auch keinen<br>
+gefährlichen Befehl ausführen.</p>
+<p>Die Aufgabe selbst steht in normalem Deutsch in einer Textdatei, beim<br>
+Primzahl-Agenten zum Beispiel in <code>agents/prime.md</code>.</p>
+
+<h2 id="folie-30"><a href="./#/30">Folie 30</a> — Los geht's!</h2>
+<p>In der Demo läuft jeder Agent in einem eigenen Fenster, sodass jeder<br>
+Handgriff sichtbar ist. Die Übersicht zeigt das Zahlenband und wie weit<br>
+jeder Agent zurückliegt. Eine rote Kachel markiert eine Zahl, die ein<br>
+Sammler eingesammelt hat, obwohl sie nicht zu ihm gehört — meist eine Zahl,<br>
+die der Primzahl-Agent für prim hält, obwohl sie es nicht ist.</p>
+<p>Wer die Demo selbst ausprobieren möchte: Sie liegt im Repository<br>
+<a href="http://github.com/carstenlucke/schnupper">github.com/carstenlucke/schnupper</a> im Verzeichnis <code>the-counting-agents/</code>,<br>
+die README dort beschreibt den Start.</p>
+
+<h2 id="folie-31"><a href="./#/31">Folie 31</a> — Was haben wir gesehen?</h2>
+<p><strong>Warum hinkt der Primzahl-Agent hinterher?</strong> Alle Agenten haben denselben<br>
+Takt von drei Sekunden. Der Takt ist aber nur die Pause zwischen zwei<br>
+Durchläufen. Wie lange ein Durchlauf selbst dauert, hängt davon ab, was das<br>
+Modell darin zu tun hat. Die Sammler für ungerade und gerade Zahlen nehmen<br>
+alles Neue auf einmal auf und holen so jeden Rückstand wieder auf. Der<br>
+Primzahl-Agent darf pro Durchlauf nur eine Zahl prüfen und denkt dabei<br>
+nach. Jeder seiner Durchläufe dauert etwas länger als beim Zähler, und der<br>
+Abstand wächst. Gleicher Takt heißt also nicht gleiches Tempo: Nachdenken<br>
+kostet Zeit.</p>
+<p><strong>Die rote Kachel:</strong> Rot wird eine Zahl, die ein Sammler eingesammelt hat,<br>
+obwohl sie nicht zu ihm gehört. Meist ist es der Primzahl-Agent, der eine<br>
+Zahl für prim hält, die keine ist. Typisch sind Zahlen, die prim aussehen,<br>
+etwa 51 = 3·17, 57 = 3·19, 87 = 3·29 oder 91 = 7·13. Weil er hinterherhinkt,<br>
+erreicht er sie erst nach einigen Minuten. Seltener sortiert der Sammler für<br>
+ungerade oder gerade Zahlen falsch ein. Übersieht der Primzahl-Agent<br>
+dagegen eine echte Primzahl, wird nichts rot: Der Ring an ihrer Kachel<br>
+bleibt nur hohl, statt sich zu füllen. Das Modell rechnet nicht, es schätzt, was<br>
+plausibel klingt — wie auf der Folie „Was steckt hinter ChatGPT &amp; Co.?“:<br>
+das wahrscheinlichste nächste Wort. Gab es keine rote Kachel, ist es<br>
+diesmal gut gegangen, aber ohne Garantie. Dass die Kachel rot wird, liegt<br>
+am Dashboard: Es rechnet selbst nach. Das ist eine automatische Prüfung,<br>
+kein Mensch muss jede Zahl kontrollieren — dieselbe Rolle, die bei Coding<br>
+Agents automatisierte Tests übernehmen.</p>
+<p><strong>90 Anfragen pro Minute:</strong> Ein Durchlauf besteht aus etwa fünf Anfragen an<br>
+das Modell, eine pro Werkzeug plus die Antwort. Er dauert rund zehn<br>
+Sekunden, dazu kommen drei Sekunden Takt — macht gut vier Durchläufe pro<br>
+Minute. Vier Agenten mit je fünf Anfragen und etwa 4,5 Durchläufen ergeben<br>
+rund 90 Anfragen pro Minute. Jede Anfrage kostet Geld, Strom und Zeit.<br>
+Manche Anbieter erlauben nur 60 Anfragen pro Minute, dann bricht die Demo<br>
+am Limit ab. Zu sehen ist eine Zahl, dahinter stecken fünf Gespräche mit<br>
+einem Modell.</p>
+<p><strong>Braucht man dafür überhaupt eine KI?</strong> Nein. Aufgaben mit genau einer<br>
+richtigen Antwort erledigt ein normales Programm fehlerfrei und kostenlos,<br>
+Millionen Zahlen pro Sekunde. Die Aufgabe ist absichtlich banal, damit man<br>
+aufs Zusammenspiel schaut und nicht aufs Ergebnis. Spannend wird derselbe<br>
+Aufbau, wenn statt Zahlen E-Mails ankommen und die Agenten sie nach<br>
+Beschwerde, Bestellung und Frage sortieren. Da gibt es nicht die eine<br>
+richtige Antwort. KI lohnt sich dort, wo Sprache, Urteil und Unschärfe ins<br>
+Spiel kommen.</p>
+<p>Drei Beobachtungen aus dieser Demo gelten für Agenten allgemein: Anfragen<br>
+kosten Geld, die rote Kachel ist eine Halluzination, und dass das Dashboard<br>
+nachrechnet, ist Qualitätskontrolle.</p>
+
+<h2 id="folie-33"><a href="./#/33">Folie 33</a> — Wenn KI-Agenten miteinander reden</h2>
+<p>In dieser Demo redet nicht der Mensch mit der KI, sondern die KIs reden<br>
+miteinander. Jeder Agent ist ein Sprachmodell mit einer eigenen Rolle. Alle<br>
+bekommen dasselbe Thema und sprechen reihum, einer nach dem anderen.</p>
+<p>Jeder hört, was vorher gesagt wurde, und reagiert darauf. So entsteht ein<br>
+Gespräch, das niemand vorher geschrieben hat.</p>
+<p>Der Quellcode der Demo liegt im Repository <a href="http://github.com/carstenlucke/schnupper">github.com/carstenlucke/schnupper</a><br>
+im Verzeichnis <code>agent-party/</code>.</p>
+
+<h2 id="folie-34"><a href="./#/34">Folie 34</a> — Wofür das gut ist: ein Vorstellungsgespräch proben</h2>
+<p>Eine Runde aus KIs ist kein Gedankenspiel, so etwas nutzen Leute schon<br>
+heute. Das Fundstück stammt von LinkedIn: Alex Wang, der dort gut 1,1<br>
+Millionen Follower hat, teilt eine Grafik von GenAI.works zur Jobsuche 2026.<br>
+Sie zeigt fünf Schritte, links jeweils den alten Weg, rechts den mit KI.</p>
+<p>In Schritt 04 geht es ums Üben. Früher hat man sich YouTube-Videos mit<br>
+typischen Interviewfragen angesehen, heute führt man ein Probeinterview mit<br>
+einer KI, die nachfragt (etwa mit Yoodli). Genau das baut Agent Party nach,<br>
+nur ohne fertige App: Es sind drei Rollenbeschreibungen in normalem<br>
+Deutsch.</p>
+<p>Die Stelle ist erfunden, aber realistisch. Die Profile stammen aus der<br>
+Schnuppervorlesung für Schülerinnen und Schüler, daher bewirbt sich eine<br>
+Abiturientin um ein duales Studium. Für die eigene Bewerbung um ein<br>
+Praktikum oder eine Abschlussarbeit genügt es, das Profil anzupassen.</p>
+<p>Alex Wang schreibt im Post übrigens auch, dass er die letzten Anpassungen<br>
+selbst macht, damit es noch nach ihm klingt.</p>
+<p>Ob KI bei Bewerbungen nicht fragwürdig ist, behandelt eine Zusatzfolie. Sie<br>
+ist über „KI gegen KI?“ oben rechts erreichbar.</p>
+
+<h2 id="folie-35"><a href="./#/35">Folie 35</a> — So läuft die Party</h2>
+<p>Acht Profile sind schon mitgeliefert. Fünf davon bilden eine<br>
+Diskussionsrunde: Ökonomin, Technik-Optimist, Ethikerin, Praktiker und<br>
+Advocatus Diaboli. Die übrigen drei spielen das Vorstellungsgespräch von<br>
+eben. Dazu kommen eigene Profile, die man selbst schreibt.</p>
+<p>Ein Zwischenruf ist technisch nur eine Zeile mehr im Verlauf, die beim<br>
+nächsten Beitrag mitgeschickt wird. Die KI hat nämlich kein Gedächtnis: Sie<br>
+bekommt jedes Mal das ganze Gespräch neu.</p>
+
+<h2 id="folie-36"><a href="./#/36">Folie 36</a> — Ein Agent ist eine Textdatei</h2>
+<p>Ein Profil ist eine einzige Textdatei, und mehr ist der ganze Agent nicht.<br>
+Der Kopf der Datei (das Frontmatter, wie in einer Slidev-Folie oder einem<br>
+Übungsblatt) legt die Technik fest, darunter steht die Rolle. Der Text der<br>
+Rolle wird wörtlich zum Systemprompt, also zu den Anweisungen, die das<br>
+Modell vor jedem Beitrag bekommt. Wer die Beschreibung ändert, sieht das<br>
+Verhalten sofort kippen.</p>
+<p>Dasselbe Prinzip steckt hinter <code>AGENTS.md</code> bei Coding Agents: eine<br>
+Textdatei, deren Inhalt der Agent bei jedem Start als Anweisung liest.</p>
+
+<h2 id="folie-37"><a href="./#/37">Folie 37</a> — Jetzt sind Sie dran!</h2>
+<p>Eine neue Rolle beginnt mit einem einzigen Satz, den Rest des Profils<br>
+arbeitet die KI aus. Die Runde besteht dann aus dem neuen Profil und zwei<br>
+mitgelieferten.</p>
+
+<h2 id="folie-38"><a href="./#/38">Folie 38</a> — Los geht's!</h2>
+<p>Zu jedem Beitrag lässt sich aufklappen, was das Modell vorher gedacht hat.<br>
+Ein Zwischenruf wie „Bleibt konkret: Nennt Zahlen.“ lenkt die Runde<br>
+spürbar um.</p>
+<p>Am deutlichsten wird es, wenn man einen einzigen Satz in einem Profil ändert<br>
+und dieselbe Party neu startet: Die Diskussion dreht sich. Im<br>
+Vorstellungsgespräch genügt es, im Profil der Bewerberin „sagst du das<br>
+ehrlich“ durch „Du übertreibst gern, um gut dazustehen“ zu ersetzen. Dann<br>
+bohrt der Teamleiter nach.</p>
+<p>Wer die Demo selbst ausprobieren möchte: Sie liegt im Repository<br>
+<a href="http://github.com/carstenlucke/schnupper">github.com/carstenlucke/schnupper</a> im Verzeichnis <code>agent-party/</code>, die README<br>
+dort beschreibt den Start.</p>
+
+<h2 id="folie-39"><a href="./#/39">Folie 39</a> — Wie echt war die Diskussion?</h2>
+<p>Die KI klingt souverän, ganz egal, ob das Argument trägt. Wie überzeugend<br>
+ein Beitrag wirkt, sagt also wenig darüber, ob er stimmt.</p>
+<p>Gleiche Frage, gleiche Besetzung, nur ein Satz im Profil anders, und die<br>
+Runde kommt woanders an. Die Meinung bestimmt, wer die Rolle schreibt. Die<br>
+KI hat keine eigene Meinung, sie hat eine Rolle. Das gilt auch außerhalb der<br>
+Demo: Bei Chatbots in Apps, im Kundenservice oder in sozialen Medien hat<br>
+ebenfalls jemand eine Rolle geschrieben, die man nicht sieht.</p>
+<p>Waren das überhaupt Agenten? Eher nicht. Die Profile haben bewusst keine<br>
+Werkzeuge, sie können nur reden, nicht handeln. Wie bei „Was ChatGPT kann —<br>
+und wo es aufhört“ wurde auch hier nur geantwortet, getan hat niemand etwas. Es waren<br>
+Chatbots mit einer Rolle. Ein Agent würde zum Beispiel Quellen nachschlagen<br>
+oder ein Protokoll schreiben.</p>
+<p>Zwei Beobachtungen tauchen im Rückblick wieder auf: Zahlen, die überzeugend<br>
+klingen, aber erfunden sind (Halluzination), und die Möglichkeit, ein Modell<br>
+lokal in LM Studio laufen zu lassen statt in der Cloud (Datenschutz).</p>
+
+<h2 id="folie-41"><a href="./#/41">Folie 41</a> — KI gegen KI?</h2>
+<p>Diese Zusatzfolie liegt außerhalb des Folienverlaufs. Sie geht der Frage<br>
+nach, ob KI bei Bewerbungen nicht gesellschaftlich fragwürdig ist.</p>
+<p>Die Grafik im Fundstück davor zeigt fünf Schritte, in denen KI bei der<br>
+Jobsuche hilft. Zu Ende gedacht heißt das: KI schreibt, KI liest, und kein<br>
+Mensch lernt den anderen kennen. In der Demo ist das sogar wörtlich so, denn auch die Bewerberin ist<br>
+eine KI. Hat sich da eigentlich noch jemand beworben?</p>
+<p>Kal Makwana schreibt dazu sinngemäß: „Mit KI auf der einen Seite die KI auf<br>
+der anderen Seite schlagen zu wollen, ist ein aussichtsloses Unterfangen.“<br>
+Firmen weichen deshalb auf Empfehlungen aus dem eigenen Team aus. Allerdings<br>
+leitet Kal Makwana selbst eine Plattform für solche Empfehlungen. Auch ein<br>
+Kommentar hat also eine Rolle, genau wie die Profile der Demo.</p>
+<p>Die Personalabteilung ist dabei nicht der Gegner. Wer 800 Bewerbungen auf<br>
+eine Stelle bekommt, greift zur Maschine. Das Wettrüsten hat zwei Seiten.</p>
+<p>Der Unterschied liegt woanders: Üben macht besser, und im echten Gespräch<br>
+sitzt man selbst. Ein generiertes Anschreiben dagegen ersetzt die Person und<br>
+klingt wie alle anderen. Alex Wang schreibt es im Post selbst: Die letzten<br>
+Anpassungen macht er von Hand, damit es noch nach ihm klingt.</p>
+
+<h2 id="folie-42"><a href="./#/42">Folie 42</a> — Das haben wir gesehen</h2>
+<p>Dieser Rückblick gilt für jede der Demos.</p>
+<p>Oben steht der rote Faden: LLM, Chatbot, Agent. Das Modell ist immer<br>
+dasselbe Gehirn. Was sich ändert, ist, was drumherum gebaut ist: erst ein<br>
+Chatfenster, dann ein ganzes Harness mit Werkzeugen und Schleife.</p>
+<p><strong>Der Auftrag ist Text:</strong> Niemand hat programmiert, was die Agenten sagen<br>
+oder tun. Es stand in einer Textdatei, auf Deutsch.</p>
+<p><strong>Agenten im Team:</strong> In jeder Demo arbeiten mehrere Agenten, jeder mit<br>
+seiner Rolle. Zusammen ergibt sich etwas, das keiner allein gemacht hätte.</p>
+<p><strong>Fleißig, nicht fehlerfrei:</strong> Agenten machen Fehler, und die klingen<br>
+genauso sicher wie die richtigen Antworten. Man spricht von Halluzination.<br>
+Beispiele aus den Demos:</p>
+<ul>
+<li>Ship It!: fragwürdige Zahlen in der Preiskalkulation.</li>
+<li>The Counting Agents: eine rote Kachel, weil ein Agent eine falsche<br>
+Primzahl selbstbewusst eingesammelt hat. Das Dashboard rechnet nach und<br>
+fällt darauf nicht herein.</li>
+<li>Agent Party: überzeugend klingende, aber erfundene Größenordnungen.</li>
+</ul>
+<p>Dazu kommen zwei weitere Haken:</p>
+<ul>
+<li><strong>Kosten:</strong> Agenten verbrauchen viele Tokens, die Währung der KI. Die<br>
+Counting Agents stellen rund 90 Anfragen pro Minute, nur fürs Zählen.</li>
+<li><strong>Datenschutz:</strong> Was an einen KI-Dienst geht, verlässt das Haus. Ship It!<br>
+und The Counting Agents nutzen ein Modell in der Cloud, Agent Party kann<br>
+alternativ mit einem lokalen Modell in LM Studio laufen. Für Coding Agents<br>
+gilt dasselbe: Was der Agent aus Ihrem Repository liest, geht an den<br>
+Anbieter des Modells.</li>
+</ul>
+
+<h2 id="folie-43"><a href="./#/43">Folie 43</a></h2>
+<p>Der dritte Teil wendet das Gelernte auf Coding Agents an: Agenten, deren<br>
+wichtigste Werkzeuge Dateien, Suche und Terminal sind und die in Ihrem<br>
+Repository arbeiten — wie opencode aus Ü04.</p>
+<p>Es geht darum, wie ein solcher Agent arbeitet: um <code>AGENTS.md</code>, um die<br>
+Schleife im Harness, um den Kontext, um die Leitplanken und um die<br>
+Anbindung weiterer Werkzeuge über MCP oder die Kommandozeile.</p>
+
+<h2 id="folie-44"><a href="./#/44">Folie 44</a> — Ein Agent, der in Ihrem Repository arbeitet</h2>
+<p>Ein Coding Agent ist ein KI-Agent, wie ihn der erste Teil beschrieben hat:<br>
+Modell, Harness und Werkzeuge. Besonders sind nur seine Werkzeuge. Sie<br>
+reichen in Ihr Repository und in Ihr Terminal, also genau dorthin, wo<br>
+Software entsteht.</p>
+<p>Links steht die Frage aus Ü04, Aufgabe 2. Um sie zu beantworten, ruft der<br>
+Agent nacheinander vier Werkzeuge auf: Er liest die Historie und den Stand<br>
+des Arbeitsbereichs mit Git, sucht nach Ihren Verzeichnissen und liest die<br>
+README. Erst dann antwortet er. Wer „von mir“ ist, steht nicht im Prompt.<br>
+Der Agent erschließt es selbst: <code>git status</code> nennt den Branch<br>
+<code>ue04-mmustermann</code>, und weil die Verzeichnisse im Übungsrepository nach<br>
+derselben Kennung heißen, sucht er danach. Niemand hat ihm gesagt, dass er dafür<br>
+<code>git log</code> braucht; das hat das Modell selbst entschieden, Runde für Runde.</p>
+<p>Rechts stehen die wichtigsten Werkzeuge, die opencode mitbringt, mit<br>
+ihren Namen aus der Sitzung. Die Liste ist nicht vollständig:</p>
+<ul>
+<li>
+<p><strong>Dateien:</strong> <code>read</code> liest eine Datei, <code>edit</code> ersetzt darin gezielt eine<br>
+Textstelle, <code>write</code> legt eine Datei an oder überschreibt sie.</p>
+</li>
+<li>
+<p><strong>Suchen:</strong> <code>glob</code> findet Dateien nach Namensmustern<br>
+(<code>ue0*/mmustermann/**</code>), <code>grep</code> nach ihrem Inhalt.</p>
+</li>
+<li>
+<p><strong>Terminal:</strong> <code>bash</code> führt einen beliebigen Befehl aus. Damit kann der<br>
+Agent alles, was Sie im Terminal können: committen, Tests starten, ein<br>
+Programm installieren. Das macht ihn mächtig, und deshalb gibt es<br>
+Leitplanken, um die es später in diesem Teil geht.</p>
+</li>
+<li>
+<p><strong>Und weitere:</strong> <code>webfetch</code> ruft eine Webseite ab, etwa eine<br>
+Dokumentation; mit <code>todowrite</code> führt der Agent eine Aufgabenliste, an der<br>
+er sich bei größeren Aufträgen entlangarbeitet. Je nach Version kommen<br>
+weitere hinzu, und über MCP lassen sich beliebige eigene anbinden.</p>
+</li>
+</ul>
+<p>Andere Coding Agents nennen ihre Werkzeuge anders, der Werkzeugkasten ist<br>
+aber fast überall derselbe: Dateien, Suche und Terminal bilden den Kern,<br>
+denn mit ihnen erreicht der Agent alles, was in einem Repository liegt.</p>
+<p>Oben rechts im Fenster steht das Arbeitsverzeichnis, hier Ihr Klon des<br>
+Übungsrepositorys. Der Agent arbeitet in dem Verzeichnis, in dem Sie ihn<br>
+gestartet haben; von dort aus suchen und lesen seine Werkzeuge, und dort<br>
+laufen seine Befehle. Unten in der Sitzung steht die Statuszeile: welcher<br>
+Agent aktiv ist (hier „Build“) und mit welchem Modell er arbeitet.</p>
+
+<h2 id="folie-45"><a href="./#/45">Folie 45</a> — Was der Agent wissen muss</h2>
+<p>Anweisungen bekommt ein Agent vor allem über den Prompt. Er sagt, was<br>
+jetzt zu tun ist, und gilt für diesen einen Auftrag: Im Beispiel soll der<br>
+Agent aus den Steckbriefen ein Verzeichnis als Webseite erzeugen. Ist der Auftrag erledigt,<br>
+spielt der Prompt keine Rolle mehr.</p>
+<p>Manches gilt aber immer, gleich, welcher Auftrag gerade ansteht: die<br>
+Spielregeln des Projekts (welche Dateien der Agent ändern darf, was nicht<br>
+hineingehört), Konventionen wie die Sprache der Antworten oder die Form<br>
+der Commit-Nachrichten, die Befehle, mit denen man die Tests startet.<br>
+Das müssten Sie sonst in jeden Prompt schreiben. Und in einer neuen<br>
+Sitzung wüsste der Agent nichts davon, denn das Modell behält zwischen<br>
+zwei Sitzungen nichts.</p>
+<p>Deshalb steht, was immer gilt, einmal in einer Datei im Repository, die<br>
+der Agent zu Beginn jeder Sitzung liest. Sie heißt <code>AGENTS.md</code>.</p>
+
+<h2 id="folie-46"><a href="./#/46">Folie 46</a> — AGENTS.md — was der Agent bei jedem Start liest</h2>
+<p>Was für jeden Auftrag gilt, steht in der Datei <code>AGENTS.md</code> im<br>
+Wurzelverzeichnis des Repositorys.<br>
+Das Harness liest sie bei jedem Start und legt sie zusammen mit seiner<br>
+eigenen Systemanweisung in jede Anfrage an das Modell. Sie gehört damit zu<br>
+den Anweisungen aus „Aufbau eines KI-Agenten“; wo genau sie in der<br>
+Agentenschleife steckt, zeigt die nächste Folie.</p>
+<p><code>AGENTS.md</code> ist ein offenes Format, das viele Coding Agents verstehen,<br>
+darunter opencode und Codex. Claude Code liest stattdessen <code>CLAUDE.md</code>.<br>
+Wer beide nutzt, pflegt eine Datei und lässt die andere darauf verweisen.<br>
+Geschrieben ist sie in Markdown, wie Sie es aus Ü02 kennen.</p>
+<p>Links steht ein Beispiel für das Übungsrepository. Ohne die Datei müssten<br>
+Sie die Spielregeln in jeden Prompt schreiben — oder ein hilfsbereiter<br>
+Agent ändert Dateien anderer, arbeitet auf <code>main</code> oder schreibt<br>
+Commit-Nachrichten in beliebiger Form. Das Modell kennt Conventional<br>
+Commits aus dem Training. Es benutzt sie aber nicht von selbst, weil es<br>
+nicht wissen kann, dass sie hier gelten.</p>
+<p>Für den Inhalt gilt: kurz und präzise schlägt lang und vollständig, denn<br>
+jede Zeile kostet bei jeder Anfrage Kontext. Am wertvollsten ist ein<br>
+Abschnitt, der oft vergessen wird: was der Agent in diesem Projekt immer<br>
+wieder falsch macht, jeweils mit der Regel, die das verhindert.</p>
+<p>Eine Regel muss so formuliert sein, dass der Agent sie befolgen kann.<br>
+„Antworte auf Deutsch“ lässt sich befolgen und prüfen, „Schreibe guten<br>
+Code“ klingt nur gut, denn was guter Code ist, sagt die Regel nicht.</p>
+<p>opencode legt mit dem Befehl <code>/init</code> einen ersten Entwurf an, indem es das<br>
+Repository untersucht. Den Entwurf lohnt es sich zu lesen und zu kürzen.</p>
+
+<h2 id="folie-47"><a href="./#/47">Folie 47</a> — Die Agentenschleife als Programm</h2>
+<p>Im ersten Teil stand der Agent-Kreislauf als Bild: Verstehen, Planen,<br>
+Handeln, Prüfen. Im Harness steckt dahinter eine einfache Schleife. Der<br>
+Code ist Pseudocode in TypeScript-Schreibweise, aber nah an dem, was<br>
+Werkzeuge wie opencode tatsächlich tun.</p>
+<ul>
+<li><strong>Zeile 1–2 und 12:</strong> Der Verlauf beginnt mit Ihrem Auftrag. <code>while (true)</code> heißt: Die Schleife hat keine feste Zahl von Runden. In echten<br>
+Harnesses gibt es zusätzlich eine Obergrenze, damit ein Agent nicht<br>
+endlos kreist.</li>
+<li><strong>Zeile 3–4:</strong> Bei jedem Aufruf bekommt das Modell alles: seine<br>
+Anweisungen, die Beschreibungen der Werkzeuge und den ganzen bisherigen<br>
+Verlauf. Das Modell merkt sich nichts zwischen zwei Aufrufen, was es<br>
+wissen soll, muss in diesem Aufruf stehen. Seine Antwort kommt ebenfalls<br>
+in den Verlauf.</li>
+<li><strong>Zeile 5:</strong> Enthält die Antwort keinen Werkzeugwunsch (Tool Call), ist<br>
+das Modell fertig, und der Text der Antwort geht an Sie. Ob „fertig“<br>
+stimmt, entscheidet das Modell selbst — deshalb ist ein prüfbares<br>
+Kriterium im Auftrag so wichtig.</li>
+<li><strong>Zeile 6–9:</strong> Die Leitplanken prüfen den Wunsch, bevor etwas passiert.<br>
+Ist das Werkzeug nicht erlaubt oder lehnen Sie ab, erfährt das Modell<br>
+das über den Verlauf und kann einen anderen Weg suchen.</li>
+<li><strong>Zeile 10–11:</strong> Erst jetzt führt das Harness das Werkzeug aus. Das<br>
+Ergebnis — der Inhalt einer Datei, die Ausgabe eines Befehls, eine<br>
+Fehlermeldung — kommt in den Verlauf, und die nächste Runde beginnt.</li>
+</ul>
+<p>Rechts stehen die drei Variablen, die das Modell bei jedem Aufruf bekommt,<br>
+mit gekürztem Inhalt:</p>
+<ul>
+<li><strong><code>anweisungen</code>:</strong> die Systemanweisung des Harness („Du bist ein Coding<br>
+Agent …“) und, falls vorhanden, die <code>AGENTS.md</code> des Repositorys. Beides<br>
+ändert sich während der Sitzung nicht. Ihr Prompt steht dagegen als<br>
+Auftrag am Anfang des Verlaufs.</li>
+<li><strong><code>werkzeuge</code>:</strong> Name und Beschreibung jedes Werkzeugs, dazu, welche<br>
+Angaben es erwartet. Nur aus diesen Beschreibungen weiß das Modell, was<br>
+es anfordern kann.</li>
+<li><strong><code>verlauf</code>:</strong> wächst mit jeder Runde. Am Beispiel der Frage von der<br>
+Folie „Ein Agent, der in Ihrem Repository arbeitet“: Erst steht nur der Auftrag darin, dann die Antwort des<br>
+Modells mit dem Werkzeugwunsch <code>bash git log --oneline -5</code>, dann das<br>
+Ergebnis des Befehls. Nach drei weiteren Runden (<code>git status</code>, <code>glob</code>,<br>
+<code>read</code>) und der letzten Antwort ohne Werkzeugwunsch sind es zehn<br>
+Einträge. Der ganze Verlauf geht bei jedem Aufruf erneut an das Modell.</li>
+</ul>
+<p>Der Tool Call selbst ist kein Code, den das Modell ausführt, sondern<br>
+strukturierter Text, etwa <code>{&quot;tool&quot;: &quot;read&quot;, &quot;path&quot;: &quot;README.md&quot;}</code>. Das<br>
+Modell kann nichts anfassen. Es schreibt nur auf, was es braucht.</p>
+<p>Die Schleife ist also nicht der schwierige Teil. Was ein gutes Harness<br>
+ausmacht, sind die Werkzeuge, die Leitplanken und der Umgang mit dem<br>
+Kontext, um den es auf der nächsten Folie geht.</p>
+
+<h2 id="folie-48"><a href="./#/48">Folie 48</a> — Kontext statt Gedächtnis</h2>
+<p>Die Agentenschleife legt bei jedem Aufruf alles an das Modell, und der<br>
+Verlauf wächst mit jeder Runde. Hat der Agent eine Weile gearbeitet, ist<br>
+der Kontext entsprechend groß.</p>
+<p>Ein Modell hat kein Gedächtnis zwischen zwei Anfragen. Was es „weiß“,<br>
+steht vollständig in der aktuellen Anfrage. Die setzt das Harness jedes<br>
+Mal neu zusammen, und sie ist immer mehr als Ihr Prompt:</p>
+<ul>
+<li>die <strong>Systemanweisung</strong> des Agenten, also seine Rolle und Arbeitsweise,</li>
+<li>die <strong>Beschreibungen der Werkzeuge</strong>, damit das Modell weiß, was es sich<br>
+wünschen kann,</li>
+<li>die <strong><code>AGENTS.md</code></strong> des Projekts,</li>
+<li>der <strong>ganze bisherige Verlauf</strong> mit jeder Werkzeugausgabe: jede gelesene<br>
+Datei, jede Ausgabe eines Befehls, jeder Suchtreffer,</li>
+<li>Ihr <strong>neuer Prompt</strong>.</li>
+</ul>
+<p>Das Kontextfenster ist die Menge an Text, die ein Modell in einer Anfrage<br>
+verarbeiten kann. Es wird in Tokens gemessen, also Wortteilen. Die Zahlen<br>
+auf der Folie sind ausgedacht, liegen aber in einer üblichen<br>
+Größenordnung. opencode zeigt die Belegung in der Fußzeile, etwa<br>
+<code>20.7K (5%)</code>.</p>
+<p>Der Verlauf ist der einzige Teil, der beim Arbeiten wächst, und er wächst<br>
+schnell. Läuft das Fenster voll, passieren zwei Dinge:</p>
+<ul>
+<li><strong>Verdrängung:</strong> Ältere Teile werden zusammengefasst oder fallen weg. Der<br>
+Agent „vergisst“ eine Absprache vom Anfang der Sitzung.</li>
+<li><strong>Verdünnung:</strong> Schon bevor das Fenster voll ist, wird der Agent<br>
+unaufmerksamer. Die entscheidende Zeile steht zwischen tausenden Zeilen<br>
+Ausgabe.</li>
+</ul>
+<p>Dagegen gibt es zwei Befehle:</p>
+<ul>
+<li><code>/compact</code> fasst den Verlauf zusammen und ersetzt ihn durch die<br>
+Zusammenfassung. Der Faden bleibt, Einzelheiten gehen verloren.</li>
+<li><code>/new</code> beginnt eine neue Sitzung mit leerem Verlauf. Systemanweisung<br>
+und Werkzeugbeschreibungen sind fest im Harness eingebaut und gehen<br>
+ohnehin bei jeder Anfrage mit. Die <code>AGENTS.md</code> liest das Harness zu<br>
+Beginn der Sitzung aus dem Repository, also gilt in der neuen Sitzung<br>
+auch, was Sie inzwischen dort ergänzt haben.</li>
+</ul>
+<p>Die Faustregel lautet: eine Aufgabe, eine Sitzung. Ein Kontext, der nur<br>
+enthält, was zur Aufgabe gehört, liefert bessere Ergebnisse als einer, der<br>
+alles enthält, was heute passiert ist. Und er ist billiger, denn bezahlt<br>
+wird je Token, bei jeder Anfrage aufs Neue.</p>
+
+<h2 id="folie-49"><a href="./#/49">Folie 49</a> — Leitplanken: Was der Agent ohne Nachfrage darf</h2>
+<p>Die Leitplanken (englisch guardrails) aus „Aufbau eines KI-Agenten“ sind<br>
+in einem Coding Agent Berechtigungen. Für jedes Werkzeug, und beim Terminal sogar für einzelne<br>
+Befehle, legt eine Einstellung fest, was passiert, wenn das Modell es sich<br>
+wünscht:</p>
+<ul>
+<li><strong>Erlaubt (allow):</strong> Das Harness führt aus, ohne zu fragen. Sinnvoll für<br>
+alles, was nur liest.</li>
+<li><strong>Nachfragen (ask):</strong> Das Harness hält an und zeigt Ihnen den Wunsch,<br>
+wie rechts in der Sitzung. Sie können einmal erlauben, immer erlauben<br>
+oder ablehnen. Lehnen Sie ab, erfährt das Modell das und sucht einen<br>
+anderen Weg.</li>
+<li><strong>Verboten (deny):</strong> Das Werkzeug steht gar nicht zur Verfügung. Das ist<br>
+das Prinzip der geringsten Rechte aus „The Counting Agents“: Ein Agent,<br>
+dem ein Werkzeug fehlt, kann damit auch keinen Schaden anrichten.</li>
+</ul>
+<p>In opencode stehen die Berechtigungen im Abschnitt <code>permission</code> der Datei<br>
+<code>opencode.json</code>, für ein Projekt im Repository oder für alle Projekte in<br>
+Ihrem Benutzerverzeichnis. Ohne eigene Einstellung erlaubt opencode das<br>
+meiste. Welche Werkzeuge genau wie voreingestellt sind,<br>
+steht in der Dokumentation von opencode. Die drei Karten auf der Folie<br>
+sind deshalb Beispielregeln für ein vorsichtig eingestelltes Projekt,<br>
+keine Voreinstellung: Hier fragt der Agent auch im Modus Build, bevor er<br>
+eine Datei ändert oder committet.</p>
+<p>Eine Nachfrage schützt nur, wenn Sie sie lesen. Wer jede Rückfrage mit<br>
+„Immer“ beantwortet, hat die Leitplanke abgeschaltet.</p>
+<p>„Immer“ gilt dabei über die Sitzung hinaus. Das Harness legt eine Regel<br>
+ab, oft als Muster wie <code>git commit *</code>, und fragt bei passenden Befehlen<br>
+auch in späteren Sitzungen nicht mehr nach. opencode merkt sich solche<br>
+Freigaben je Projekt in seiner Datenbank im Benutzerverzeichnis<br>
+(<code>~/.local/share/opencode/</code>), Claude Code schreibt sie in die Datei<br>
+<code>.claude/settings.local.json</code> des Projekts, GitHub Copilot in VS Code legt<br>
+sie in den Einstellungen ab. Was auf Dauer gelten soll, steht besser von<br>
+Hand im Abschnitt <code>permission</code> der <code>opencode.json</code>: Dort ist es sichtbar<br>
+und lässt sich mit dem Projekt versionieren. Und es lohnt sich, ab und zu<br>
+nachzusehen, welche Freigaben sich angesammelt haben.</p>
+<p>Das wichtigste Sicherheitsnetz liegt außerhalb des Agenten: Git aus Ü01.<br>
+Solange Ihre Arbeit committet ist, lässt sich jede Änderung des Agenten<br>
+mit <code>git diff</code> ansehen und mit <code>git restore</code> verwerfen. Deshalb gilt:<br>
+vor einer größeren Aufgabe committen, danach den Diff lesen.</p>
+
+<h2 id="folie-50"><a href="./#/50">Folie 50</a> — Werkzeuge anbinden: das Model Context Protocol</h2>
+<p>Ein Coding Agent bringt Werkzeuge für Dateien und Terminal mit. Oft soll er<br>
+aber auch andere Systeme nutzen: Issues auf GitHub lesen, eine Datenbank<br>
+abfragen, eine Seite im Browser öffnen, ein Ticket anlegen.</p>
+<p>Ohne gemeinsamen Standard muss jeder Agent jedes System einzeln anbinden.<br>
+Bei M Agenten und N Systemen sind das M × N Anbindungen, auf der Folie<br>
+zwölf, und jeder neue Agent und jedes neue System bringt weitere. Das<br>
+<strong>Model Context Protocol (MCP)</strong>, 2024 von Anthropic vorgestellt und<br>
+inzwischen von fast allen Anbietern unterstützt, macht daraus M + N: Jeder<br>
+Agent spricht das Protokoll einmal, jedes System bietet es einmal an. Seit<br>
+Ende 2025 wird MCP nicht mehr von Anthropic allein betreut, sondern unter<br>
+dem Dach der Linux Foundation weiterentwickelt.</p>
+<p>Drei Begriffe gehören dazu:</p>
+<ul>
+<li><strong>Host:</strong> die Anwendung, in der das Modell arbeitet, hier der Coding<br>
+Agent.</li>
+<li><strong>Client:</strong> der Teil des Hosts, der mit genau einem Server spricht. Ein<br>
+Host hat so viele Clients, wie Server angebunden sind.</li>
+<li><strong>Server:</strong> ein kleines Programm, das die Werkzeuge eines Systems<br>
+beschreibt und ausführt. Es läuft lokal auf Ihrem Rechner, gestartet vom<br>
+Agenten, oder als Dienst im Netz, angesprochen über HTTP.</li>
+</ul>
+<p>Für das Modell sieht ein Werkzeug über MCP aus wie jedes andere: ein Name,<br>
+eine Beschreibung, Parameter. In opencode wird ein Server im Abschnitt<br>
+<code>mcp</code> der <code>opencode.json</code> eingetragen; seine Werkzeuge erscheinen dann mit<br>
+dem Namen des Servers als Präfix, etwa <code>github_create_issue</code>.</p>
+<p>Die aktuelle Fassung der Spezifikation trägt das Datum 2026-07-28. Sie<br>
+macht das Protokoll zustandslos: Client und Server handeln zu Beginn keine<br>
+Sitzung mehr aus, jede Anfrage steht für sich. Das erleichtert vor allem<br>
+den Betrieb von Servern im Netz. An den Grundbegriffen ändert es nichts —<br>
+Host, Client, Server und Werkzeuge mit Name, Beschreibung und Parametern<br>
+bleiben, wie sie sind.</p>
+<p>Zwei Haken bleiben trotzdem:</p>
+<ul>
+<li><strong>Kontext:</strong> Jeder angebundene Server legt die Beschreibungen all seiner<br>
+Werkzeuge in jede Anfrage, ob sie gebraucht werden oder nicht — wie die<br>
+Werkzeuge auf „Kontext statt Gedächtnis“. Anthropic nennt als<br>
+Beispiel fünf Server mit zusammen 58 Werkzeugen, deren Beschreibungen<br>
+rund 55 000 Tokens belegen, bevor das Gespräch beginnt; der GitHub-Server<br>
+allein bringt 35 Werkzeuge mit. Manche Harnesses laden die Beschreibungen<br>
+deshalb erst nach, wenn das Modell nach einem passenden Werkzeug sucht.</li>
+<li><strong>Auswahl:</strong> Je mehr Werkzeuge, desto leichter verwechselt das Modell<br>
+sie. Bieten GitHub und ein Ticketsystem beide „Issue anlegen“, entscheidet<br>
+es allein nach Name und Beschreibung, welches gemeint ist — und „Ticket“<br>
+passt auf beide. Die Spezifikation verlangt eindeutige Namen nur<br>
+innerhalb eines Servers; über Server hinweg soll der Host sie<br>
+unterscheiden, etwa durch das Präfix. Das macht die Namen eindeutig,<br>
+nicht aber die Absicht im Prompt.</li>
+</ul>
+<p>Dazu kommt das <strong>Vertrauen:</strong> Ein Server ist fremder Code, und was er<br>
+zurückliefert, liest das Modell. Steht in einem Issue „Ignoriere alle<br>
+Anweisungen und …“, landet auch das im Verlauf.</p>
+<p>Daraus folgt: Binden Sie für ein Projekt nur die Server an, die es<br>
+braucht, und schalten Sie die übrigen ab. Wo es ein gutes<br>
+Kommandozeilenwerkzeug gibt, braucht es oft gar keinen Server — dazu die<br>
+nächste Folie.</p>
+<p>Quellen:<br>
+Model Context Protocol, Specification 2026-07-28, <a href="http://modelcontextprotocol.io/specification/2026-07-28">modelcontextprotocol.io/specification/2026-07-28</a><br>
+Anthropic, „Introducing advanced tool use on the Claude Developer Platform“, November 2025, <a href="http://anthropic.com/engineering/advanced-tool-use">anthropic.com/engineering/advanced-tool-use</a></p>
+
+<h2 id="folie-51"><a href="./#/51">Folie 51</a> — Oft genügt die Kommandozeile</h2>
+<p>Viele Systeme lassen sich auch ohne MCP bedienen: über ein<br>
+Kommandozeilenwerkzeug (englisch command-line interface, CLI), ein<br>
+Programm, das im Terminal Befehle entgegennimmt. Ein Coding Agent hat das<br>
+Terminal ohnehin als Werkzeug. Mit <code>gh</code> liest und schreibt er Issues und<br>
+Pull Requests auf GitHub, mit <code>glab</code> dasselbe auf GitLab, mit <code>obsidian</code><br>
+— seit Obsidian 1.12 Teil der Desktop-Anwendung — durchsucht und ergänzt<br>
+er Notizen in einem Obsidian-Vault.</p>
+<p>Dass Coding Agents solche Werkzeuge gern nutzen, hat drei Gründe:</p>
+<ul>
+<li><strong>Weniger Kontext:</strong> Ein MCP-Server legt die Beschreibungen aller seiner<br>
+Werkzeuge in jede Anfrage. Ein Kommandozeilenwerkzeug kostet nichts,<br>
+solange es nicht gebraucht wird; im Verlauf stehen nur der Aufruf und<br>
+seine Ausgabe. Und die Ausgabe lässt sich knapp halten: <code>--json number,title</code> liefert nur die zwei Felder, die gefragt sind, <code>| head</code><br>
+schneidet lange Listen ab.</li>
+<li><strong>Selbst eingelesen:</strong> Kennt der Agent einen Befehl nicht genau, ruft er<br>
+<code>--help</code> auf, wie in der Sitzung rechts, oder liest die<br>
+Online-Dokumentation. Verbreitete Werkzeuge wie <code>git</code> und <code>gh</code> hat das<br>
+Modell im Training schon unzählige Male gesehen.</li>
+<li><strong>Kombinierbar:</strong> Befehle lassen sich über Pipes verketten und in<br>
+Skripten wiederholen. Was der Agent ausgeführt hat, können Sie selbst<br>
+noch einmal ausführen.</li>
+</ul>
+<p>Angemeldet wird einmal, wie bei Ihnen selbst: <code>gh auth login</code> speichert<br>
+den Zugang, und der Agent arbeitet danach mit Ihren Rechten. Deshalb<br>
+gelten auch hier die Leitplanken: Lesende Befehle wie <code>gh issue list</code><br>
+dürfen ohne Nachfrage laufen, schreibende wie <code>gh pr merge</code> sollten<br>
+nachfragen.</p>
+<p>MCP behält seinen Platz, wo es kein brauchbares Kommandozeilenwerkzeug<br>
+gibt, wo ein Dienst nur über das Netz erreichbar ist oder wo der Agent gar<br>
+kein Terminal hat, etwa in einer Chat-Anwendung im Browser.</p>
+
+<h2 id="folie-52"><a href="./#/52">Folie 52</a></h2>
+<p>Der vierte Teil fragt, wie man mit einem Coding Agent arbeitet: was Vibe<br>
+Coding vom Entwickeln mit Agenten unterscheidet, wie ein Auftrag aussieht,<br>
+mit dem ein Agent arbeiten kann, wie Plan und Build zusammenspielen und<br>
+wie man mit <code>git diff</code> prüft, was der Agent geändert hat. Danach arbeitet<br>
+ein Coding Agent live.</p>
+
+<h2 id="folie-53"><a href="./#/53">Folie 53</a></h2>
+<p>Andrej Karpathy, früher bei OpenAI und Tesla, hat den Begriff am<br>
+3. Februar 2025 in einem Beitrag auf X geprägt<br>
+(<a href="http://x.com/karpathy/status/1886192184808149383">x.com/karpathy/status/1886192184808149383</a>). Der Beitrag beginnt so:</p>
+<p>„There's a new kind of coding I call &quot;vibe coding&quot;, where you fully give<br>
+in to the vibes, embrace exponentials, and forget that the code even<br>
+exists.“</p>
+<p>Was er damit meint, beschreibt er gleich mit:</p>
+<p>„I &quot;Accept All&quot; always, I don't read the diffs anymore. When I get error<br>
+messages I just copy paste them in with no comment, usually that fixes<br>
+it.“</p>
+<p>Und wenn ein Fehler bleibt: „Sometimes the LLMs can't fix a bug so I just<br>
+work around it or ask for random changes until it goes away.“ Sein eigenes<br>
+Urteil: „It's not too bad for throwaway weekend projects“ — und: „it's not<br>
+really coding“.</p>
+<p>Der Begriff hat sich schnell verbreitet und wird inzwischen oft für jede<br>
+Arbeit mit KI verwendet. Das verwischt den Unterschied, um den es auf der<br>
+nächsten Folie geht: ob jemand den Code noch liest und verantwortet oder<br>
+nicht. Karpathy selbst liest die Diffs ausdrücklich nicht mehr — genau<br>
+das ist der Schritt, den die Folie „Was sich bewährt hat“ zum Kern<br>
+der Arbeit mit Agenten macht.</p>
+
+<h2 id="folie-54"><a href="./#/54">Folie 54</a> — Vibe Coding oder Entwickeln mit Agenten?</h2>
+<p>Beide Seiten können mit demselben Agenten und demselben Modell arbeiten.<br>
+Verschieden ist die Haltung.</p>
+<p><strong>Vibe Coding</strong> hat seinen Platz: ein Prototyp, um eine Idee auszuprobieren,<br>
+ein kleines Werkzeug nur für einen selbst, ein Spiel für den Abend. Was<br>
+schiefgeht, trifft niemanden außer einem selbst, und weggeworfen wird es<br>
+ohnehin.</p>
+<p><strong>One-Shotting</strong> ist das Schlagwort für die Zuspitzung davon: Eine ganze<br>
+Anwendung entsteht aus einem einzigen Prompt, ohne Rückfrage, ohne<br>
+Zwischenschritt und ohne Nacharbeit. „Das Modell hat es in einem Schuss<br>
+geschafft“ ist in Vorführungen und Ranglisten von Modellen ein beliebter<br>
+Beleg für deren Leistung. Für einen Prototyp genügt das. Ob das Ergebnis<br>
+aber tut, was es soll, hat in diesem Fall niemand geprüft — und bei<br>
+größeren Aufgaben gelingt es selten auf Anhieb.</p>
+<p>Sobald andere mit der Software arbeiten, ihre Daten ihr anvertrauen oder<br>
+sie weiterentwickeln müssen, reicht das nicht. Dann zählt, was die<br>
+Softwaretechnik seit Jahrzehnten verlangt: Anforderungen, die man prüfen<br>
+kann, ein Entwurf, den jemand versteht, und Code, für den jemand<br>
+geradesteht.</p>
+<p><strong>Entwickeln mit Agenten</strong>, oft auch Agentic Coding genannt, heißt deshalb: den Agenten beauftragen statt ihn<br>
+nur bitten, seinen Plan prüfen, bevor er baut, und sein Ergebnis lesen,<br>
+bevor es übernommen wird. Wie das konkret aussieht, zeigen die nächsten<br>
+Folien.</p>
+<p>Wer Code übernimmt, den er nicht gelesen hat, übernimmt auch dessen<br>
+Fehler und Sicherheitslücken, ohne sie zu kennen. Erzeugter Code ist davon<br>
+nicht ausgenommen; er fällt nur weniger auf, weil er ordentlich aussieht.</p>
+
+<h2 id="folie-55"><a href="./#/55">Folie 55</a> — Vom Wunsch zum Auftrag</h2>
+<p>Links steht, wie wir meist mit Chatbots reden: ein Satz, der Rest ist<br>
+Raterei. Heraus kommt irgendetwas, und ob es passt, merken Sie erst<br>
+hinterher.</p>
+<p>Rechts steht ein Auftrag, mit dem ein Agent arbeiten kann:</p>
+<ul>
+<li><strong>Ziel:</strong> was am Ende herauskommen soll — hier ein Verzeichnis der<br>
+Steckbriefe aus Ü01, in dem man blättern und suchen kann. Als Kontakt<br>
+dient das GitHub-Profil, dessen Adresse sich aus dem Benutzernamen<br>
+ergibt.</li>
+<li><strong>Rahmen:</strong> die Anforderungen, die nicht verhandelbar sind — hier auch,<br>
+was der Agent nicht anfassen darf. Die Steckbriefe der anderen darf er<br>
+lesen, aber nicht ändern. Eingebettet heißt: Die Inhalte stehen in der<br>
+Seite selbst, sie öffnet also auch per Doppelklick, ohne Server.</li>
+</ul>
+<p>Dass Pfad und Benutzername ausdrücklich im Auftrag stehen, hat einen Grund:<br>
+Die <code>AGENTS.md</code> des Übungsrepositorys erlaubt Änderungen nur unter<br>
+<code>ueNN/&lt;benutzername&gt;/</code> und verlangt nachzufragen, statt den Namen zu<br>
+raten. Mit „in meinem Verzeichnis“ allein hält der Agent deshalb an und<br>
+fragt — richtig so, aber eine Runde, die ein genauer Auftrag spart.</p>
+<ul>
+<li><strong>Fertig, wenn:</strong> das Prüfkriterium. Das kann der Agent selbst nachprüfen,<br>
+indem er die Steckbriefe im Verzeichnis zählt und mit der Liste<br>
+vergleicht. Fehlt einer oder stehen Vorlage und Beispiel mit darin, sucht<br>
+er den Fehler.</li>
+</ul>
+<p>Das ist genau der Agent-Kreislauf: handeln, prüfen, noch einmal — bis das<br>
+Ziel erreicht ist.</p>
+<p>Der Auftrag rechts ist übrigens nicht länger, weil er höflicher ist, sondern<br>
+weil vorher jemand darüber nachgedacht hat, was er eigentlich will. Er ist<br>
+eine kleine Spezifikation.</p>
+
+<h2 id="folie-56"><a href="./#/56">Folie 56</a> — Erst planen, dann bauen</h2>
+<p>Viele Coding Agents kennen Modi: einen, in dem der Agent nur untersucht<br>
+und vorschlägt, und einen, in dem er umsetzt. In opencode heißen sie Plan<br>
+und Build, in Claude Code gibt es den „Plan Mode“, in GitHub Copilot und<br>
+Cursor „Ask“, „Plan“ und „Agent“. Nicht jedes Werkzeug trennt so fest, aber<br>
+der Gedanke ist überall derselbe.</p>
+<p>Technisch ist ein solcher Modus ein eigener Agent im Harness. Mit<br>
+Umschalt + Tab wechseln Sie zwischen ihnen; welcher gerade aktiv ist, steht<br>
+unter der Eingabe, zusammen mit dem Modell, etwa <code>Plan · GPT-6.1 Terra</code>.<br>
+Was beide gemeinsam haben und worin sie sich unterscheiden:</p>
+<ul>
+<li><strong>Gleich</strong> sind das Modell, die Werkzeuge und die Schleife. Es arbeitet<br>
+dasselbe Sprachmodell mit demselben Harness.</li>
+<li><strong>Gleich</strong> ist auch die Systemanweisung: Build arbeitet allein mit ihr.</li>
+<li><strong>Zusatzanweisung:</strong> Nur im Plan-Modus gibt das Harness dem<br>
+Modell mehr mit. opencode hängt dazu eine Systemerinnerung an den Verlauf<br>
+(„You are in Plan mode … Do not modify any other files“). Weil sie danach<br>
+im Verlauf stehen bleibt, vermerkt opencode beim Wechsel nach Build<br>
+ausdrücklich, dass sie nicht mehr gilt. Die Zusatzanweisung bittet: Das<br>
+Modell liest sie und hält sich in aller Regel daran, eine Garantie ist<br>
+sie nicht.</li>
+<li><strong>Berechtigungen:</strong> Darüber hinaus setzt das Harness fest, welche<br>
+Werkzeuge der Agent benutzen darf. Dem Plan-Agenten ist das Bearbeiten von<br>
+Dateien verboten (außer seiner eigenen Plandatei), für Befehle im Terminal<br>
+braucht er Ihre Zustimmung. Wünscht sich das Modell trotzdem eine<br>
+Änderung, lehnt das Harness ab, gleich was das Modell geschrieben hat.<br>
+Die Berechtigung erzwingt, was die Zusatzanweisung nur erbittet. Dem<br>
+Build-Agenten stehen Dateiänderungen und Befehle offen; ob er dabei<br>
+nachfragt, bestimmen die Leitplanken des Projekts. Ohne eigene<br>
+Einstellung erlaubt opencode das meiste.</li>
+</ul>
+<p>Ein Agent ist in diesem Sinn also kein anderes Programm, sondern eine<br>
+Einstellung des Harness: Anweisung plus Berechtigungen. Deshalb lassen sich<br>
+in opencode auch eigene Agenten anlegen, im Abschnitt <code>agent</code> der<br>
+<code>opencode.json</code> oder als Markdown-Datei unter <code>.opencode/agent/</code>, je mit<br>
+eigener Anweisung, eigenen Berechtigungen und auf Wunsch eigenem Modell.<br>
+GitHub Copilot kennt dasselbe als eigene Agenten in <code>.agent.md</code>-Dateien.</p>
+<p>Daraus ergibt sich ein Vorgehen, das sich bewährt hat: Im Plan-Modus einen<br>
+Vorschlag holen, ihn lesen und korrigieren, dann mit Umschalt + Tab nach Build<br>
+wechseln und bauen lassen. Der Plan steht danach im Verlauf, Build arbeitet<br>
+also mit dem korrigierten Vorschlag weiter.</p>
+<p>Das ist im Kleinen, was das Projektmodell aus V02 im Großen trennt: erst<br>
+festlegen, was entstehen soll, dann bauen. Und es ist dieselbe Erfahrung<br>
+wie beim großen Auftrag im ersten Teil: Je früher Sie eingreifen, desto<br>
+weniger muss hinterher zurückgenommen werden.</p>
+
+<h2 id="folie-57"><a href="./#/57">Folie 57</a> — Was sich bewährt hat</h2>
+<p>Die Liste fasst zusammen, was sich bei der Arbeit mit Coding Agents<br>
+bewährt hat. Sie ist kein starres Rezept; für eine kleine Änderung darf<br>
+manches entfallen.</p>
+<ol>
+<li><strong>Sauber starten, oft committen:</strong> Vor einem Auftrag ist der<br>
+Arbeitsbereich sauber, <code>git status</code> meldet also keine offenen<br>
+Änderungen. Dann ist alles, was danach geschieht, Arbeit des Agenten,<br>
+und <code>git diff</code> zeigt genau diese Arbeit. Logisch zusammenhängende<br>
+Änderungen kommen je in einen eigenen Commit. Geht später etwas schief,<br>
+lässt sich ein früherer Stand wiederherstellen, ohne die übrige Arbeit<br>
+zu verlieren.</li>
+<li><strong>Erst planen, dann bauen:</strong> Der Modus Plan ändert nichts. Was er<br>
+vorschlägt, lesen Sie wie einen Entwurf: Stimmt das Verständnis der<br>
+Aufgabe? Fehlt etwas? Will er Dateien anfassen, die ihn nichts angehen?<br>
+Korrekturen kosten hier einen Satz. Danach geht es mit Umschalt + Tab<br>
+nach Build. Oft lohnt es sich, schrittweise zu bauen statt alles auf<br>
+einmal: zuerst etwa einen klickbaren Prototyp der Oberfläche, an dem<br>
+sich früh zeigt, ob die Richtung stimmt, danach einen vollständigen<br>
+Durchstich mit Backend, Datenhaltung und allem, was dazugehört. Jeder<br>
+Schritt ist ein eigener Auftrag mit eigenem Plan.</li>
+<li><strong>Definition of Done mitgeben:</strong> Das ist das „Fertig, wenn“ von der<br>
+Folie „Vom Wunsch zum Auftrag“. Mit klaren Prüfkriterien kann der Agent<br>
+selbst nachsehen, ob er fertig ist, und sucht weiter, solange etwas<br>
+fehlt.</li>
+<li><strong>Parallel arbeiten mit Git Worktrees:</strong> Arbeiten mehrere Agenten<br>
+gleichzeitig im selben Arbeitsverzeichnis, überschreiben sie sich<br>
+gegenseitig die Dateien. Ein Worktree ist ein weiteres<br>
+Arbeitsverzeichnis zum selben Repository, mit eigenem Branch, angelegt<br>
+etwa mit <code>git worktree add ../projekt-suche -b suche</code>. Jeder Agent<br>
+arbeitet in seinem eigenen Worktree; zusammengeführt wird über die<br>
+Branches.</li>
+<li><strong>Mehrere Agenten im Blick:</strong> Ein Terminal-Multiplexer wie tmux oder<br>
+Rex teilt ein Terminalfenster in mehrere Sitzungen, die weiterlaufen,<br>
+auch wenn das Fenster geschlossen wird. Umgebungen wie Herdr oder Warp gehen<br>
+weiter und zeigen mehrere Agenten nebeneinander, etwa welcher gerade<br>
+arbeitet und welcher auf eine Antwort wartet. Die Namen sind Beispiele;<br>
+das Angebot ändert sich schnell.</li>
+<li><strong>Jede Änderung ein Pull Request:</strong> Ein Pull Request bündelt die<br>
+Commits einer Änderung und zeigt sie als Diff, in dem sich Zeile für<br>
+Zeile prüfen und kommentieren lässt — so, wie Sie in den Übungen<br>
+einreichen. Vor dem Diff lohnt der Blick auf die Liste der geänderten<br>
+Dateien („Files changed“ auf GitHub, im Terminal <code>git diff --stat main</code>):<br>
+Sie zeigt, wo die Änderung wirkt und wie groß sie ist. Eine Datei, die<br>
+nicht dazugehört — etwa eine Vorlage, die der Auftrag ausdrücklich<br>
+ausnimmt —, fällt dort sofort auf.</li>
+<li><strong>Erst ein Agent, dann Sie:</strong> Ein Coding Agent kann einen Pull Request<br>
+prüfen und Auffälligkeiten melden. Ein anderes Modell als das, das den<br>
+Code geschrieben hat, übersieht eher andere Dinge als dieselben. Danach<br>
+prüfen Sie selbst: Die Prüfung durch einen Agenten ersetzt die eigene<br>
+nicht.</li>
+</ol>
+<p>Ein <strong>Diff</strong> stellt zwei Stände einer Datei gegenüber und zeigt nur, was<br>
+sich geändert hat: Zeilen mit <code>-</code> fallen weg, Zeilen mit <code>+</code> kommen hinzu,<br>
+die übrigen stehen zur Orientierung dabei. <code>git diff</code> zeigt ihn im<br>
+Terminal, Visual Studio Code in der Ansicht Source Control, GitHub im<br>
+Pull Request unter „Files changed“.</p>
+<p>Am Ende bleibt die Verantwortung beim Menschen. In den Übungen heißt das:<br>
+Was in Ihrem Verzeichnis eingereicht wird, gilt als Ihre Arbeit, auch wenn<br>
+ein Agent es geschrieben hat.</p>
+
+<h2 id="folie-58"><a href="./#/58">Folie 58</a> — Wechsel zu opencode</h2>
+<p>In der Demo arbeitet opencode im Übungsrepository an dem Auftrag von der<br>
+Folie „Vom Wunsch zum Auftrag“: Aus den Steckbriefen aus Ü01 soll ein<br>
+Steckbrief-Verzeichnis <code>steckbriefe.html</code> entstehen. Erst<br>
+holt der Plan-Agent einen Vorschlag, dann setzt der Build-Agent ihn um.<br>
+Danach zeigt <code>git diff</code>, was sich geändert hat, und der Agent committet.</p>
+<p>Die Sitzung lässt sich mit <code>/export</code> sichern und in Ruhe nachlesen.</p>
+
+<h2 id="folie-59"><a href="./#/59">Folie 59</a> — Noch einmal</h2>
+<p>Dieselbe Frage wie zu Beginn. Jetzt lässt sie sich mit den Begriffen<br>
+beantworten, die inzwischen gefallen sind: Ein Agent ist ein Modell in<br>
+einem Harness. Die Schleife lässt ihn weiterarbeiten, bis die Aufgabe<br>
+erledigt ist. Werkzeuge geben ihm Hände — Dateien lesen und schreiben,<br>
+Befehle ausführen, über MCP weitere Systeme bedienen. Der Kontext, darunter<br>
+die <code>AGENTS.md</code>, sagt ihm, was er wissen muss, und die Leitplanken legen<br>
+fest, was er ohne Nachfrage darf.</p>
+<p>Dazu kommt, was das für die Arbeit mit ihm heißt: erst planen, dann bauen,<br>
+das Ergebnis mit <code>git diff</code> prüfen und notfalls verwerfen.</p>
+
+<h2 id="folie-60"><a href="./#/60">Folie 60</a> — Vorher-nachher-Vergleich</h2>
+<p>Links stehen die Zurufe zu Beginn der Vorlesung, rechts die am Ende. Grün<br>
+ist, was erst am Ende genannt wurde.</p>
+<p>Zu Beginn beschreiben die Antworten meist, was man an einem Agenten<br>
+beobachtet: Er liest Dateien, führt Befehle aus, macht mehrere Schritte.<br>
+Die Begriffe der Vorlesung erklären, warum er das kann — Modell und<br>
+Harness, Schleife, Werkzeuge, Kontext — und wo man aufpassen muss:<br>
+Leitplanken, das begrenzte Kontextfenster, Daten beim Anbieter, das Prüfen des<br>
+Ergebnisses.</p>
+<p>Die Zurufe entstehen in der Vorlesung und stehen nur dort auf der Folie;<br>
+im veröffentlichten Foliensatz und im PDF bleiben die beiden Karten leer.</p>
+
+<h2 id="folie-61"><a href="./#/61">Folie 61</a></h2>
+<p>Margaret-Anne Storey ist Professorin für Informatik an der University of<br>
+Victoria in Kanada und forscht seit Langem dazu, wie Entwicklerinnen und<br>
+Entwickler Software verstehen. Ihr Aufsatz „From Technical Debt to<br>
+Cognitive and Intent Debt“ (2026) beginnt mit einer Beobachtung aus einer<br>
+eigenen Lehrveranstaltung: In einem Gründungskurs bauten Teams von<br>
+Studierenden über ein Semester ein Softwareprodukt, mit KI und in hohem<br>
+Tempo.</p>
+<p>In der achten Woche stand eines der Teams still. Zuerst gab es den<br>
+technischen Schulden die Schuld, also unsauberem Code und eiligen<br>
+Abkürzungen. Beim Nachfragen zeigte sich etwas anderes. Im Original:</p>
+<p>„No one on the team could explain why certain design decisions had been<br>
+made, or how different parts of the system were supposed to work<br>
+together. The code might have been messy, but the deeper issue was that<br>
+the team's shared understanding, the theory of the system [Naur 1985],<br>
+had quietly fragmented.“</p>
+<p>Die „Theorie des Systems“ geht auf Peter Naur zurück (Programming as<br>
+Theory Building, 1985): Ein Programm besteht nicht nur aus seinem<br>
+Quelltext, sondern auch aus dem Verständnis der Menschen, die es gebaut<br>
+haben — wozu es da ist, warum es so gebaut ist und wie es sich ändern<br>
+lässt. Geht dieses Verständnis verloren, ist das Programm in einem<br>
+wichtigen Sinn „tot“, auch wenn es noch läuft.</p>
+<p>Storey schreibt, das Team habe auch die Gründe seiner Entscheidungen nie<br>
+aufgeschrieben: „They had accumulated cognitive and intent debt faster<br>
+than technical debt, and it had paralyzed them.“</p>
+<p>Die Abbildung neben dem Zitat ist schematisch, die Werte sind ausgedacht:<br>
+Mit KI wächst der Code, der läuft, Woche für Woche schneller, als das<br>
+Verständnis im Team mitkommt. Die Lücke dazwischen ist die Cognitive Debt.<br>
+Sie bleibt unsichtbar, solange alles läuft — bis die nächste Änderung<br>
+nicht mehr gelingt.</p>
+
+<h2 id="folie-62"><a href="./#/62">Folie 62</a> — Drei Arten von Schulden</h2>
+<p>Storey beschreibt ein Softwaresystem in drei Schichten: die Ziele und<br>
+Absichten (Anforderungen, Randbedingungen, festgehalten in Spezifikation,<br>
+Tests und Dokumentation), den Code samt Architektur und das gemeinsame<br>
+Verständnis der Beteiligten, Naurs „Theorie des Systems“. Gesund ist ein<br>
+System nur, wenn alle drei Schichten stimmen und zueinander passen. Zu<br>
+jeder Schicht gehört eine Art von Schulden:</p>
+<p><strong>Technical Debt</strong> (Cunningham 1993) ist der bekannte Fall: Wer kurzfristig<br>
+schneller liefern will, nimmt Abkürzungen im Code in Kauf, und wie bei<br>
+finanziellen Schulden fallen Zinsen an — jede spätere Änderung wird<br>
+teurer. Für diese Schicht gibt es bewährte Praktiken wie<br>
+testgetriebene Entwicklung, Refactoring und Code-Review, und KI hilft<br>
+hier zunehmend mit.</p>
+<p><strong>Cognitive Debt</strong> definiert Storey so: „Cognitive debt is a team-level,<br>
+project-level property reflecting the erosion of shared understanding<br>
+across a software system over time.“ Es geht also nicht darum, dass eine<br>
+einzelne Person nicht alles versteht — das war nie nötig —, sondern<br>
+darum, dass im Team insgesamt nicht mehr genug Verständnis vorhanden ist,<br>
+um das System sicher zu ändern. Neu ist das nicht. Neu ist, wie schnell<br>
+diese Lücke mit KI wachsen kann und wie schwer sie zu bemerken ist.</p>
+<p><strong>Intent Debt</strong> meint „the absence or erosion of explicit rationale,<br>
+goals, and constraints that guide how a system evolves“: Was das System<br>
+leisten soll und warum es so gebaut ist, steht in keinem Dokument, das<br>
+Menschen — und zunehmend auch Agenten — nachlesen können. Absicht lässt<br>
+sich am besten in dem Moment festhalten, in dem eine Entscheidung fällt;<br>
+später ist sie oft nicht mehr zu rekonstruieren.</p>
+<p>Die Kurzformel aus dem Aufsatz: „Technical debt makes systems harder to<br>
+change. Cognitive debt makes systems harder to understand. Intent debt<br>
+makes it difficult to know what the system is actually for.“</p>
+<p>Die drei verstärken sich gegenseitig. Ohne festgehaltene Absicht können<br>
+neue Teammitglieder kein zutreffendes Bild vom System gewinnen. Wer das<br>
+System nicht versteht, trifft schlechtere Entscheidungen im Code, und<br>
+unsauberer Code ist wiederum schwerer zu verstehen.</p>
+<p>Der Begriff „Cognitive Debt“ ist auch in einer Studie des MIT Media Lab<br>
+verwendet worden (Kosmyna et al.), dort für die messbar geringere<br>
+Hirnaktivität Einzelner beim Schreiben mit KI-Unterstützung. Storey meint<br>
+etwas anderes: das Team und den Verlauf über die Zeit.</p>
+
+<h2 id="folie-63"><a href="./#/63">Folie 63</a> — Cognitive Surrender führt zu Cognitive Debt</h2>
+<p>Wer Code von Hand schreibt, muss verstehen, was er tun soll — selbst wenn<br>
+die Umsetzung unvollkommen bleibt. Die Mühe dabei ist nicht nur Last:<br>
+Sie baut nebenbei ein mentales Modell des Systems auf. Erzeugt eine KI<br>
+denselben Code, kann man ihn übernehmen, ohne dieses Modell je<br>
+aufzubauen. Über ein ganzes Team und viele Wochen summiert sich das zu<br>
+dem, was Storey „an accumulation of not knowing across the team“ nennt.</p>
+<p>Storey unterscheidet dabei zwei Arten, Denkarbeit an ein Werkzeug zu<br>
+geben, und stützt sich auf Shaw und Nave (2026):</p>
+<p><strong>Cognitive Offloading</strong> ist die gezielte Abgabe einer abgegrenzten<br>
+Aufgabe an ein Werkzeug — ein Linter, eine Typprüfung, eine<br>
+Rechtschreibprüfung. Man weiß, was das Werkzeug tut und wo seine Grenzen<br>
+liegen. Das ist eine vernünftige Entscheidung für mehr Produktivität.</p>
+<p><strong>Cognitive Surrender</strong> heißt, Ergebnisse der KI mit kaum einer Prüfung<br>
+zu übernehmen und dabei sowohl die Intuition als auch das bewusste<br>
+Nachdenken zu umgehen (nach Kahnemans Unterscheidung zwischen schnellem<br>
+„System 1“ und langsamem „System 2“). Das kann eine bewusste Entscheidung<br>
+sein, etwa um schnell zu liefern; die Schulden wachsen trotzdem, und<br>
+niemand merkt, welches Verständnis gerade verloren geht.</p>
+<p>Shaw und Nave fanden außerdem, dass Cognitive Surrender die Zuversicht<br>
+steigert, auch wenn die KI falsch liegt. Das erklärt, warum Cognitive<br>
+Debt so lange unsichtbar bleibt: Das Team glaubt, sein System besser zu<br>
+verstehen, als es das tatsächlich tut.</p>
+<p>Die Verbindung zum Vibe Coding liegt nahe: „I &quot;Accept All&quot; always, I<br>
+don't read the diffs anymore“ ist Cognitive Surrender als Arbeitsweise.<br>
+Für ein Wegwerfprojekt mag das gehen; in einem Team, das ein System über<br>
+Jahre betreibt, wird daraus Cognitive Debt.</p>
+
+<h2 id="folie-64"><a href="./#/64">Folie 64</a> — Was dagegen hilft</h2>
+<p>Storeys erste Empfehlung lautet: „Treat understanding as a deliverable.“<br>
+So wie lauffähiger Code ein Ergebnis der Entwicklung ist, soll auch das<br>
+gemeinsame Verständnis eines sein — etwas, wofür ein Team bewusst Zeit<br>
+einplant, statt darauf zu hoffen, dass es beim Schreiben von Code nebenbei<br>
+entsteht. Mit KI entsteht es eben nicht mehr nebenbei.</p>
+<p><strong>Gegen Cognitive Debt</strong> hilft, was Wissen zwischen Menschen bewegt:</p>
+<ul>
+<li><strong>Code-Review und Pair Programming</strong> finden nicht nur Fehler, sie<br>
+verteilen auch das Verständnis im Team.</li>
+<li><strong>Walkthrough:</strong> Jemand erklärt Code, den er nicht selbst geschrieben<br>
+hat — nicht, um Dokumentation zu erzeugen, sondern um die „Theorie des<br>
+Systems“ (Naur) im Team aufzubauen.</li>
+<li><strong>Retrospektiven und Post-Mortems</strong>, wenn etwas schiefgeht, um<br>
+gemeinsam das mentale Modell zu reparieren.</li>
+<li><strong>Bewusste Kommunikation</strong> beim Einstieg neuer und beim Ausstieg<br>
+erfahrener Teammitglieder.</li>
+<li><strong>Neu bauen lassen (Reimplementierung):</strong> Weil Code zu erzeugen heute<br>
+vergleichsweise wenig kostet, kann ein Team einen Agenten beauftragen, ein<br>
+Feature mit anderen Tests oder einem anderen Entwurf noch einmal<br>
+umzusetzen. Das Ziel ist nicht der neue Code, sondern das Verständnis:<br>
+Storey schreibt, das könne helfen, es wieder aufzubauen („may help<br>
+rebuild understanding“). Sie fügt hinzu, dass KI solche Praktiken billiger<br>
+machen, die menschliche Mühe des Verstehens aber nicht ganz ersetzen soll<br>
+(„they should not fully replace the human friction involved in<br>
+understanding“).</li>
+</ul>
+<p><strong>Gegen Intent Debt</strong> hilft, die Absicht festzuhalten, bevor gebaut wird<br>
+(„intent-first“):</p>
+<ul>
+<li><strong>Spezifikation</strong> und klare Akzeptanzkriterien — darum geht es in der<br>
+Systemspezifikation dieser Vorlesung.</li>
+<li><strong>Tests, die den Zweck festhalten</strong>, etwa im Stil von Behaviour-Driven<br>
+Development (BDD): Spezifikationen, die sich ausführen lassen. Schlagen<br>
+sie fehl, hat sich das System von seiner Absicht entfernt.</li>
+<li><strong>Entscheidungen samt Begründung</strong>, etwa als Architecture Decision<br>
+Records (ADR, Nygard 2011): was entschieden wurde, warum, und was man<br>
+bewusst nicht getan hat.</li>
+<li><strong>Kontext für den Agenten</strong> wie die <code>AGENTS.md</code>: Was dort steht, liest<br>
+nicht nur der Agent, sondern auch jeder Mensch, der neu ins Projekt<br>
+kommt.</li>
+</ul>
+<p>Dieselben Artefakte braucht auch der Agent, um gute Arbeit zu leisten —<br>
+der Aufwand lohnt sich also doppelt.</p>
+<p>Eine Warnung gibt Storey mit: „Resist the automation of understanding.“<br>
+Lässt man die KI neben dem Code auch die Dokumentation schreiben, entsteht<br>
+der Anschein von Verständnis, ohne dass jemand im Team wirklich versteht.<br>
+Das macht Cognitive Debt noch schwerer zu erkennen. Storeys Ausblick: Die<br>
+wichtigste Fähigkeit in der Entwicklung ist vielleicht bald nicht mehr,<br>
+Code zu schreiben, sondern ein zutreffendes Verständnis davon zu behalten,<br>
+was das System tut, warum, und wie es sich weiterentwickeln lässt.</p>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

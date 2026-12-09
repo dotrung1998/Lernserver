@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projektplanung Data Analytics · Lernserver</title>
+<meta name="description" content="Lernserver zum Seminar Projektplanung Data Analytics (JLU Gießen, WiSe 2026/27, Gruppe 11). Offline lesbar, jede Nachricht mit Quelle.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%235865f2'/%3E%3Cpath d='M3 11l2-6 2 4 2-4 2 6' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --rail:#1e1f22; --sidebar:#2b2d31; --bg:#313338; --bg-alt:#2e3035;
+    --panel:#2b2d31; --code:#1e1f22; --input:#383a40; --line:#3f4147;
+    --text:#dbdee1; --strong:#f2f3f5; --muted:#949ba4; --faint:#7c828a;
+    --blurple:#5865f2; --blurple-soft:rgba(88,101,242,.16);
+    --green:#23a55a; --yellow:#f0b232; --red:#f23f43; --pink:#eb459e;
+    --teal:#1abc9c; --link:#00a8fc; --violet:#a98bff;
+    --radius:8px;
+    --font:"gg sans","Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{height:100%}
+  body{
+    margin:0;overflow:hidden;background:var(--bg);color:var(--text);
+    font-family:var(--font);font-size:15px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,kbd,pre{font-family:var(--mono)}
+  ::selection{background:rgba(88,101,242,.45);color:#fff}
+  :focus-visible{outline:2px solid var(--blurple);outline-offset:2px}
+
+  .app{display:flex;height:100dvh;overflow:hidden;transition:padding-right .2s ease}
+  @media (min-width:1200px){
+    body.th-panel-on .app{padding-right:min(408px,100vw)}
+    body.th-panel-on .members{display:none}
+  }
+
+  /* ---------- Server rail ---------- */
+  .rail{
+    width:72px;flex:0 0 72px;background:var(--rail);display:flex;flex-direction:column;
+    align-items:center;gap:8px;padding:10px 0;overflow-y:auto;scrollbar-width:none;
+  }
+  .rail::-webkit-scrollbar{display:none}
+  .server{
+    width:48px;height:48px;border-radius:16px;background:var(--blurple);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:.5px;
+    cursor:pointer;transition:border-radius .15s,background .15s;border:0;
+  }
+  .server:hover{border-radius:14px;background:#4752c4}
+  .rail-sep{width:32px;height:2px;background:#35373c;border-radius:1px;margin:2px 0}
+  .rail-btn{
+    width:48px;height:48px;border-radius:50%;background:#313338;color:var(--text);
+    display:grid;place-items:center;border:0;cursor:pointer;transition:border-radius .15s,background .15s,color .15s;
+  }
+  .rail-btn:hover,.rail-btn.active{border-radius:14px;background:var(--blurple);color:#fff}
+  .rail-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rail-spacer{flex:1}
+  .rail-avatar{width:40px;height:40px;border-radius:50%;background:#23a55a;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+
+  /* ---------- Channel sidebar ---------- */
+  .channels{
+    width:248px;flex:0 0 248px;background:var(--sidebar);display:flex;flex-direction:column;
+    border-right:1px solid rgba(0,0,0,.15);z-index:30;
+  }
+  .ch-head{
+    height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 12px;border-bottom:1px solid rgba(0,0,0,.2);font-weight:600;font-size:15px;
+    box-shadow:0 1px 0 rgba(0,0,0,.15);gap:8px;
+  }
+  .ch-head span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ch-close{display:none}
+  .ch-scroll{flex:1;overflow-y:auto;padding:0 8px 12px;scrollbar-width:thin;scrollbar-color:#1a1b1e transparent}
+  .ch-scroll::-webkit-scrollbar{width:8px}
+  .ch-scroll::-webkit-scrollbar-thumb{background:#1a1b1e;border-radius:4px}
+  .cat{
+    display:flex;align-items:center;gap:4px;margin:16px 4px 4px;padding:0 4px;
+    font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);
+    user-select:none;
+  }
+  .cat svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2.5;opacity:.8}
+  .chan{
+    width:100%;display:flex;align-items:center;gap:6px;padding:6px 8px;margin:1px 0;
+    border:0;border-radius:4px;background:transparent;color:var(--muted);
+    font-size:15px;line-height:20px;text-align:left;cursor:pointer;position:relative;
+  }
+  .chan:hover{background:#35373c;color:var(--text)}
+  .chan.active{background:#404249;color:var(--strong)}
+  .chan .hash{font-size:19px;color:var(--faint);line-height:1;flex:0 0 auto;font-weight:500}
+  .chan.active .hash{color:var(--strong)}
+  .chan .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chan .check{margin-left:auto;font-size:11px;color:var(--green);flex:0 0 auto}
+  .side-foot{border-top:1px solid rgba(0,0,0,.2);padding:10px 12px;font-size:12px;color:var(--muted)}
+  .side-foot .bar{height:6px;border-radius:999px;background:#1e1f22;overflow:hidden;margin:6px 0}
+  .side-foot .bar i{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .25s}
+  .side-foot b{color:var(--text);font-weight:600}
+  .side-foot .stand{margin-top:6px;font-size:11px;color:var(--faint)}
+
+  /* ---------- Chat ---------- */
+  .chat{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+  .chat-head{
+    height:48px;flex:0 0 48px;display:flex;align-items:center;gap:10px;padding:0 14px;
+    border-bottom:1px solid rgba(0,0,0,.2);box-shadow:0 1px 0 rgba(0,0,0,.08);z-index:2;
+  }
+  .menu-btn{display:none;width:30px;height:30px;border-radius:4px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+  .menu-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+  .chat-title{display:flex;align-items:center;gap:2px;font-weight:600;color:var(--strong);white-space:nowrap;min-width:0}
+  .chat-title .hash{font-size:22px;color:var(--muted);font-weight:500}
+  .chat-title span.t{overflow:hidden;text-overflow:ellipsis}
+  .chat-topic{
+    color:var(--muted);font-size:13px;padding-left:10px;margin-left:4px;border-left:1px solid var(--line);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+  .head-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .icon-btn{
+    width:32px;height:32px;border-radius:4px;border:0;background:transparent;color:var(--muted);
+    display:grid;place-items:center;cursor:pointer;
+  }
+  .icon-btn:hover{background:#35373c;color:var(--text)}
+  .icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .read-btn{
+    border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:4px;
+    font-size:12px;padding:4px 9px;cursor:pointer;white-space:nowrap;
+  }
+  .read-btn:hover{color:var(--text);border-color:#5c5f66}
+  .read-btn.on{color:#b6f0c8;border-color:rgba(35,165,90,.5);background:rgba(35,165,90,.12)}
+
+  .chat-scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#1a1b1e transparent;scroll-behavior:smooth}
+  .chat-scroll::-webkit-scrollbar{width:12px}
+  .chat-scroll::-webkit-scrollbar-thumb{background:#1a1b1e;border-radius:6px;border:3px solid var(--bg)}
+  .view{max-width:1060px;margin:0 auto;padding:18px 16px 28px}
+  .view[hidden]{display:none}
+  .chan-meta{
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;
+    font-size:12px;color:var(--muted);
+  }
+  .pill{background:#2b2d31;border:1px solid #3a3c42;border-radius:999px;padding:2px 9px;font-size:12px;color:#b9bfc7}
+  .pill.src{border-color:rgba(0,168,252,.3);color:#8fd3f7}
+  .hero{padding:6px 0 14px}
+  .hero h1{margin:0 0 6px;font-size:26px;line-height:1.25;color:var(--strong);letter-spacing:-.2px}
+  .hero p{margin:6px 0;color:#c6cbd1;max-width:78ch}
+  .divider{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:var(--faint);font-size:12px}
+  .divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
+
+  /* ---------- Messages ---------- */
+  .msg{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:8px 10px;border-radius:6px;position:relative;margin:2px 0}
+  .msg:hover{background:rgba(0,0,0,.08)}
+  .msg.hit{animation:flash 2.2s ease-out}
+  @keyframes flash{0%{background:rgba(88,101,242,.35)}100%{background:transparent}}
+  .avatar{
+    width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+    font-weight:600;font-size:13px;color:#fff;background:var(--av,#5865f2);flex:0 0 40px;
+    user-select:none;margin-top:2px;
+  }
+  .body{min-width:0}
+  .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+  .author{font-weight:600;color:var(--ac,var(--strong));font-size:15px}
+  .tag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding:1px 5px;border-radius:3px;background:var(--blurple);color:#fff;line-height:1.4}
+  .tag.bot{background:#5865f2}
+  .tag.doz{background:#f0b232;color:#2b2d31}
+  .tag.arch{background:#23a55a}
+  .time{font-size:12px;color:var(--faint)}
+  .text{font-size:15px;color:var(--text);overflow-wrap:anywhere}
+  .text p{margin:0 0 8px}
+  .text p:last-child{margin-bottom:0}
+  .text ul,.text ol{margin:6px 0 8px;padding-left:22px}
+  .text li{margin:3px 0}
+  .text strong{color:var(--strong);font-weight:600}
+  .text em{color:#e3e6ea}
+  .text a{color:var(--link)}
+  .text code{background:var(--code);padding:1px 5px;border-radius:3px;font-size:13px;color:#e8e9eb;border:1px solid #2a2c31}
+  .text pre{background:var(--code);border:1px solid #2a2c31;border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:8px 0;color:#d7dbe0}
+  .text pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit}
+  div.src{
+    margin-top:8px;font-size:11.5px;color:var(--faint);line-height:1.45;
+    border-left:2px solid #3a3c42;padding-left:8px;
+  }
+  div.src a{color:#7fb4cd}
+  div.src b{color:#9aa2ab;font-weight:600}
+  .quote{
+    margin:8px 0;padding:8px 12px;border-left:3px solid var(--blurple);background:rgba(88,101,242,.08);
+    border-radius:0 4px 4px 0;color:#cdd2d8;font-style:italic;
+  }
+  .quote .who{display:block;margin-top:4px;font-style:normal;font-size:12px;color:var(--faint)}
+
+  .msg-tools{margin-left:auto;display:flex;gap:2px;opacity:0;transition:opacity .12s}
+  .msg:hover .msg-tools,.msg:focus-within .msg-tools{opacity:1}
+  .star{width:26px;height:26px;border:0;border-radius:4px;background:#2b2d31;color:var(--muted);cursor:pointer;font-size:13px;line-height:1}
+  .star:hover{color:var(--yellow)}
+  .star.on{color:var(--yellow);background:rgba(240,178,50,.12)}
+
+  /* Embeds, figures, tables */
+  .embed{background:#2b2d31;border-left:4px solid var(--ec,var(--blurple));border-radius:4px;padding:10px 12px;margin:8px 0;max-width:760px}
+  .embed-title{font-weight:600;color:var(--strong);font-size:13.5px;margin-bottom:6px}
+  .embed .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 16px}
+  .field .fn{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:600}
+  .field .fv{font-size:13.5px;color:#cfd4da}
+  .embed-footer{margin-top:8px;font-size:11px;color:var(--faint);border-top:1px solid #3a3c42;padding-top:6px}
+  .fig{background:#2b2d31;border:1px solid #3a3c42;border-radius:8px;padding:12px;margin:10px 0;max-width:820px;overflow-x:auto}
+  .fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+  .fig-cap{font-size:11.5px;color:var(--faint);margin-top:8px;line-height:1.45}
+  .tbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;max-width:820px;overflow-wrap:normal}
+  .tbl th,.tbl td{overflow-wrap:break-word}
+  .tbl th,.tbl td{border:1px solid #3f4147;padding:5px 8px;text-align:left;vertical-align:top}
+  .tbl th{background:#2b2d31;color:#e6e8eb;font-weight:600;font-size:12.5px}
+  .tbl td{background:#33353a}
+  .tbl code{font-size:12px}
+  .tbl .num{text-align:right;white-space:nowrap}
+
+  /* CSS diagrams */
+  .dgm{display:flex;flex-direction:column;gap:6px;align-items:center;margin:6px 0}
+  .dgm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;justify-content:center;width:100%}
+  .node{
+    background:#383a40;border:1px solid #4a4d55;border-radius:7px;padding:6px 10px;
+    font-size:12.5px;line-height:1.35;color:#dfe3e8;min-width:120px;max-width:230px;text-align:center;
+  }
+  .node b{display:block;color:#fff;font-size:12.5px;font-weight:600}
+  .node .sm{display:block;font-size:11px;color:var(--muted)}
+  .node.start{background:#23a55a;border-color:#23a55a;color:#fff;border-radius:999px;min-width:0;padding:3px 12px;font-size:12px}
+  .node.end{background:#f23f43;border-color:#f23f43;color:#fff;border-radius:999px;min-width:0;padding:3px 12px;font-size:12px}
+  .node.dec{background:#3b3d44;border-color:#6b6f78;transform:none;border-radius:4px;position:relative}
+  .node.ghost{background:#2b2d31;border-style:dashed;color:#b9bfc7}
+  .arrow{color:#8b919a;font-size:14px;line-height:1;padding:1px 0;text-align:center}
+  .lanes{display:flex;gap:10px;align-items:flex-start;width:100%;overflow-x:auto}
+  .lane{flex:1 1 0;min-width:190px;background:#2f3136;border:1px solid #3d3f45;border-radius:6px;padding:8px}
+  .lane h5{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:center;font-weight:700}
+  .lane .node{max-width:none}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chip{font-size:12px;border:1px solid #4a4d55;border-radius:999px;padding:2px 9px;color:#cfd4da;background:#383a40;white-space:nowrap;line-height:1.5;display:inline-flex;align-items:center}
+
+  /* ---------- Sprache pro Nachricht ---------- */
+  .lang-tabs{
+    display:inline-flex;flex:0 0 auto;align-self:center;margin-left:2px;
+    border:1px solid #454850;border-radius:5px;overflow:hidden;background:#2b2d31;
+  }
+  .lang-tabs .lt{
+    border:0;background:transparent;color:var(--muted);cursor:pointer;
+    font-size:10.5px;font-weight:600;letter-spacing:.04em;line-height:1.6;padding:1px 7px;
+  }
+  .lang-tabs .lt:hover{background:#383a40;color:var(--text)}
+  .lang-tabs .lt.on{background:var(--blurple);color:#fff}
+  .text > .lang{display:block}
+
+  /* ---------- Threads und Notizen ---------- */
+  .threads{
+    position:fixed;top:0;right:0;bottom:0;width:min(408px,100vw);
+    background:var(--sidebar);border-left:1px solid rgba(0,0,0,.35);
+    box-shadow:-12px 0 32px rgba(0,0,0,.4);z-index:70;display:flex;flex-direction:column;
+    transform:translateX(102%);transition:transform .2s ease,visibility .2s;visibility:hidden;
+  }
+  .threads.on{transform:none;visibility:visible}
+  .th-head{
+    height:48px;flex:0 0 48px;display:flex;align-items:center;gap:8px;padding:0 12px;
+    border-bottom:1px solid rgba(0,0,0,.25);color:var(--strong);font-size:15px;font-weight:600;
+  }
+  .th-head .th-ico{width:17px;height:17px;flex:0 0 17px;stroke:currentColor;fill:none;stroke-width:2;opacity:.9}
+  .th-head .th-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .th-head .th-chan{color:var(--muted);font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto;max-width:42%}
+  .th-head button{
+    margin-left:auto;width:28px;height:28px;flex:0 0 28px;border:0;border-radius:4px;background:transparent;
+    color:var(--muted);cursor:pointer;font-size:19px;line-height:1;display:grid;place-items:center;
+  }
+  .th-head button:hover{background:#35373c;color:var(--text)}
+  .th-head button.th-back-btn{margin-left:0;margin-right:0;font-size:16px;color:var(--muted)}
+  .th-head button.th-back-btn:hover{background:#35373c;color:var(--text)}
+  .th-body{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:#1a1b1e transparent}
+  .th-body::-webkit-scrollbar,.th-scroll::-webkit-scrollbar{width:8px}
+  .th-body::-webkit-scrollbar-thumb,.th-scroll::-webkit-scrollbar-thumb{background:#1a1b1e;border-radius:4px}
+  .th-hint{font-size:11.5px;color:var(--faint);line-height:1.5}
+  .th-new{display:flex;flex-direction:column;gap:8px}
+  .th-new input{
+    width:100%;background:var(--input);border:1px solid #3f4147;border-radius:6px;color:var(--text);
+    font-family:inherit;font-size:13px;padding:9px 10px;
+  }
+  .th-new input::placeholder{color:#7c828a}
+  .th-new input:focus{outline:2px solid rgba(88,101,242,.6);outline-offset:1px;border-color:transparent}
+  .th-new button{
+    align-self:flex-start;border:0;border-radius:4px;background:var(--blurple);color:#fff;
+    font-family:inherit;font-size:13px;font-weight:600;padding:7px 13px;cursor:pointer;
+  }
+  .th-new button:hover{background:#4752c4}
+  .th-list{display:flex;flex-direction:column;gap:8px}
+  .th-row{display:flex;align-items:flex-start;gap:8px;background:#313338;border:1px solid #3d3f45;border-radius:6px;padding:9px 10px}
+  .th-open{flex:1;min-width:0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer;padding:0;font-family:inherit}
+  .th-open b{display:block;color:var(--strong);font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .th-open span{display:block;font-size:11px;color:var(--faint);margin-top:3px}
+  .th-open:hover b{color:#c9cdfb}
+  .th-del{border:0;background:none;color:var(--faint);cursor:pointer;font-size:11px;padding:2px;font-family:inherit}
+  .th-del:hover{color:var(--red)}
+  .th-view{flex:1;min-height:0;display:flex;flex-direction:column}
+  .th-meta{padding:9px 12px 0;font-size:11.5px;color:var(--faint);line-height:1.45}
+  .th-scroll{flex:1;min-height:0;overflow-y:auto;padding:2px 12px 10px;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:#1a1b1e transparent}
+  .th-day{display:flex;align-items:center;gap:8px;margin:12px 0 8px;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+  .th-day::before,.th-day::after{content:"";height:1px;background:#3a3c42;flex:1}
+  .th-day span{flex:0 0 auto}
+  .th-day i{flex:0 0 auto;font-style:normal;background:var(--red);color:#fff;border-radius:3px;padding:1px 5px;font-size:9px;font-weight:700;letter-spacing:.05em}
+  .th-msg{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:5px 0;position:relative}
+  .th-note-del{
+    position:absolute;right:0;top:4px;border:0;border-radius:4px;background:#313338;color:var(--faint);
+    font-family:inherit;font-size:10.5px;line-height:1.4;padding:2px 6px;cursor:pointer;
+    opacity:0;transition:opacity .12s;
+  }
+  .th-msg:hover .th-note-del,.th-note-del:focus-visible{opacity:1}
+  @media (hover:none){.th-note-del{opacity:.8}}
+  .th-note-del:hover{color:var(--red);background:#3a3c42}
+  .th-msg .av{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;flex:0 0 28px}
+  .th-msg .who{font-size:12.5px;font-weight:600;color:var(--strong)}
+  .th-msg .who time{font-weight:400;font-size:10.5px;color:var(--faint);margin-left:6px}
+  .th-msg .tx{font-size:13px;color:#d6dae0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+  .th-composer{flex:0 0 auto;border-top:1px solid rgba(0,0,0,.25);padding:10px 12px;display:flex;gap:8px;align-items:flex-end}
+  .th-composer textarea{
+    flex:1;min-height:38px;max-height:120px;background:var(--input);border:1px solid #3f4147;border-radius:6px;
+    color:var(--text);font-family:inherit;font-size:13px;padding:8px 9px;resize:none;line-height:1.45;
+  }
+  .th-composer textarea::placeholder{color:#7c828a}
+  .th-composer textarea:focus{outline:2px solid rgba(88,101,242,.6);outline-offset:1px;border-color:transparent}
+  .th-composer button{
+    flex:0 0 auto;height:38px;border:0;border-radius:4px;background:var(--blurple);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:inherit;font-size:12.5px;font-weight:600;padding:0 13px;cursor:pointer;align-self:flex-end;
+  }
+  .th-composer button:hover{background:#4752c4}
+
+  /* Threads in der Kanalliste und als Karte im Kanal */
+  .chan-threads{display:flex;flex-direction:column}
+  .th-side{
+    width:100%;display:flex;align-items:center;gap:5px;padding:3px 8px 3px 26px;margin:1px 0;
+    border:0;border-radius:4px;background:transparent;color:var(--muted);cursor:pointer;
+    font-family:inherit;font-size:13.5px;line-height:18px;text-align:left;position:relative;
+  }
+  .th-side:hover{background:#35373c;color:var(--text)}
+  .th-side.active{background:#404249;color:var(--strong)}
+  .th-side .g{flex:0 0 auto;color:var(--faint);font-size:12px;line-height:1}
+  .th-side .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .th-side .num{margin-left:auto;font-size:10.5px;color:var(--faint);flex:0 0 auto}
+  .th-card{
+    margin:6px 0 12px 56px;max-width:660px;padding:9px 11px;cursor:pointer;
+    background:#2b2d31;border:1px solid #3d3f45;border-radius:8px;
+  }
+  .th-card:hover{border-color:#4a4d55;background:#303237}
+  .th-card-head{display:flex;align-items:center;gap:7px;min-width:0;color:var(--strong);font-size:13.5px}
+  .th-card-head svg{width:15px;height:15px;flex:0 0 15px;stroke:currentColor;fill:none;stroke-width:2;opacity:.85}
+  .th-card-head b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .th-card-count{margin-left:auto;color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap;flex:0 0 auto}
+  .th-card-prev{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:12.5px;color:#c4cad1;min-width:0}
+  .th-card-prev .av{width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:9px;font-weight:700;flex:0 0 18px}
+  .th-card-prev .who{color:var(--strong);font-weight:600;white-space:nowrap;flex:0 0 auto}
+  .th-card-prev .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .th-card-prev time{margin-left:auto;color:var(--faint);font-size:11px;white-space:nowrap;flex:0 0 auto;padding-left:8px}
+  .msg-th{
+    width:26px;height:26px;border:0;border-radius:4px;background:#2b2d31;color:var(--muted);
+    cursor:pointer;font-size:13px;line-height:1;
+  }
+  .msg-th:hover{color:#c9cdfb;background:rgba(88,101,242,.16)}
+
+  /* Quiz */
+  .quiz{background:#2b2d31;border:1px solid #3a3c42;border-radius:8px;padding:12px 14px;margin:10px 0;max-width:820px}
+  .quiz .q{font-weight:600;color:#f0f2f4;margin-bottom:8px;font-size:14px}
+  .quiz .opts{display:flex;flex-direction:column;gap:6px}
+  .opt{
+    text-align:left;border:1px solid #454850;background:#34363c;color:#dfe3e8;border-radius:6px;
+    padding:7px 10px;font-size:13.5px;cursor:pointer;line-height:1.4;
+  }
+  .opt:hover{border-color:#5b5f68;background:#3a3d43}
+  .opt.ok{border-color:#23a55a;background:rgba(35,165,90,.16);color:#d8f5e2}
+  .opt.no{border-color:#f23f43;background:rgba(242,63,67,.14);color:#f7d9da}
+  .opt[disabled]{cursor:default}
+  .quiz .expl{margin-top:9px;font-size:13px;color:#c9d0d6;border-top:1px solid #3a3c42;padding-top:8px}
+  .quiz .expl .src{margin-top:6px}
+  .quiz .verdict{font-size:12px;font-weight:600;margin-top:8px}
+  .quiz .verdict.ok{color:#6fe0a0}
+  .quiz .verdict.no{color:#f38b8e}
+
+  /* Glossary, tools */
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .inp{
+    background:var(--input);border:1px solid #454850;color:var(--text);border-radius:6px;
+    padding:7px 10px;font-size:14px;font-family:inherit;min-width:220px;flex:1 1 240px;max-width:420px;
+  }
+  .inp:focus{border-color:var(--blurple);outline:none}
+  .btn{
+    background:#4e5058;border:0;color:#fff;border-radius:6px;padding:7px 11px;font-size:13px;cursor:pointer;
+  }
+  .btn:hover{background:#5d6069}
+  .btn.primary{background:var(--blurple)}
+  .btn.primary:hover{background:#4752c4}
+  .btn.danger{background:#4a2b2d;color:#ffb3b5}
+  .btn.danger:hover{background:#5b3336}
+  .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin:10px 0}
+  .gitem{background:#2b2d31;border:1px solid #3a3c42;border-radius:6px;padding:9px 11px;font-size:13px}
+  .gitem h4{margin:0 0 3px;font-size:13.5px;color:#fff;font-weight:600}
+  .gitem p{margin:0;color:#c8ced5;font-size:12.5px}
+  .gitem .src{margin-top:6px;font-size:11px}
+  .glett{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:14px 0 4px}
+  .tabs{display:flex;gap:6px;margin:12px 0 4px;border-bottom:1px solid var(--line)}
+  .tab{border:0;background:transparent;color:var(--muted);padding:7px 11px;font-size:13.5px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab.active{color:var(--strong);border-bottom-color:var(--blurple)}
+  .pane[hidden]{display:none}
+  .proglist{display:flex;flex-direction:column;gap:4px;margin:8px 0;max-width:820px}
+  .progrow{display:flex;align-items:center;gap:10px;background:#2b2d31;border:1px solid #3a3c42;border-radius:6px;padding:6px 10px;font-size:13.5px}
+  .progrow .st{margin-left:auto;font-size:11.5px;color:var(--faint)}
+  .progrow.done .nm{color:#b6f0c8}
+  .progrow button{margin-left:auto}
+  .bookmark{background:#2b2d31;border:1px solid #3a3c42;border-radius:6px;padding:8px 10px;font-size:12.5px;margin:4px 0}
+  .bookmark a{color:#a9cddd}
+
+  /* ---------- Members / profile filter ---------- */
+  .members{width:232px;flex:0 0 232px;background:var(--sidebar);border-left:1px solid rgba(0,0,0,.15);display:flex;flex-direction:column}
+  .mem-head{height:48px;display:flex;align-items:center;padding:0 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.2)}
+  .mem-scroll{flex:1;overflow-y:auto;padding:8px}
+  .mem{
+    display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:4px;width:100%;
+    border:0;background:transparent;color:var(--muted);cursor:pointer;text-align:left;font-size:13.5px;
+  }
+  .mem:hover{background:#35373c;color:var(--text)}
+  .mem.on{background:#404249;color:var(--strong)}
+  .mem .avatar{width:28px;height:28px;flex:0 0 28px;font-size:11px;margin:0}
+  .mem .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mem .cnt{margin-left:auto;font-size:11px;color:var(--faint)}
+  .mem-note{font-size:11.5px;color:var(--faint);padding:6px;line-height:1.4}
+  .filter-bar{display:none;align-items:center;gap:8px;font-size:12px;color:#c9cfd6;background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.35);border-radius:6px;padding:5px 9px;margin-bottom:8px}
+  .filter-bar.on{display:flex}
+  .filter-bar button{margin-left:auto;border:0;background:transparent;color:#c9cdfb;cursor:pointer;font-size:12px}
+  .no-hits{font-size:13px;color:var(--faint);padding:10px 12px;border:1px dashed #454850;border-radius:6px;margin:8px 10px}
+
+  /* ---------- Search overlay ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:80;display:none;padding:8vh 12px 12px;overflow-y:auto}
+  .overlay.on{display:block}
+  .searchbox{max-width:720px;margin:0 auto;background:var(--sidebar);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.5);overflow:hidden}
+  .searchbox .top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #1e1f22}
+  .searchbox input{flex:1;background:transparent;border:0;color:var(--strong);font-size:16px;font-family:inherit;padding:6px 2px}
+  .searchbox input:focus{outline:none}
+  .hint{font-size:11px;color:var(--faint);border:1px solid #454850;border-radius:4px;padding:1px 5px;white-space:nowrap}
+  .results{max-height:62vh;overflow-y:auto;padding:6px}
+  .res{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--text);padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13.5px}
+  .res:hover,.res.sel{background:#404249}
+  .res .ch{font-size:11.5px;color:#8fb8cc}
+  .res .sn{display:block;color:#c2c8cf;font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .res .aut{font-size:11px;color:var(--faint)}
+  .empty{padding:14px;color:var(--muted);font-size:13px}
+
+  /* Composer */
+  .composer{padding:0 16px 14px;flex:0 0 auto}
+  .composer .box{max-width:1060px;margin:0 auto;background:var(--input);border-radius:8px;display:flex;align-items:center;gap:8px;padding:8px 12px;color:var(--faint);font-size:14px}
+  .composer .box .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .composer .box button{border:0;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+  .composer .box button:hover{color:var(--text)}
+  .composer .box svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+  .composer .keys{font-size:11px;color:var(--faint);display:flex;gap:4px;align-items:center}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:1180px){.members{display:none}}
+  @media (max-width:900px){
+    .rail{display:none}
+    .channels{
+      position:fixed;left:0;top:0;bottom:0;transform:translateX(-101%);
+      transition:transform .18s ease;box-shadow:0 0 0 100vmax rgba(0,0,0,0);width:280px;flex-basis:280px;
+    }
+    body.drawer .channels{transform:none;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+    body.drawer::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20}
+    .ch-close{display:grid;place-items:center;width:28px;height:28px;border:0;background:transparent;color:var(--muted)}
+    .ch-close svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+    .menu-btn{display:grid;place-items:center}
+    .chat-topic{display:none}
+    .read-btn{font-size:11px;padding:3px 7px}
+    .view{padding:12px 10px 24px}
+    .msg{grid-template-columns:34px 1fr;gap:9px;padding:7px 4px}
+    .avatar{width:32px;height:32px;flex-basis:32px;font-size:11px}
+    .hero h1{font-size:21px}
+    .text{font-size:14.5px}
+    .composer{padding:0 8px 10px}
+  }
+  @media (max-width:520px){
+    .fig{padding:8px}
+    .tbl{font-size:12px}
+    .tbl th,.tbl td{padding:4px 6px}
+    .embed .fields{grid-template-columns:1fr}
+  }
+  @media print{
+    body{overflow:visible;background:#fff;color:#111}
+    .rail,.channels,.members,.composer,.chat-head,.msg-tools,.overlay,.threads,.lang-tabs,.th-card,.msg-th{display:none!important}
+    .view{max-width:none;padding:0}
+    .chat-scroll{overflow:visible}
+    .msg{break-inside:avoid}
+    div.src{color:#444}
+  }
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px">Diese Lernseite braucht JavaScript: Kanalwechsel, Suche, Quiz und Lernfortschritt laufen im Browser.</p></noscript>
+
+<div class="app">
+  <!-- Server rail -->
+  <nav class="rail" aria-label="Server">
+    <button class="server" data-target="willkommen" title="Projektplanung Data Analytics" aria-label="Startkanal">PDA</button>
+    <div class="rail-sep"></div>
+    <button class="rail-btn" data-open-search title="Suchen (Strg K)" aria-label="Suchen">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button class="rail-btn" data-target="quiz" title="Quiz" aria-label="Quiz">
+      <svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.6-1.5 1.2-1.5 2.4"/><circle cx="12" cy="18" r="1"/></svg>
+    </button>
+    <button class="rail-btn" data-target="glossar" title="Glossar und Spickzettel" aria-label="Glossar">
+      <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h7M8 11h7"/></svg>
+    </button>
+    <button class="rail-btn" data-target="lernfortschritt" title="Lernfortschritt" aria-label="Lernfortschritt">
+      <svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+    </button>
+    <div class="rail-spacer"></div>
+    <div class="rail-avatar" title="Trung Do">TD</div>
+  </nav>
+
+  <!-- Channel list -->
+  <aside class="channels" id="channels" aria-label="Kanäle">
+    <div class="ch-head">
+      <span>Projektplanung</span>
+      <button class="ch-close" id="channelsClose" type="button" aria-label="Kanäle schließen">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="ch-scroll">
+      <div class="cat"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Start</div>
+      <button class="chan" data-target="willkommen" data-chapter="none"><span class="hash">#</span><span class="name">willkommen</span></button>
+      <button class="chan" data-target="00-organisatorisches" data-chapter="none"><span class="hash">#</span><span class="name">00-organisatorisches</span></button>
+      <div class="cat"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Sitzungen</div>
+      <button class="chan" data-target="s01" data-chapter="none"><span class="hash">#</span><span class="name">s01</span></button>
+      <button class="chan" data-target="s02" data-chapter="none"><span class="hash">#</span><span class="name">s02</span></button>
+      <button class="chan" data-target="s03" data-chapter="none"><span class="hash">#</span><span class="name">s03</span></button>
+      <button class="chan" data-target="s04" data-chapter="none"><span class="hash">#</span><span class="name">s04</span></button>
+      <button class="chan" data-target="s05" data-chapter="none"><span class="hash">#</span><span class="name">s05</span></button>
+      <button class="chan" data-target="s06" data-chapter="none"><span class="hash">#</span><span class="name">s06</span></button>
+      <button class="chan" data-target="s07" data-chapter="none"><span class="hash">#</span><span class="name">s07</span></button>
+      <button class="chan" data-target="s08" data-chapter="none"><span class="hash">#</span><span class="name">s08</span></button>
+      <button class="chan" data-target="s09" data-chapter="none"><span class="hash">#</span><span class="name">s09</span></button>
+      <button class="chan" data-target="s10" data-chapter="none"><span class="hash">#</span><span class="name">s10</span></button>
+      <div class="cat"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Übungszettel</div>
+      <button class="chan" data-target="z11" data-chapter="z11"><span class="hash">#</span><span class="name">z11</span><span class="check" hidden>✓</span></button>
+      <button class="chan" data-target="z12" data-chapter="z12"><span class="hash">#</span><span class="name">z12</span><span class="check" hidden>✓</span></button>
+      <button class="chan" data-target="z21" data-chapter="z21"><span class="hash">#</span><span class="name">z21</span><span class="check" hidden>✓</span></button>
+      <button class="chan" data-target="z22" data-chapter="z22"><span class="hash">#</span><span class="name">z22</span><span class="check" hidden>✓</span></button>
+      <button class="chan" data-target="z31" data-chapter="z31"><span class="hash">#</span><span class="name">z31</span><span class="check" hidden>✓</span></button>
+      <button class="chan" data-target="z32" data-chapter="z32"><span class="hash">#</span><span class="name">z32</span><span class="check" hidden>✓</span></button>
+      <button class="chan" data-target="z41" data-chapter="z41"><span class="hash">#</span><span class="name">z41</span><span class="check" hidden>✓</span></button>
+      <button class="chan" data-target="z42" data-chapter="z42"><span class="hash">#</span><span class="name">z42</span><span class="check" hidden>✓</span></button>
+      <div class="cat"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Projekt</div>
+      <button class="chan" data-target="gruppe-11" data-chapter="gruppe-11"><span class="hash">#</span><span class="name">gruppe-11</span><span class="check" hidden>✓</span></button>
+      <button class="chan" data-target="messplan" data-chapter="messplan"><span class="hash">#</span><span class="name">messplan</span><span class="check" hidden>✓</span></button>
+      <button class="chan" data-target="protokolle" data-chapter="none"><span class="hash">#</span><span class="name">protokolle</span></button>
+      <button class="chan" data-target="rohdaten" data-chapter="rohdaten"><span class="hash">#</span><span class="name">rohdaten</span><span class="check" hidden>✓</span></button>
+      <button class="chan" data-target="irr" data-chapter="irr"><span class="hash">#</span><span class="name">irr</span><span class="check" hidden>✓</span></button>
+      <div class="cat"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Portfolio</div>
+      <button class="chan" data-target="portfolio-vorgaben" data-chapter="none"><span class="hash">#</span><span class="name">portfolio-vorgaben</span></button>
+      <button class="chan" data-target="portfolio-trung" data-chapter="none"><span class="hash">#</span><span class="name">portfolio-trung</span></button>
+      <div class="cat"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Werkzeuge</div>
+      <button class="chan" data-target="glossar" data-chapter="none"><span class="hash">#</span><span class="name">glossar</span></button>
+      <button class="chan" data-target="quiz" data-chapter="none"><span class="hash">#</span><span class="name">quiz</span></button>
+      <button class="chan" data-target="lernfortschritt" data-chapter="none"><span class="hash">#</span><span class="name">lernfortschritt</span></button>
+      <button class="chan" data-target="changelog" data-chapter="none"><span class="hash">#</span><span class="name">changelog</span></button>
+    </div>
+    <div class="side-foot">
+      <div>Gelesen: <b id="progTxt">0/12</b> Kapitel</div>
+      <div class="bar"><i id="progBar"></i></div>
+      <div id="markTxt">0 Nachrichten gemerkt</div>
+      <div class="stand">Stand 07.12.2026 · offline</div>
+    </div>
+  </aside>
+
+  <!-- Chat -->
+  <main class="chat">
+    <header class="chat-head">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Kanäle anzeigen">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="chat-title"><span class="hash">#</span><span class="t" id="chanTitle">willkommen</span></div>
+      <div class="chat-topic" id="chanTopic">Start hier, Legende, Quellenstand</div>
+      <div class="head-actions">
+        <button class="read-btn" id="threadBtn" type="button" title="Threads und Notizen zu diesem Kanal">Threads</button>
+        <button class="read-btn" id="readBtn" type="button" title="Kapitel gilt als gelesen, sobald du das Ende erreicht hast">als gelesen markieren</button>
+        <button class="icon-btn" id="prevBtn" type="button" title="Vorheriger Kanal (Alt + Pfeil links)" aria-label="Vorheriger Kanal">
+          <svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+        <button class="icon-btn" id="nextBtn" type="button" title="Nächster Kanal (Alt + Pfeil rechts)" aria-label="Nächster Kanal">
+          <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+        </button>
+        <button class="icon-btn" data-open-search title="Suchen (Strg K)" aria-label="Suchen">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="filter-bar" id="filterBar" style="margin:8px 16px 0"><span id="filterTxt"></span><button type="button" id="filterClear">Filter aufheben</button></div>
+    <div class="chat-scroll" id="scroll">
+      <section class="view" id="willkommen" data-name="willkommen" data-topic="Start hier · Legende · Quellenstand" data-chapter="none" hidden>
+        <div class="hero">
+          <h1>Projektplanung Data Analytics als lesbarer Server</h1>
+          <p>Der Stoff des Seminars in 31 Kanälen: zehn Sitzungen, acht Übungszettel, fünf Kanäle zum Gruppenprojekt, zwei zum Portfolio und vier Werkzeuge. Jede Nachricht nennt ihre Quelle.</p>
+          <p>Der Server ist eine Lernfassung. Er ersetzt weder die Übungszettel noch die Abgaben, er ordnet sie so, dass der rote Faden sichtbar wird.</p>
+          <div class="chan-meta"><span class="pill">WiSe 2026/27</span><span class="pill">JLU Gießen · M.Sc. Data Analytics</span><span class="pill">Gruppe 11</span><span class="pill">Stand der Quellen: 07.12.2026</span></div>
+        </div>
+        <div class="divider"><span>Willkommen</span></div>
+        <article class="msg" data-author="LB" id="m-willkommen-1">
+          <div class="avatar" style="--av:#5865f2">LB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#c9cdfb">Lernbot</span><span class="tag bot">BOT</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>So ist der Server aufgebaut.</strong> Jeder Kanal ist eine Sitzung, ein Übungszettel, ein Teil des Gruppenprojekts oder ein Werkzeug. Zwölf Kanäle sind Kapitel und zählen in den Lernfortschritt.</p><div class="embed" style="--ec:#5865f2"><div class="embed-title">Kanalübersicht</div><div class="fields"><div class="field"><div class="fn">Start</div><div class="fv">#willkommen · #00-organisatorisches</div></div><div class="field"><div class="fn">Sitzungen</div><div class="fv">#s01 bis #s10</div></div><div class="field"><div class="fn">Übungszettel</div><div class="fv">#z11 bis #z42</div></div><div class="field"><div class="fn">Projekt</div><div class="fv">#gruppe-11 · #messplan · #protokolle · #rohdaten · #irr</div></div><div class="field"><div class="fn">Portfolio</div><div class="fv">#portfolio-vorgaben · #portfolio-trung</div></div><div class="field"><div class="fn">Werkzeuge</div><div class="fv">#glossar · #quiz · #lernfortschritt · #changelog</div></div></div><div class="embed-footer">Aufbau dieser Lernseite</div></div></div>
+            <div class="src">Quelle: Seminarplan, Abgaben (auto), Status</div>
+          </div>
+        </article>
+        <article class="msg" data-author="LB" id="m-willkommen-2">
+          <div class="avatar" style="--av:#5865f2">LB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#c9cdfb">Lernbot</span><span class="tag bot">BOT</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Bedienung.</strong> Alles läuft lokal im Browser, ohne Konto und ohne Netz.</p><ul><li><strong>Suche:</strong> <kbd>Strg</kbd> + <kbd>K</kbd> oder <kbd>/</kbd> durchsucht alle Kanäle.</li><li><strong>Merken:</strong> auf eine Nachricht zeigen, <strong>★</strong> klicken.</li><li><strong>Gelesen:</strong> ein Kapitel zählt, sobald du unten ankommst.</li><li><strong>Threads:</strong> oben rechts <strong>Threads</strong> öffnet die Notizen des Kanals.</li><li><strong>Sprache:</strong> jede Nachricht hat die Tabs <strong>DE</strong> und <strong>VI</strong>.</li><li><strong>Blättern:</strong> <kbd>j</kbd> und <kbd>k</kbd> oder <kbd>Alt</kbd> + <kbd>←</kbd>/<kbd>→</kbd>.</li><li><strong>Profile:</strong> rechts ein Profil wählen, dann bleiben nur dessen Nachrichten.</li></ul></div>
+            <div class="src">Quelle: Bedienung dieser Lernseite</div>
+          </div>
+        </article>
+        <article class="msg" data-author="KB" id="m-willkommen-3">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Woher der Stoff kommt.</strong> Alle Inhalte stammen aus dem Vault des Projekts und aus den eigenen Abgaben. Es gibt keine erfundenen Zahlen, jede Nachricht nennt am Fuß die Stelle.</p><div class="grid2"><div class="cardlet"><h4>Seminarplan</h4><p>Zehn Termine vom 13.10. bis 15.12.2026 mit Themen, Zetteln und Fristen.</p></div><div class="cardlet"><h4>Eigene Abgaben</h4><p>Acht Zettel, davon sechs mit eigener PDF.</p></div><div class="cardlet"><h4>Gruppenmaterial</h4><p>Messplan, Protokolle, Rohdatenzeile und vier IRR-Werte.</p></div><div class="cardlet"><h4>Auswertung</h4><p>Aggregierte Tabelle, drei Tests, Effektstärken, Mini-Artikel.</p></div></div><p>Wo eine Angabe fehlt, steht <em>zu klären</em> statt einer Schätzung.</p></div>
+            <div class="src">Quelle: Start.md, Status.md, Abgaben (auto), Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="00-organisatorisches" data-name="00-organisatorisches" data-topic="Termine, Prüfungsleistung, Fristen" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-00-organisatorisches-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Die Veranstaltung.</strong> Seminar im Master Data Analytics an der JLU Gießen, zehn Sitzungen vom 13.10. bis 15.12.2026, überwiegend dienstags. Ab Sitzung 5 finden alle Termine digital statt, Sitzung 5 und Sitzung 8 liegen freitags.</p><div class="embed" style="--ec:#2f8f7a"><div class="embed-title">Auf einen Blick</div><div class="fields"><div class="field"><div class="fn">Veranstaltung</div><div class="fv">Projektplanung Data Analytics</div></div><div class="field"><div class="fn">Studiengang</div><div class="fv">M.Sc. Data Analytics, JLU Gießen</div></div><div class="field"><div class="fn">Lehrender</div><div class="fv">Dr. Sebastian Busse</div></div><div class="field"><div class="fn">Zeitraum</div><div class="fv">13.10. bis 15.12.2026, zehn Sitzungen</div></div><div class="field"><div class="fn">Format</div><div class="fv">ab Sitzung 5 digital</div></div><div class="field"><div class="fn">Leistung</div><div class="fv">Gesamtportfolio aus zehn Übungszetteln</div></div></div><div class="embed-footer">Seminarplan, Termine unter Vorbehalt</div></div></div>
+            <div class="src">Quelle: Seminarplan; Start.md</div>
+          </div>
+        </article>
+        <article class="msg" data-author="KB" id="m-00-organisatorisches-2">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Die Prüfungsleistung.</strong> Jeder Übungszettel wird zu einer Seite im Portfolio. Am Ende stehen zehn Seiten Kernteil plus Deckblatt und Anhang, Abgabe in Stud.IP am <strong>15.12.2026</strong>.</p><div class="embed" style="--ec:#f0b232"><div class="embed-title">Fristen</div><div class="fields"><div class="field"><div class="fn">3.2</div><div class="fv">01.12.2026, abgegeben am 30.11.2026, 02:17</div></div><div class="field"><div class="fn">4.1</div><div class="fv">08.12.2026, PDF liegt bereit</div></div><div class="field"><div class="fn">4.2</div><div class="fv">15.12.2026, PDF liegt bereit</div></div><div class="field"><div class="fn">Portfolio</div><div class="fv">15.12.2026, zehn Seiten Kernteil</div></div></div><div class="embed-footer">fristen.json; Status.md, Stand 07.12.2026</div></div></div>
+            <div class="src">Quelle: fristen.json; Status.md; Portfolio-Vorgaben</div>
+          </div>
+        </article>
+        <article class="msg" data-author="LB" id="m-00-organisatorisches-3">
+          <div class="avatar" style="--av:#5865f2">LB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#c9cdfb">Lernbot</span><span class="tag bot">BOT</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Das Gruppenprojekt.</strong> Gruppe 11 untersucht, ob KI-gestützte Meetingdokumentation zu besseren Ergebnissen führt als manuelle. Gemessen wird an Zeitaufwand, Vollständigkeit und Genauigkeit. Die Gruppe hat sechs Personen, die Datenerhebung war ein eigenes Meeting am 22.11.2026.</p><p>Details in <a href="#gruppe-11">#gruppe-11</a>, <a href="#messplan">#messplan</a> und <a href="#rohdaten">#rohdaten</a>.</p></div>
+            <div class="src">Quelle: Gruppe 11; Messung 22-11</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="s01" data-name="s01" data-topic="Di 13.10.2026 · Organisatorische und inhaltliche Einführung, Prüfungsleistung, Gruppenbildung" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-s01-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">Di 13.10.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Sitzung 1, Di 13.10.2026.</strong> Organisatorische und inhaltliche Einführung, Prüfungsleistung, Gruppenbildung.</p><p>Übungszettel <strong>1.1 „Was habe ich eigentlich gemacht?“, Abgabe 27.10.2026</strong>.</p></div>
+            <div class="src">Quelle: Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="s02" data-name="s02" data-topic="Di 20.10.2026 · Projektphasen einer wissenschaftlichen Arbeit, Bausteine des Projektplans" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-s02-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">Di 20.10.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Sitzung 2, Di 20.10.2026.</strong> Projektphasen einer wissenschaftlichen Arbeit, Bausteine des Projektplans.</p><p>Übungszettel <strong>1.2 „Wie bin ich vorgegangen und warum?“, Abgabe 03.11.2026</strong>.</p></div>
+            <div class="src">Quelle: Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="s03" data-name="s03" data-topic="Di 27.10.2026 · Grundlagen der Projektplanung" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-s03-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">Di 27.10.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Sitzung 3, Di 27.10.2026.</strong> Grundlagen der Projektplanung.</p><p>Übungszettel <strong>2.1 „Was würde ich beim nächsten Mal anders machen?“, Abgabe 10.11.2026</strong>.</p></div>
+            <div class="src">Quelle: Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="s04" data-name="s04" data-topic="Di 03.11.2026 · Beginn der Gruppenarbeit, Forschungsfragen formulieren, Hypothesen" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-s04-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">Di 03.11.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Sitzung 4, Di 03.11.2026.</strong> Beginn der Gruppenarbeit, Forschungsfragen formulieren, Hypothesen.</p><p>Übungszettel <strong>2.2 „Was wollen wir eigentlich herausfinden?“, Abgabe 17.11.2026</strong>.</p></div>
+            <div class="src">Quelle: Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="s05" data-name="s05" data-topic="Fr 13.11.2026, 10–12, digital · Operationalisierung und Testgütekriterien, Messplan" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-s05-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">Fr 13.11.2026, 10–12, digital</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Sitzung 5, Fr 13.11.2026, 10–12, digital.</strong> Operationalisierung und Testgütekriterien, Messplan.</p><p>Übungszettel <strong>3.1 „Wie messen wir, ob unsere Hypothese stimmt?“, Abgabe 24.11.2026</strong>.</p></div>
+            <div class="src">Quelle: Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="s06" data-name="s06" data-topic="Di 17.11.2026 · Prozessdokumentation, Auswertung der Schablonen, Inter-Rater-Reliabilität" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-s06-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">Di 17.11.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Sitzung 6, Di 17.11.2026.</strong> Prozessdokumentation, Auswertung der Schablonen, Inter-Rater-Reliabilität.</p><p>Übungszettel <strong>3.2 „Wir setzen um und dokumentieren.“, Abgabe 01.12.2026</strong>.</p></div>
+            <div class="src">Quelle: Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="s07" data-name="s07" data-topic="Di 24.11.2026 · Ergebnisdarstellung und statistische Kennwerte" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-s07-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">Di 24.11.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Sitzung 7, Di 24.11.2026.</strong> Ergebnisdarstellung und statistische Kennwerte.</p><p>Übungszettel <strong>4.1 „Was sagen unsere Ergebnisse und was nicht?“, Abgabe 08.12.2026</strong>.</p></div>
+            <div class="src">Quelle: Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="s08" data-name="s08" data-topic="Fr 04.12.2026, 10–12, digital · IMRAD-Konzept und Diskussion, verschoben vom 01.12." data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-s08-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">Fr 04.12.2026, 10–12, digital</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Sitzung 8, Fr 04.12.2026, 10–12, digital.</strong> IMRAD-Konzept und Diskussion, verschoben vom 01.12..</p><p>Übungszettel <strong>4.2 Mini-Artikel, Abgabe 15.12.2026</strong>.</p></div>
+            <div class="src">Quelle: Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="s09" data-name="s09" data-topic="Di 08.12.2026 · KI-Tools im akademischen Arbeiten I" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-s09-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Sitzung 9, Di 08.12.2026.</strong> KI-Tools im akademischen Arbeiten I.</p><p>Übungszettel <strong>Übungszettel folgt</strong>.</p></div>
+            <div class="src">Quelle: Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="s10" data-name="s10" data-topic="Di 15.12.2026 · KI-Tools im akademischen Arbeiten II, Abschluss" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-s10-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Sitzung 10, Di 15.12.2026.</strong> KI-Tools im akademischen Arbeiten II, Abschluss.</p><p>Übungszettel <strong>Gesamtportfolio, Abgabe 15.12.2026</strong>.</p></div>
+            <div class="src">Quelle: Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="z11" data-name="z11" data-topic="1.1 „Was habe ich eigentlich gemacht?“ · fällig 27.10.2026" data-chapter="z11" hidden>
+        <article class="msg" data-author="KB" id="m-z11-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>1.1 „Was habe ich eigentlich gemacht?“</strong> Der erste Zettel ist ein Rückblick auf die eigene Arbeitsweise im ersten Block.</p><p>Frist: 27.10.2026. Stand: liegt nur als <code>.tex</code>, PDF fehlt.</p></div>
+            <div class="src">Quelle: Abgaben (auto); Status.md</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="z12" data-name="z12" data-topic="1.2 „Wie bin ich vorgegangen und warum?“ · fällig 03.11.2026" data-chapter="z12" hidden>
+        <article class="msg" data-author="KB" id="m-z12-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>1.2 „Wie bin ich vorgegangen und warum?“</strong> Begründung des eigenen Vorgehens im Projekt.</p><p>Frist: 03.11.2026. Stand: liegt nur als <code>.tex</code>, PDF fehlt.</p></div>
+            <div class="src">Quelle: Abgaben (auto); Status.md</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="z21" data-name="z21" data-topic="2.1 „Was würde ich beim nächsten Mal anders machen?“ · fällig 10.11.2026" data-chapter="z21" hidden>
+        <article class="msg" data-author="KB" id="m-z21-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>2.1 „Was würde ich beim nächsten Mal anders machen?“</strong> Der Zettel schließt den Block zur eigenen Projektplanung ab, bevor ab Sitzung 4 die Gruppenarbeit beginnt.</p><p>Frist: 10.11.2026. Stand: eigene PDF vorhanden.</p></div>
+            <div class="src">Quelle: Abgaben (auto); Status.md</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="z22" data-name="z22" data-topic="2.2 „Was wollen wir eigentlich herausfinden?“ · fällig 17.11.2026" data-chapter="z22" hidden>
+        <article class="msg" data-author="KB" id="m-z22-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>2.2 „Was wollen wir eigentlich herausfinden?“</strong> Der Zettel legt Forschungsfrage, vier Hypothesenpaare, Rollen und den groben Gruppenplan fest.</p><p>Frist: 17.11.2026. Stand: abgegeben am 17.11.2026.</p></div>
+            <div class="src">Quelle: Abgaben (auto); Status.md</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="z31" data-name="z31" data-topic="3.1 „Wie messen wir, ob unsere Hypothese stimmt?“ · fällig 24.11.2026" data-chapter="z31" hidden>
+        <article class="msg" data-author="KB" id="m-z31-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>3.1 „Wie messen wir, ob unsere Hypothese stimmt?“</strong> Operationalisierung, Testgütekriterien und der Messplan der Gruppe.</p><p>Frist: 24.11.2026. Stand: abgegeben am 23.11.2026.</p></div>
+            <div class="src">Quelle: Abgaben (auto); Status.md</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="z32" data-name="z32" data-topic="3.2 „Wir setzen um und dokumentieren.“ · fällig 01.12.2026" data-chapter="z32" hidden>
+        <article class="msg" data-author="KB" id="m-z32-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>3.2 „Wir setzen um und dokumentieren.“</strong> Durchführung, fünf Einzelzeiten und Summen, Schwierigkeiten, Planvergleich und vier IRR-Werte.</p><p>Frist: 01.12.2026. Stand: hochgeladen am 30.11.2026, 02:17.</p></div>
+            <div class="src">Quelle: Abgaben (auto); Status.md</div>
+          </div>
+        </article>
+        <article class="msg" data-author="TD" id="m-z32-2">
+          <div class="avatar" style="--av:#c08a13">TD</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#f0b232">Trung</span><span class="time">01.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Meine Rolle bei diesem Zettel.</strong> Person C: beide Protokolle mit Schablone A und B bewertet, ohne Abgleich mit Person D. Aus den Einzelurteilen stammen die vier IRR-Werte, dazu die offengelegte Abweichung bei der Bezugsgröße.</p></div>
+            <div class="src">Quelle: IRR_Kappa_Notiz_3.2</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="z41" data-name="z41" data-topic="4.1 „Was sagen unsere Ergebnisse und was nicht?“ · fällig 08.12.2026" data-chapter="z41" hidden>
+        <article class="msg" data-author="KB" id="m-z41-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>4.1 „Was sagen unsere Ergebnisse und was nicht?“</strong> Aggregierte Tabelle aller Gruppen, drei Tests mit p-Wert, Effektstärke und individueller Abschnitt. Zwei Seiten.</p><p>Frist: 08.12.2026. Stand: PDF fertig, Upload offen.</p></div>
+            <div class="src">Quelle: Abgaben (auto); Status.md</div>
+          </div>
+        </article>
+        <article class="msg" data-author="TD" id="m-z41-2">
+          <div class="avatar" style="--av:#c08a13">TD</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#f0b232">Trung</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Meine Rolle bei diesem Zettel.</strong> Person C, eine der beiden unabhängigen Bewertenden. Ich habe die aggregierte Tabelle gegen die Rohdatentabelle geprüft, die Testwahl an der Normalitätsprüfung kontrolliert und die Vorzeichenkonvention von Cohen d festgelegt.</p></div>
+            <div class="src">Quelle: eigene Abgabe 4.1, Frage 5</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="z42" data-name="z42" data-topic="4.2 Mini-Artikel (IMRAD) · fällig 15.12.2026" data-chapter="z42" hidden>
+        <article class="msg" data-author="KB" id="m-z42-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>4.2 Mini-Artikel (IMRAD)</strong> Zwei bis drei Seiten, höchstens vier, Aufbau IMRAD plus individueller Abschnitt, APA 7. Eigene Fassung: drei Seiten, vier Quellen.</p><p>Frist: 15.12.2026. Stand: PDF fertig, Upload offen.</p></div>
+            <div class="src">Quelle: Abgaben (auto); Status.md</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="gruppe-11" data-name="gruppe-11" data-topic="Sechs Personen, eine Frage, vier Hypothesen" data-chapter="gruppe-11" hidden>
+        <article class="msg" data-author="KB" id="m-gruppe-11-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Die Gruppe.</strong> Gruppe 11 hat sechs Personen, dazu zwei unabhängige Bewertende.</p><div class="embed" style="--ec:#5865f2"><div class="embed-title">Rollen</div><div class="fields"><div class="field"><div class="fn">A</div><div class="fv">Simon</div></div><div class="field"><div class="fn">B</div><div class="fv">Tianshu</div></div><div class="field"><div class="fn">C</div><div class="fv">Trung</div></div><div class="field"><div class="fn">D</div><div class="fv">Dominik</div></div><div class="field"><div class="fn">Conceptboard</div><div class="fv">Katarina</div></div></div><div class="embed-footer">Rollenvote 15-11; Messung 22-11</div></div><p><strong>Die Frage.</strong> Führt KI-gestützte Meetingdokumentation zu besseren Ergebnissen als manuelle, gemessen an Zeitaufwand, Vollständigkeit und Genauigkeit?</p><p><strong>Vier Hypothesenpaare</strong> aus 2.2: weniger Zeit (H1), mehr Inhalte (H2), richtigere Bewertung (H3), höhere Zufriedenheit (H4). H4 bleibt ungeprüft.</p></div>
+            <div class="src">Quelle: Gruppe 11; Rollenvote 15-11; Übungszettel 2.2</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="messplan" data-name="messplan" data-topic="Operationalisierung, Werkzeug, Erhebung" data-chapter="messplan" hidden>
+        <article class="msg" data-author="KB" id="m-messplan-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Der Messplan.</strong> Ein Meeting der Gruppe dient als Erhebung: 22.11.2026, 10:14 bis 10:55, 41 Minuten, sechs Personen, fünf Leitfragen. Aufzeichnung nur mit Einwilligung.</p><div class="embed" style="--ec:#2f8f7a"><div class="embed-title">Drei Messgrößen</div><div class="fields"><div class="field"><div class="fn">Zeitaufwand</div><div class="fv">Einrichtung 30, Verarbeitung 10, Nachbearbeitung 20 Minuten</div></div><div class="field"><div class="fn">Vollständigkeit</div><div class="fv">erfasste Inhalte von 23</div></div><div class="field"><div class="fn">Genauigkeit</div><div class="fv">drei Stufen je Inhalt, daraus gewichtetes κ</div></div></div><div class="embed-footer">Messplan; Messung 22-11</div></div><p><strong>Werkzeug.</strong> Otter.ai Pro Lite für das Transkript, Google Gemini Neon High für die Nachbearbeitung, kommerziell, Prompt dokumentiert.</p></div>
+            <div class="src">Quelle: Messplan; Protokollvergleich 22-11</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="protokolle" data-name="protokolle" data-topic="Zwei Protokolle desselben Meetings" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-protokolle-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Zwei Fassungen.</strong> Aus dem Meeting vom 22.11. liegen das manuelle Protokoll von Person D und das automatische Transkript von Tianshu vor. Beide wurden mit denselben Schablonen bewertet.</p><p><strong>Was auffällt.</strong> Das automatische Transkript ist länger und vollständiger, verliert aber bei Sprecherwechseln und Fachbegriffen. Die manuelle Fassung ist knapper, dafür klarer strukturiert. Lesbarkeit und Struktur waren als blinde Flecken benannt und sind keine Messgröße.</p></div>
+            <div class="src">Quelle: Protokollvergleich 22-11; Aufnahme Auto Tianshu; Manuelles Protokoll 22-11</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="rohdaten" data-name="rohdaten" data-topic="Die Zeile der Gruppe 11 und die aggregierten Werte" data-chapter="rohdaten" hidden>
+        <article class="msg" data-author="KB" id="m-rohdaten-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Die eigene Zeile.</strong> Gruppe 11 steht mit diesen Werten in der Rohdatentabelle.</p><div class="embed" style="--ec:#5865f2"><div class="embed-title">Gruppe 11</div><div class="fields"><div class="field"><div class="fn">Zeit manuell</div><div class="fv">35 + 63 = 98 Minuten</div></div><div class="field"><div class="fn">Zeit automatisch</div><div class="fv">25 + 10 + 20 = 55 Minuten</div></div><div class="field"><div class="fn">Vollständigkeit</div><div class="fv">72,45 gegen 91,10 Prozent</div></div><div class="field"><div class="fn">Genauigkeit</div><div class="fv">72,65 gegen 96,35 Prozent</div></div></div><div class="embed-footer">Rohdaten, Zeile Gruppe 11</div></div><p><strong>Aggregat.</strong> Zeit 84:23 gegen 51:56 (N = 18), Vollständigkeit 85,74 gegen 91,05 (N = 16), Genauigkeit 89,36 gegen 95,35 (N = 16).</p></div>
+            <div class="src">Quelle: Rohdaten; eigene Abgabe 4.1</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="irr" data-name="irr" data-topic="Inter-Rater-Reliabilität: vier κ-Werte" data-chapter="irr" hidden>
+        <article class="msg" data-author="KB" id="m-irr-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Vier Werte.</strong> Die Übereinstimmung der beiden unabhängigen Bewertenden.</p><div class="embed" style="--ec:#f0b232"><div class="embed-title">κ mit Po und N</div><div class="fields"><div class="field"><div class="fn">Vollständigkeit manuell</div><div class="fv">Po 15/23 = 65,2 Prozent, κ = 0,21</div></div><div class="field"><div class="fn">Vollständigkeit automatisch</div><div class="fv">Po 100 Prozent, κ = 1,00</div></div><div class="field"><div class="fn">Genauigkeit manuell</div><div class="fv">gewichtetes κ = 0,06</div></div><div class="field"><div class="fn">Genauigkeit automatisch</div><div class="fv">gewichtetes κ = −0,07</div></div></div><div class="embed-footer">IRR_Kappa_Notiz_3.2</div></div><p><strong>Das Paradox.</strong> Bei der Genauigkeit automatisch ist die Übereinstimmung hoch, κ liegt trotzdem unter dem Zufallsniveau. Deshalb werden Po und κ immer zusammen berichtet.</p><p><strong>Bezugsgröße.</strong> Auf der Basis N = 21 ergibt sich κ = 0,00, auf der Messplan-Basis N = 23 κ = 0,21. Beide Zahlen stehen in der Abgabe.</p></div>
+            <div class="src">Quelle: IRR_Kappa_Notiz_3.2; Inter-Rater-Reliabilität</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="portfolio-vorgaben" data-name="portfolio-vorgaben" data-topic="Zehn Seiten Kernteil, Deckblatt, Anhang" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-portfolio-vorgaben-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Die Vorgaben.</strong> Jeder Übungszettel wird zu einer Seite, am Ende zehn Seiten Kernteil plus Deckblatt und Anhang.</p><div class="embed" style="--ec:#a98bff"><div class="embed-title">Formales</div><div class="fields"><div class="field"><div class="fn">Umfang</div><div class="fv">zehn Seiten Kernteil</div></div><div class="field"><div class="fn">Vorleistung</div><div class="fv">mindestens 50 Prozent der Zettel</div></div><div class="field"><div class="fn">Sprache</div><div class="fv">Deutsch, Literatur nach APA 7</div></div><div class="field"><div class="fn">Abgabe</div><div class="fv">Stud.IP, 15.12.2026</div></div></div><div class="embed-footer">Portfolio-Vorgaben; Seminarplan</div></div></div>
+            <div class="src">Quelle: Portfolio-Vorgaben; Seminarplan</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="portfolio-trung" data-name="portfolio-trung" data-topic="Stand der acht Zettel" data-chapter="none" hidden>
+        <article class="msg" data-author="KB" id="m-portfolio-trung-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Stand der eigenen Abgaben.</strong> Sechs Zettel mit eigener PDF, zwei nur als <code>.tex</code>. Für den Kernteil fehlen damit die PDFs von 1.1 und 1.2.</p><div class="embed" style="--ec:#f0b232"><div class="embed-title">Übersicht</div><div class="fields"><div class="field"><div class="fn">1.1, 1.2</div><div class="fv">nur <code>.tex</code>, PDF fehlt</div></div><div class="field"><div class="fn">2.1, 2.2</div><div class="fv">PDF vorhanden</div></div><div class="field"><div class="fn">3.1, 3.2</div><div class="fv">PDF vorhanden, 3.2 am 30.11. hochgeladen</div></div><div class="field"><div class="fn">4.1, 4.2</div><div class="fv">PDF vorhanden, Upload offen</div></div></div><div class="embed-footer">Abgaben (auto); Status.md</div></div><p><strong>Offen.</strong> Der Abgleich mit den Abschnittsentwürfen der anderen für 4.2 steht aus.</p></div>
+            <div class="src">Quelle: Abgaben (auto); Status.md</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="glossar" data-name="glossar" data-topic="Begriffe und Kennzahlen zum Nachschlagen" data-chapter="none" hidden>
+        <div class="hero">
+          <h1>Glossar und Spickzettel</h1>
+          <p>Die Begriffe des Projekts, alphabetisch, jeder mit Quelle. Dazu ein Spickzettel mit den Zahlen, die man vor der Abgabe noch einmal sehen will.</p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button" role="tab" data-pane="paneGlossar">Glossar</button>
+          <button class="tab" type="button" role="tab" data-pane="paneSpick">Spickzettel</button>
+        </div>
+        <div class="pane" id="paneGlossar">
+          <div class="toolbar">
+            <input class="inp" id="glossSearch" type="search" placeholder="Begriff suchen, etwa Kappa" aria-label="Glossar durchsuchen">
+            <span id="glossCount" style="font-size:12px;color:var(--faint)"></span>
+          </div>
+          <div class="gloss" id="glossList">
+            <div class="glett">B</div>
+            <div class="gitem"><h4>Bezugsgröße N</h4><p>Anzahl der Inhalte je Bewertung. 21 oder 23 verschiebt κ von 0,00 auf 0,21.</p><div class="src">IRR-Notiz 3.2</div></div>
+            <div class="glett">C</div>
+            <div class="gitem"><h4>Cohen's d</h4><p>Effektstärke als standardisierte Mittelwertdifferenz.</p><div class="src">Abgabe 4.1</div></div>
+            <div class="gitem"><h4>Cohen's κ</h4><p>Übereinstimmung nach Abzug des Zufallsanteils: (Po − Pe)/(1 − Pe).</p><div class="src">IRR-Notiz 3.2</div></div>
+            <div class="glett">G</div>
+            <div class="gitem"><h4>Genauigkeit</h4><p>Richtigkeit der erfassten Inhalte in drei Stufen, daraus gewichtetes κ.</p><div class="src">Messplan</div></div>
+            <div class="gitem"><h4>Gepaarter t-Test</h4><p>Test für zwei verbundene Stichproben unter Normalitätsannahme.</p><div class="src">Abgabe 4.1</div></div>
+            <div class="gitem"><h4>Gesamtportfolio</h4><p>Zehn Seiten Kernteil plus Deckblatt und Anhang, Abgabe 15.12.2026.</p><div class="src">Portfolio-Vorgaben</div></div>
+            <div class="glett">I</div>
+            <div class="gitem"><h4>IMRAD</h4><p>Aufbau wissenschaftlicher Artikel: Introduction, Methods, Results, Discussion.</p><div class="src">Abgabe 4.2</div></div>
+            <div class="glett">K</div>
+            <div class="gitem"><h4>Kappa-Paradox</h4><p>Hohe prozentuale Übereinstimmung bei einseitiger Verteilung ergibt κ nahe null.</p><div class="src">Inter-Rater-Reliabilität</div></div>
+            <div class="glett">O</div>
+            <div class="gitem"><h4>Operationalisierung</h4><p>Übersetzung einer Hypothese in messbare Größen.</p><div class="src">Messplan</div></div>
+            <div class="glett">P</div>
+            <div class="gitem"><h4>Po</h4><p>Beobachtete Übereinstimmung der Bewertenden, etwa 15 von 23.</p><div class="src">IRR-Notiz 3.2</div></div>
+            <div class="gitem"><h4>Prüfungsvorleistung</h4><p>Mindestens 50 Prozent der Übungszettel bearbeitet.</p><div class="src">Seminarplan</div></div>
+            <div class="glett">R</div>
+            <div class="gitem"><h4>Rohdatenzeile</h4><p>Eine Zeile je Gruppe im Conceptboard: fünf Zeitwerte, acht Prozentwerte.</p><div class="src">Rohdaten</div></div>
+            <div class="glett">S</div>
+            <div class="gitem"><h4>Shapiro-Wilk-Test</h4><p>Prüft die Normalverteilung der Differenzen.</p><div class="src">Abgabe 4.1</div></div>
+            <div class="glett">T</div>
+            <div class="gitem"><h4>Testgütekriterien</h4><p>Objektivität, Reliabilität und Validität.</p><div class="src">Übungszettel 3.1</div></div>
+            <div class="glett">V</div>
+            <div class="gitem"><h4>Vollständigkeit</h4><p>Anteil der erfassten Inhalte an 23 Bewertungseinheiten, in Prozent.</p><div class="src">Messplan</div></div>
+            <div class="glett">W</div>
+            <div class="gitem"><h4>Wilcoxon-Test</h4><p>Nichtparametrischer Test für zwei verbundene Stichproben.</p><div class="src">Abgabe 4.1</div></div>
+            <div class="glett">Z</div>
+            <div class="gitem"><h4>Zeitaufwand</h4><p>Summe aus Einrichtung, Verarbeitung und Nachbearbeitung je Bedingung.</p><div class="src">Abgabe 4.1</div></div>
+            <div class="gitem"><h4>Zweiseitig</h4><p>Alternative lautet ungleich, nicht größer oder kleiner. α = 0,05.</p><div class="src">Abgabe 4.1</div></div>
+          </div>
+        </div>
+        <div class="pane" id="paneSpick" hidden>
+          <table class="tbl"><tr><th>Größe</th><th>manuell</th><th>automatisch</th><th>N</th></tr>
+          <tr><td>Zeitaufwand</td><td>84:23 (SD 26:29)</td><td>51:56 (SD 56:10)</td><td>18</td></tr>
+          <tr><td>Vollständigkeit</td><td>85,74 % (8,02)</td><td>91,05 % (4,63)</td><td>16</td></tr>
+          <tr><td>Genauigkeit</td><td>89,36 % (6,18)</td><td>95,35 % (3,97)</td><td>16</td></tr></table>
+          <table class="tbl"><tr><th>Test</th><th>p</th><th>d</th></tr>
+          <tr><td>Zeitaufwand, Wilcoxon</td><td>0,0208</td><td>0,6029</td></tr>
+          <tr><td>Vollständigkeit, t-Test</td><td>0,0118</td><td>−0,7160</td></tr>
+          <tr><td>Genauigkeit, t-Test</td><td>0,0054</td><td>−0,8125</td></tr></table>
+          <p>Shapiro-Wilk: 0,0459 / 0,2726 / 0,4822. Alle Tests zweiseitig, α = 0,05.</p>
+          <p>Gruppe 11: 98 gegen 55 Minuten, Vollständigkeit 72,45 gegen 91,10 Prozent, Genauigkeit 72,65 gegen 96,35 Prozent.</p>
+          <p>κ: 0,21 / 1,00 / 0,06 / −0,07. Fristen: 4.1 am 08.12., 4.2 und Portfolio am 15.12.2026.</p>
+        </div>
+      </section>
+
+      <section class="view" id="quiz" data-name="quiz" data-topic="Zwölf Fragen mit Begründung und Quelle" data-chapter="none" hidden>
+        <div class="hero">
+          <h1>Quiz</h1>
+          <p>Zwölf Fragen aus dem Projekt, jede mit Begründung und Quelle. Eine Antwort ist jeweils richtig.</p>
+          <div class="chan-meta"><span class="pill">12 Fragen</span><span class="pill" id="quizScore">0 richtig</span><button class="btn" type="button" id="quizReset">zurücksetzen</button></div>
+        </div>
+        <div class="quiz" data-q="1">
+          <div class="q">1. Wie viele Personen hat Gruppe 11?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">Vier</button>
+            <button class="opt" type="button" data-ok="0">Fünf</button>
+            <button class="opt" type="button" data-ok="1">Sechs</button>
+            <button class="opt" type="button" data-ok="0">Acht</button>
+          </div>
+          <div class="expl" hidden>Die Gruppe hat sechs Personen, Rollen A bis D sind Simon, Tianshu, Trung und Dominik.<div class="src">Rollenvote 15-11</div></div>
+        </div>
+        <div class="quiz" data-q="2">
+          <div class="q">2. Wie viele Bewertungseinheiten hat das Meeting (N)?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">16</button>
+            <button class="opt" type="button" data-ok="0">18</button>
+            <button class="opt" type="button" data-ok="0">21</button>
+            <button class="opt" type="button" data-ok="1">23</button>
+          </div>
+          <div class="expl" hidden>N = 23 Inhalte. Die aggregierte Tabelle arbeitet je Messgröße mit N = 18 und N = 16.<div class="src">Messung 22-11; Abgabe 4.1</div></div>
+        </div>
+        <div class="quiz" data-q="3">
+          <div class="q">3. Welche Rolle hatte Trung in der Gruppe?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">Person A</button>
+            <button class="opt" type="button" data-ok="0">Person B</button>
+            <button class="opt" type="button" data-ok="1">Person C</button>
+            <button class="opt" type="button" data-ok="0">Person D</button>
+          </div>
+          <div class="expl" hidden>Person C, eine der beiden unabhängigen Bewertenden, mit Schablone A und B.<div class="src">Rollenvote; Abgabe 4.1</div></div>
+        </div>
+        <div class="quiz" data-q="4">
+          <div class="q">4. Welches Werkzeug erzeugte das automatische Protokoll?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">Whisper und ChatGPT</button>
+            <button class="opt" type="button" data-ok="1">Otter.ai Pro Lite und Gemini Neon High</button>
+            <button class="opt" type="button" data-ok="0">Teams und Copilot</button>
+            <button class="opt" type="button" data-ok="0">Fireflies und Claude</button>
+          </div>
+          <div class="expl" hidden>Otter.ai Pro Lite für das Transkript, Gemini Neon High für die Nachbearbeitung.<div class="src">Messplan</div></div>
+        </div>
+        <div class="quiz" data-q="5">
+          <div class="q">5. Wie hoch ist der mittlere Zeitaufwand manuell?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">51:56</button>
+            <button class="opt" type="button" data-ok="0">76:30</button>
+            <button class="opt" type="button" data-ok="1">84:23</button>
+            <button class="opt" type="button" data-ok="0">98:00</button>
+          </div>
+          <div class="expl" hidden>Mittelwert 84:23, SD 26:29, Median 76:30, N = 18.<div class="src">Abgabe 4.1, Tabelle 1</div></div>
+        </div>
+        <div class="quiz" data-q="6">
+          <div class="q">6. Warum beim Zeitaufwand der Wilcoxon-Test?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">Weil die Stichprobe groß ist</button>
+            <button class="opt" type="button" data-ok="1">Weil Shapiro-Wilk mit p = 0,0459 unter 0,05 liegt</button>
+            <button class="opt" type="button" data-ok="0">Weil es Prozentwerte sind</button>
+            <button class="opt" type="button" data-ok="0">Weil der Test einseitig ist</button>
+          </div>
+          <div class="expl" hidden>Die Normalitätsprüfung fällt durch, deshalb der Wilcoxon-Test.<div class="src">Abgabe 4.1, Frage 3</div></div>
+        </div>
+        <div class="quiz" data-q="7">
+          <div class="q">7. Welcher p-Wert gehört zur Genauigkeit?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">0,0208</button>
+            <button class="opt" type="button" data-ok="0">0,0118</button>
+            <button class="opt" type="button" data-ok="1">0,0054</button>
+            <button class="opt" type="button" data-ok="0">0,0459</button>
+          </div>
+          <div class="expl" hidden>Genauigkeit: p = 0,0054, d = −0,8125, ein großer Effekt.<div class="src">Abgabe 4.1, Tabelle 2</div></div>
+        </div>
+        <div class="quiz" data-q="8">
+          <div class="q">8. Was bedeutet ein negatives Cohen's d hier?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">Die automatische Fassung ist schlechter</button>
+            <button class="opt" type="button" data-ok="0">Der Effekt ist zufällig</button>
+            <button class="opt" type="button" data-ok="1">Die manuelle Fassung hat den höheren Wert</button>
+            <button class="opt" type="button" data-ok="0">Der Test war einseitig</button>
+          </div>
+          <div class="expl" hidden>Signatur d = (M manuell − M automatisch) / SD, negativ heißt höher in der manuellen Fassung.<div class="src">Abgabe 4.1</div></div>
+        </div>
+        <div class="quiz" data-q="9">
+          <div class="q">9. Wie hoch ist κ für Vollständigkeit automatisch?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">0,06</button>
+            <button class="opt" type="button" data-ok="0">0,21</button>
+            <button class="opt" type="button" data-ok="0">0,65</button>
+            <button class="opt" type="button" data-ok="1">1,00</button>
+          </div>
+          <div class="expl" hidden>Po = 100 Prozent, κ = 1,00: beide markieren dieselben 20 Inhalte.<div class="src">IRR_Kappa_Notiz_3.2</div></div>
+        </div>
+        <div class="quiz" data-q="10">
+          <div class="q">10. Warum ist κ bei Genauigkeit automatisch negativ?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">Weil N zu klein ist</button>
+            <button class="opt" type="button" data-ok="1">Wegen des Kappa-Paradox: fast alle Urteile in einer Kategorie</button>
+            <button class="opt" type="button" data-ok="0">Weil gewichtet gerechnet wurde</button>
+            <button class="opt" type="button" data-ok="0">Weil eine Bewertung fehlt</button>
+          </div>
+          <div class="expl" hidden>Hohe Übereinstimmung bei einseitiger Verteilung ergibt κ nahe null.<div class="src">Inter-Rater-Reliabilität</div></div>
+        </div>
+        <div class="quiz" data-q="11">
+          <div class="q">11. Bis wann ist der Mini-Artikel zu 4.2 abzugeben?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">08.12.2026</button>
+            <button class="opt" type="button" data-ok="1">15.12.2026</button>
+            <button class="opt" type="button" data-ok="0">01.12.2026</button>
+            <button class="opt" type="button" data-ok="0">04.12.2026</button>
+          </div>
+          <div class="expl" hidden>4.2 und das Gesamtportfolio haben beide die Frist 15.12.2026.<div class="src">fristen.json</div></div>
+        </div>
+        <div class="quiz" data-q="12">
+          <div class="q">12. Was passiert mit dem Hypothesenpaar zur Zufriedenheit?</div>
+          <div class="opts">
+            <button class="opt" type="button" data-ok="0">Es wird bestätigt</button>
+            <button class="opt" type="button" data-ok="0">Es wird verworfen</button>
+            <button class="opt" type="button" data-ok="1">Es bleibt nicht untersucht und wird so benannt</button>
+            <button class="opt" type="button" data-ok="0">Es wird ersetzt</button>
+          </div>
+          <div class="expl" hidden>H4 wird in der 4.2 ausdrücklich als nicht untersucht benannt.<div class="src">Eigene Abgabe 4.2</div></div>
+        </div>
+      </section>
+
+      <section class="view" id="lernfortschritt" data-name="lernfortschritt" data-topic="Gelesene Kapitel, gemerkte Nachrichten" data-chapter="none" hidden>
+        <div class="hero">
+          <h1>Lernfortschritt</h1>
+          <p>Zwölf Kapitel, ein Klick. Der Stand liegt nur in diesem Browser, es gibt kein Konto und keine Übertragung.</p>
+        </div>
+        <div class="divider"><span>Die zwölf Kapitel</span></div>
+        <div class="proglist" id="progList"></div>
+        <div class="toolbar">
+          <button class="btn" type="button" id="progAll">alles als gelesen markieren</button>
+          <button class="btn danger" type="button" id="progReset">Fortschritt löschen</button>
+        </div>
+        <div class="divider"><span>Gemerkte Nachrichten</span></div>
+        <div id="bookmarkList"></div>
+        <div class="toolbar">
+          <button class="btn danger" type="button" id="bmReset">Merkliste leeren</button>
+        </div>
+      </section>
+
+      <section class="view" id="changelog" data-name="changelog" data-topic="Was diese Lernseite enthält und woher sie kommt" data-chapter="none" hidden>
+        <div class="hero"><h1>Changelog</h1><p>Was diese Lernseite enthält, woher sie kommt und was noch offen ist.</p><div class="chan-meta"><span class="pill">31 Kanäle</span><span class="pill">Stand 07.12.2026</span></div></div>
+        <article class="msg" data-author="KB" id="m-log-1">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Stand 07.12.2026.</strong> Gebaut aus dem Vault des Projekts: Seminarplan, Status, Abgaben, Messplan, Rohdaten, IRR-Notiz und die eigenen Abgaben 3.2, 4.1 und 4.2.</p><ul><li>31 Kanäle, zwölf davon Kapitel.</li><li>Zwölf Quizfragen, achtzehn Glossareinträge plus Spickzettel.</li><li>Jede Nachricht nennt ihre Quelle, fehlende Angaben stehen als Lücke.</li></ul></div>
+            <div class="src">Quelle: Vault des Projekts</div>
+          </div>
+        </article>
+        <article class="msg" data-author="KB" id="m-log-2">
+          <div class="avatar" style="--av:#2f8f7a">KB</div>
+          <div class="body">
+            <div class="head"><span class="author" style="--ac:#a9e8d6">Kursarchiv</span><span class="tag arch">QUELLE</span><span class="time">07.12.2026</span>
+              <div class="msg-tools"><button class="msg-th th-start" type="button" title="Thread zu dieser Nachricht" aria-label="Thread zu dieser Nachricht">#</button><button class="star" type="button" aria-label="Nachricht merken">★</button></div>
+            </div>
+            <div class="text"><p><strong>Offen.</strong> Der Abgleich mit den Abschnittsentwürfen der anderen für 4.2 steht aus. Die PDFs zu 1.1 und 1.2 fehlen für den Kernteil. Der Upload von 4.1 und 4.2 in Stud.IP ist noch nicht bestätigt.</p><p><strong>Technik.</strong> Eine Datei, kein Server, kein Netz. Der Fortschritt liegt im <code>localStorage</code> des Browsers.</p></div>
+            <div class="src">Quelle: Vault des Projekts; Aufbau dieser Lernseite</div>
+          </div>
+        </article>
+      </section>
+    </div><!-- /chat-scroll -->
+
+    <div class="composer">
+      <div class="box">
+        <button type="button" data-open-search aria-label="Suchen">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <span class="grow" id="composerHint">Diesen Server durchsuchen, etwa nach „Kappa“</span>
+        <span class="keys"><kbd>Strg</kbd> <kbd>K</kbd> suchen · <kbd>j</kbd> <kbd>k</kbd> blättern</span>
+      </div>
+    </div>
+  </main>
+
+  <aside class="members" aria-label="Profile">
+    <div class="mem-head">Profile</div>
+    <div class="mem-scroll">
+      <button class="mem on" type="button" data-author="all">
+        <span class="avatar" style="--av:#5865f2">∞</span><span class="nm">Alle Nachrichten</span><span class="cnt" id="cntAll"></span>
+      </button>
+      <button class="mem" type="button" data-author="TD"><span class="avatar" style="--av:#c08a13">TD</span><span class="nm">Trung</span><span class="cnt" data-cnt="TD"></span></button>
+      <button class="mem" type="button" data-author="LB"><span class="avatar" style="--av:#5865f2">LB</span><span class="nm">Lernbot</span><span class="cnt" data-cnt="LB"></span></button>
+      <button class="mem" type="button" data-author="KB"><span class="avatar" style="--av:#2f8f7a">KB</span><span class="nm">Kursarchiv</span><span class="cnt" data-cnt="KB"></span></button>
+      <div class="mem-note">Ein Profil wählen, um nur dessen Nachrichten zu lesen. Die Zahlen zählen über alle Kanäle.</div>
+    </div>
+  </aside>
+</div><!-- /app -->
+
+<aside class="threads" id="threadPanel" aria-label="Threads und Notizen" aria-hidden="true">
+  <div class="th-head">
+    <button type="button" id="thBack" class="th-back-btn" title="Zurück zur Threadliste" aria-label="Zurück zur Threadliste" hidden>←</button>
+    <svg class="th-ico" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.1 9.1 0 0 1-3.8-.9L4 20l1-4.1A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+    <span class="th-title" id="thPanelTitle">Threads</span>
+    <span class="th-chan" id="thChan"></span>
+    <button type="button" id="thClose" aria-label="Threads schließen">×</button>
+  </div>
+  <div class="th-body" id="thListWrap">
+    <div class="th-new">
+      <input id="thCreate" type="text" maxlength="80" placeholder="Neuer Thread, etwa „Fragen zu F2“" aria-label="Titel des neuen Threads">
+      <button id="thCreateBtn" type="button">Thread anlegen</button>
+    </div>
+    <div class="th-list" id="thList"></div>
+  </div>
+  <div class="th-view" id="thView" hidden>
+    <div class="th-meta" id="thMeta"></div>
+    <div class="th-scroll" id="thNotes"></div>
+    <div class="th-composer">
+      <textarea id="thInput" rows="1" placeholder="Nachricht" aria-label="Neue Notiz"></textarea>
+      <button id="thSend" type="button">Senden</button>
+    </div>
+  </div>
+</aside>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Suche">
+  <div class="searchbox">
+    <div class="top">
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#949ba4;fill:none;stroke-width:2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="text" placeholder="Alle Kanäle durchsuchen" autocomplete="off" spellcheck="false">
+      <span class="hint">Esc</span>
+    </div>
+    <div class="results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- Vietnamesische Fassung jeder Nachricht. Wird beim Laden in die Nachricht verschoben. -->
+<div id="i18n" hidden>
+  <div class="lang-vi" data-msg="m-willkommen-1"><p><strong>Máy chủ này được xây thế nào.</strong> Mỗi kênh là một buổi học, một bài tập, một phần của dự án nhóm hoặc một công cụ. Mười hai kênh là chương và được tính vào tiến độ.</p><div class="embed" style="--ec:#5865f2"><div class="embed-title">Sơ đồ kênh</div><div class="fields"><div class="field"><div class="fn">Bắt đầu</div><div class="fv">#willkommen · #00-organisatorisches</div></div><div class="field"><div class="fn">Buổi học</div><div class="fv">#s01 đến #s10</div></div><div class="field"><div class="fn">Bài tập</div><div class="fv">#z11 đến #z42</div></div><div class="field"><div class="fn">Dự án</div><div class="fv">#gruppe-11 · #messplan · #protokolle · #rohdaten · #irr</div></div><div class="field"><div class="fn">Portfolio</div><div class="fv">#portfolio-vorgaben · #portfolio-trung</div></div><div class="field"><div class="fn">Công cụ</div><div class="fv">#glossar · #quiz · #lernfortschritt · #changelog</div></div></div><div class="embed-footer">Cấu trúc của trang học này</div></div></div>
+  <div class="lang-vi" data-msg="m-willkommen-2"><p><strong>Cách dùng.</strong> Mọi thứ chạy cục bộ trong trình duyệt, không tài khoản, không mạng.</p><ul><li><strong>Tìm kiếm:</strong> <kbd>Strg</kbd> + <kbd>K</kbd> hoặc <kbd>/</kbd> tìm trong mọi kênh.</li><li><strong>Lưu:</strong> rê lên một tin rồi bấm <strong>★</strong>.</li><li><strong>Đã đọc:</strong> một chương được tính khi bạn cuộn tới cuối.</li><li><strong>Threads:</strong> nút <strong>Threads</strong> ở góc trên mở ghi chú của kênh.</li><li><strong>Ngôn ngữ:</strong> mỗi tin có tab <strong>DE</strong> và <strong>VI</strong>.</li><li><strong>Chuyển kênh:</strong> <kbd>j</kbd> và <kbd>k</kbd> hoặc <kbd>Alt</kbd> + <kbd>←</kbd>/<kbd>→</kbd>.</li><li><strong>Hồ sơ:</strong> chọn một hồ sơ bên phải để chỉ xem tin của người đó.</li></ul></div>
+  <div class="lang-vi" data-msg="m-willkommen-3"><p><strong>Nội dung lấy từ đâu.</strong> Mọi thứ đến từ vault của dự án và các bài đã nộp. Không có số liệu bịa, mỗi tin ghi nguồn ở cuối.</p><div class="grid2"><div class="cardlet"><h4>Seminarplan</h4><p>Mười buổi từ 13.10. đến 15.12.2026 kèm chủ đề, bài tập và hạn.</p></div><div class="cardlet"><h4>Bài đã nộp</h4><p>Tám bài, trong đó sáu bài có PDF riêng.</p></div><div class="cardlet"><h4>Tài liệu nhóm</h4><p>Messplan, biên bản, dòng dữ liệu thô và bốn giá trị IRR.</p></div><div class="cardlet"><h4>Phân tích</h4><p>Bảng tổng hợp, ba kiểm định, effect size, bài báo ngắn.</p></div></div><p>Chỗ nào thiếu dữ liệu thì ghi <em>zu klären</em>, không ước lượng.</p></div>
+  <div class="lang-vi" data-msg="m-00-organisatorisches-1"><p><strong>Môn học.</strong> Seminar trong chương trình Master Data Analytics tại JLU Gießen, mười buổi từ 13.10. đến 15.12.2026, chủ yếu vào thứ Ba. Từ buổi 5 mọi buổi học diễn ra trực tuyến, buổi 5 và buổi 8 rơi vào thứ Sáu.</p><div class="embed" style="--ec:#2f8f7a"><div class="embed-title">Tóm tắt</div><div class="fields"><div class="field"><div class="fn">Môn học</div><div class="fv">Projektplanung Data Analytics</div></div><div class="field"><div class="fn">Ngành</div><div class="fv">M.Sc. Data Analytics, JLU Gießen</div></div><div class="field"><div class="fn">Giảng viên</div><div class="fv">TS. Sebastian Busse</div></div><div class="field"><div class="fn">Thời gian</div><div class="fv">13.10. đến 15.12.2026, mười buổi</div></div><div class="field"><div class="fn">Hình thức</div><div class="fv">từ buổi 5 trực tuyến</div></div><div class="field"><div class="fn">Đánh giá</div><div class="fv">portfolio tổng hợp từ mười bài tập</div></div></div><div class="embed-footer">Seminarplan, lịch có thể thay đổi</div></div></div>
+  <div class="lang-vi" data-msg="m-00-organisatorisches-2"><p><strong>Hình thức đánh giá.</strong> Mỗi bài tập thành một trang trong portfolio. Cuối cùng là mười trang phần chính cộng trang bìa và phụ lục, nộp trên Stud.IP ngày <strong>15.12.2026</strong>.</p><div class="embed" style="--ec:#f0b232"><div class="embed-title">Hạn nộp</div><div class="fields"><div class="field"><div class="fn">3.2</div><div class="fv">01.12.2026, đã nộp 30.11.2026, 02:17</div></div><div class="field"><div class="fn">4.1</div><div class="fv">08.12.2026, PDF đã sẵn sàng</div></div><div class="field"><div class="fn">4.2</div><div class="fv">15.12.2026, PDF đã sẵn sàng</div></div><div class="field"><div class="fn">Portfolio</div><div class="fv">15.12.2026, mười trang phần chính</div></div></div><div class="embed-footer">fristen.json; Status.md, 07.12.2026</div></div></div>
+  <div class="lang-vi" data-msg="m-00-organisatorisches-3"><p><strong>Dự án nhóm.</strong> Nhóm 11 xem liệu ghi biên bản cuộc họp bằng AI có cho kết quả tốt hơn làm tay hay không. Ba thước đo: thời gian, độ đầy đủ và độ chính xác. Nhóm có sáu người, dữ liệu thu trong cuộc họp ngày 22.11.2026.</p><p>Chi tiết ở <a href="#gruppe-11">#gruppe-11</a>, <a href="#messplan">#messplan</a> và <a href="#rohdaten">#rohdaten</a>.</p></div>
+  <div class="lang-vi" data-msg="m-s01-1"><p><strong>Buổi 1, Di 13.10.2026.</strong> Giới thiệu tổ chức và nội dung, hình thức đánh giá, chia nhóm.</p><p>Bài tập <strong>1.1 „Was habe ich eigentlich gemacht?“, hạn 27.10.2026</strong>.</p></div>
+  <div class="lang-vi" data-msg="m-s02-1"><p><strong>Buổi 2, Di 20.10.2026.</strong> Các pha của một công trình khoa học, các thành phần của kế hoạch dự án.</p><p>Bài tập <strong>1.2 „Wie bin ich vorgegangen und warum?“, hạn 03.11.2026</strong>.</p></div>
+  <div class="lang-vi" data-msg="m-s03-1"><p><strong>Buổi 3, Di 27.10.2026.</strong> Cơ sở của lập kế hoạch dự án.</p><p>Bài tập <strong>2.1 „Was würde ich beim nächsten Mal anders machen?“, hạn 10.11.2026</strong>.</p></div>
+  <div class="lang-vi" data-msg="m-s04-1"><p><strong>Buổi 4, Di 03.11.2026.</strong> Bắt đầu làm việc nhóm, đặt câu hỏi nghiên cứu, giả thuyết.</p><p>Bài tập <strong>2.2 „Was wollen wir eigentlich herausfinden?“, hạn 17.11.2026</strong>.</p></div>
+  <div class="lang-vi" data-msg="m-s05-1"><p><strong>Buổi 5, Fr 13.11.2026, 10–12, digital.</strong> Cụ thể hóa phép đo và các tiêu chí chất lượng, kế hoạch đo.</p><p>Bài tập <strong>3.1 „Wie messen wir, ob unsere Hypothese stimmt?“, hạn 24.11.2026</strong>.</p></div>
+  <div class="lang-vi" data-msg="m-s06-1"><p><strong>Buổi 6, Di 17.11.2026.</strong> Ghi chép quá trình, chấm theo phiếu, độ tin cậy giữa người chấm.</p><p>Bài tập <strong>3.2 „Wir setzen um und dokumentieren.“, hạn 01.12.2026</strong>.</p></div>
+  <div class="lang-vi" data-msg="m-s07-1"><p><strong>Buổi 7, Di 24.11.2026.</strong> Trình bày kết quả và các chỉ số thống kê.</p><p>Bài tập <strong>4.1 „Was sagen unsere Ergebnisse und was nicht?“, hạn 08.12.2026</strong>.</p></div>
+  <div class="lang-vi" data-msg="m-s08-1"><p><strong>Buổi 8, Fr 04.12.2026, 10–12, digital.</strong> Khái niệm IMRAD và phần thảo luận, dời từ 01.12..</p><p>Bài tập <strong>4.2 bài báo ngắn, hạn 15.12.2026</strong>.</p></div>
+  <div class="lang-vi" data-msg="m-s09-1"><p><strong>Buổi 9, Di 08.12.2026.</strong> Công cụ AI trong làm việc học thuật I.</p><p>Bài tập <strong>bài tập sẽ được công bố</strong>.</p></div>
+  <div class="lang-vi" data-msg="m-s10-1"><p><strong>Buổi 10, Di 15.12.2026.</strong> Công cụ AI trong làm việc học thuật II, kết thúc.</p><p>Bài tập <strong>portfolio tổng hợp, hạn 15.12.2026</strong>.</p></div>
+  <div class="lang-vi" data-msg="m-z11-1"><p><strong>1.1 „Was habe ich eigentlich gemacht?“</strong> Bài đầu tiên là nhìn lại cách làm việc của bản thân trong giai đoạn đầu.</p><p>Hạn: 27.10.2026. Tình trạng: chỉ có <code>.tex</code>, thiếu PDF.</p></div>
+  <div class="lang-vi" data-msg="m-z12-1"><p><strong>1.2 „Wie bin ich vorgegangen und warum?“</strong> Giải thích cách làm của bản thân trong dự án.</p><p>Hạn: 03.11.2026. Tình trạng: chỉ có <code>.tex</code>, thiếu PDF.</p></div>
+  <div class="lang-vi" data-msg="m-z21-1"><p><strong>2.1 „Was würde ich beim nächsten Mal anders machen?“</strong> Bài này kết thúc phần lập kế hoạch cá nhân trước khi làm việc nhóm từ buổi 4.</p><p>Hạn: 10.11.2026. Tình trạng: đã có PDF.</p></div>
+  <div class="lang-vi" data-msg="m-z22-1"><p><strong>2.2 „Was wollen wir eigentlich herausfinden?“</strong> Bài này chốt câu hỏi nghiên cứu, bốn cặp giả thuyết, phân vai và kế hoạch nhóm.</p><p>Hạn: 17.11.2026. Tình trạng: đã nộp 17.11.2026.</p></div>
+  <div class="lang-vi" data-msg="m-z31-1"><p><strong>3.1 „Wie messen wir, ob unsere Hypothese stimmt?“</strong> Cụ thể hóa phép đo, tiêu chí chất lượng và kế hoạch đo của nhóm.</p><p>Hạn: 24.11.2026. Tình trạng: đã nộp 23.11.2026.</p></div>
+  <div class="lang-vi" data-msg="m-z32-1"><p><strong>3.2 „Wir setzen um und dokumentieren.“</strong> Thực hiện, năm mốc thời gian và tổng, khó khăn, so với kế hoạch và bốn giá trị IRR.</p><p>Hạn: 01.12.2026. Tình trạng: đã tải lên 30.11.2026, 02:17.</p></div>
+  <div class="lang-vi" data-msg="m-z32-2"><p><strong>Vai trò của mình trong bài này.</strong> Person C: chấm cả hai biên bản bằng phiếu A và B, không trao đổi với người D. Bốn giá trị IRR lấy từ các đánh giá riêng, kèm phần nêu rõ chênh lệch cơ sở N.</p></div>
+  <div class="lang-vi" data-msg="m-z41-1"><p><strong>4.1 „Was sagen unsere Ergebnisse und was nicht?“</strong> Bảng tổng hợp mọi nhóm, ba kiểm định với p, effect size và phần cá nhân. Hai trang.</p><p>Hạn: 08.12.2026. Tình trạng: PDF xong, chưa tải lên.</p></div>
+  <div class="lang-vi" data-msg="m-z41-2"><p><strong>Vai trò của mình trong bài này.</strong> Person C, một trong hai người chấm độc lập. Mình đối chiếu bảng tổng hợp với dữ liệu thô, kiểm tra việc chọn kiểm định theo kiểm tra phân phối và chốt quy ước dấu của Cohen d.</p></div>
+  <div class="lang-vi" data-msg="m-z42-1"><p><strong>4.2 Mini-Artikel (IMRAD)</strong> Hai đến ba trang, tối đa bốn, theo IMRAD cộng phần cá nhân, APA 7. Bản của mình: ba trang, bốn nguồn.</p><p>Hạn: 15.12.2026. Tình trạng: PDF xong, chưa tải lên.</p></div>
+  <div class="lang-vi" data-msg="m-gruppe-11-1"><p><strong>Nhóm.</strong> Nhóm 11 có sáu người, cùng hai người chấm độc lập.</p><div class="embed" style="--ec:#5865f2"><div class="embed-title">Phân vai</div><div class="fields"><div class="field"><div class="fn">A</div><div class="fv">Simon</div></div><div class="field"><div class="fn">B</div><div class="fv">Tianshu</div></div><div class="field"><div class="fn">C</div><div class="fv">Trung</div></div><div class="field"><div class="fn">D</div><div class="fv">Dominik</div></div><div class="field"><div class="fn">Conceptboard</div><div class="fv">Katarina</div></div></div><div class="embed-footer">Rollenvote 15-11; Messung 22-11</div></div><p><strong>Câu hỏi.</strong> Ghi biên bản bằng AI có tốt hơn làm tay không, xét theo thời gian, độ đầy đủ và độ chính xác?</p><p><strong>Bốn cặp giả thuyết</strong> từ 2.2: ít thời gian hơn (H1), nhiều nội dung hơn (H2), chấm đúng hơn (H3), hài lòng hơn (H4). H4 không được kiểm định.</p></div>
+  <div class="lang-vi" data-msg="m-messplan-1"><p><strong>Kế hoạch đo.</strong> Một cuộc họp của nhóm dùng làm dữ liệu: 22.11.2026, 10:14 đến 10:55, 41 phút, sáu người, năm câu hỏi dẫn. Chỉ ghi âm khi mọi người đồng ý.</p><div class="embed" style="--ec:#2f8f7a"><div class="embed-title">Ba thước đo</div><div class="fields"><div class="field"><div class="fn">Thời gian</div><div class="fv">cài đặt 30, xử lý 10, chỉnh sửa 20 phút</div></div><div class="field"><div class="fn">Độ đầy đủ</div><div class="fv">số nội dung nắm được trên 23</div></div><div class="field"><div class="fn">Độ chính xác</div><div class="fv">ba mức cho mỗi nội dung, tính κ có trọng số</div></div></div><div class="embed-footer">Messplan; Messung 22-11</div></div><p><strong>Công cụ.</strong> Otter.ai Pro Lite tạo bản ghi, Google Gemini Neon High xử lý tiếp, thương mại, prompt có ghi lại.</p></div>
+  <div class="lang-vi" data-msg="m-protokolle-1"><p><strong>Hai bản.</strong> Từ cuộc họp 22.11 có biên bản tay của người D và bản ghi tự động của Tianshu. Cả hai được chấm bằng cùng các phiếu.</p><p><strong>Điều đáng chú ý.</strong> Bản tự động dài và đầy đủ hơn nhưng mất dấu khi đổi người nói và thuật ngữ. Bản tay ngắn hơn nhưng cấu trúc rõ hơn. Độ đọc được và cấu trúc được ghi là điểm mù, không phải thước đo.</p></div>
+  <div class="lang-vi" data-msg="m-rohdaten-1"><p><strong>Dòng của nhóm.</strong> Nhóm 11 có các giá trị này trong bảng dữ liệu thô.</p><div class="embed" style="--ec:#5865f2"><div class="embed-title">Nhóm 11</div><div class="fields"><div class="field"><div class="fn">Thời gian tay</div><div class="fv">35 + 63 = 98 phút</div></div><div class="field"><div class="fn">Thời gian tự động</div><div class="fv">25 + 10 + 20 = 55 phút</div></div><div class="field"><div class="fn">Độ đầy đủ</div><div class="fv">72,45 so với 91,10 phần trăm</div></div><div class="field"><div class="fn">Độ chính xác</div><div class="fv">72,65 so với 96,35 phần trăm</div></div></div><div class="embed-footer">Rohdaten, dòng nhóm 11</div></div><p><strong>Tổng hợp.</strong> Thời gian 84:23 so với 51:56 (N = 18), độ đầy đủ 85,74 so với 91,05 (N = 16), độ chính xác 89,36 so với 95,35 (N = 16).</p></div>
+  <div class="lang-vi" data-msg="m-irr-1"><p><strong>Bốn giá trị.</strong> Mức đồng thuận của hai người chấm độc lập.</p><div class="embed" style="--ec:#f0b232"><div class="embed-title">κ cùng Po và N</div><div class="fields"><div class="field"><div class="fn">Đầy đủ, tay</div><div class="fv">Po 15/23 = 65,2 phần trăm, κ = 0,21</div></div><div class="field"><div class="fn">Đầy đủ, tự động</div><div class="fv">Po 100 phần trăm, κ = 1,00</div></div><div class="field"><div class="fn">Chính xác, tay</div><div class="fv">κ có trọng số = 0,06</div></div><div class="field"><div class="fn">Chính xác, tự động</div><div class="fv">κ có trọng số = −0,07</div></div></div><div class="embed-footer">IRR_Kappa_Notiz_3.2</div></div><p><strong>Nghịch lý.</strong> Ở độ chính xác tự động, đồng thuận cao nhưng κ vẫn dưới mức ngẫu nhiên. Vì vậy luôn báo Po cùng κ.</p><p><strong>Cơ sở N.</strong> Trên N = 21 cho κ = 0,00, trên N = 23 cho κ = 0,21. Cả hai đều có trong bài nộp.</p></div>
+  <div class="lang-vi" data-msg="m-portfolio-vorgaben-1"><p><strong>Yêu cầu.</strong> Mỗi bài tập thành một trang, cuối cùng mười trang phần chính cộng trang bìa và phụ lục.</p><div class="embed" style="--ec:#a98bff"><div class="embed-title">Quy định</div><div class="fields"><div class="field"><div class="fn">Độ dài</div><div class="fv">mười trang phần chính</div></div><div class="field"><div class="fn">Điều kiện</div><div class="fv">ít nhất 50 phần trăm số bài</div></div><div class="field"><div class="fn">Ngôn ngữ</div><div class="fv">tiếng Đức, tài liệu theo APA 7</div></div><div class="field"><div class="fn">Nộp</div><div class="fv">Stud.IP, 15.12.2026</div></div></div><div class="embed-footer">Portfolio-Vorgaben; Seminarplan</div></div></div>
+  <div class="lang-vi" data-msg="m-portfolio-trung-1"><p><strong>Tình trạng bài đã nộp.</strong> Sáu bài có PDF, hai bài chỉ có <code>.tex</code>. Phần chính còn thiếu PDF của 1.1 và 1.2.</p><div class="embed" style="--ec:#f0b232"><div class="embed-title">Tổng quan</div><div class="fields"><div class="field"><div class="fn">1.1, 1.2</div><div class="fv">chỉ có <code>.tex</code>, thiếu PDF</div></div><div class="field"><div class="fn">2.1, 2.2</div><div class="fv">đã có PDF</div></div><div class="field"><div class="fn">3.1, 3.2</div><div class="fv">đã có PDF, 3.2 nộp 30.11.</div></div><div class="field"><div class="fn">4.1, 4.2</div><div class="fv">đã có PDF, chưa tải lên</div></div></div><div class="embed-footer">Abgaben (auto); Status.md</div></div><p><strong>Còn mở.</strong> Việc đối chiếu với bản nháp từng phần của các bạn cho 4.2 vẫn chưa làm.</p></div>
+  <div class="lang-vi" data-msg="m-log-1"><p><strong>Bản 07.12.2026.</strong> Dựng từ vault của dự án: Seminarplan, Status, bài đã nộp, Messplan, dữ liệu thô, ghi chú IRR và các bài 3.2, 4.1, 4.2.</p><ul><li>31 kênh, mười hai kênh là chương.</li><li>Mười hai câu quiz, mười tám mục từ điển và bảng tóm tắt.</li><li>Mỗi tin ghi nguồn, chỗ thiếu dữ liệu ghi rõ là thiếu.</li></ul></div>
+  <div class="lang-vi" data-msg="m-log-2"><p><strong>Còn mở.</strong> Việc đối chiếu bản nháp từng phần cho 4.2 chưa làm. Thiếu PDF của 1.1 và 1.2 cho phần chính. Chưa xác nhận đã tải 4.1 và 4.2 lên Stud.IP.</p><p><strong>Kỹ thuật.</strong> Một file, không máy chủ, không mạng. Tiến độ nằm trong <code>localStorage</code>.</p></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CHAPTERS = [
+    "z11", "z12", "z21", "z22", "z31", "z32", "z41", "z42", "gruppe-11", "messplan", "rohdaten", "irr"
+  ];
+
+  var KEY_READ = "pda.read.v2";
+  var KEY_MARK = "pda.bookmarks.v2";
+  var KEY_QUIZ = "pda.quiz.v2";
+
+  var chans = Array.prototype.slice.call(document.querySelectorAll(".chan"));
+  var order = chans.map(function (b) { return b.getAttribute("data-target"); });
+  var views = Array.prototype.slice.call(document.querySelectorAll(".view"));
+  var current = null;
+  var filter = "all";
+
+  function load(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  var read = load(KEY_READ, []);
+  var marks = load(KEY_MARK, []);
+  var quiz = load(KEY_QUIZ, {});
+
+  function viewById(id) {
+    for (var i = 0; i < views.length; i++) { if (views[i].id === id) { return views[i]; } }
+    return null;
+  }
+  function isChapter(id) { return CHAPTERS.indexOf(id) !== -1; }
+
+  /* ---------- Progress ---------- */
+  function updateProgress() {
+    var seen = read.filter(function (id) { return isChapter(id); }).length;
+    var txt = document.getElementById("progTxt");
+    var bar = document.getElementById("progBar");
+    if (txt) { txt.textContent = seen + "/" + CHAPTERS.length; }
+    if (bar) { bar.style.width = Math.round(seen / 12 * 100) + "%"; }
+    chans.forEach(function (b) {
+      var t = b.getAttribute("data-target");
+      var c = b.querySelector(".check");
+      if (c) { if (read.indexOf(t) !== -1) { c.hidden = false; } else { c.hidden = true; } }
+    });
+    var markTxt = document.getElementById("markTxt");
+    if (markTxt) { markTxt.textContent = marks.length + (marks.length === 1 ? " Nachricht gemerkt" : " Nachrichten gemerkt"); }
+    renderProgressList();
+  }
+
+  function renderProgressList() {
+    var box = document.getElementById("progList");
+    if (!box) { return; }
+    box.innerHTML = "";
+    chans.forEach(function (b) {
+      var t = b.getAttribute("data-target");
+      if (!isChapter(t)) { return; }
+      var row = document.createElement("div");
+      row.className = "progrow" + (read.indexOf(t) !== -1 ? " done" : "");
+      var nm = document.createElement("span");
+      nm.className = "nm";
+      nm.textContent = "#" + t;
+      var st = document.createElement("span");
+      st.className = "st";
+      st.textContent = read.indexOf(t) !== -1 ? "gelesen" : "offen";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn";
+      btn.textContent = read.indexOf(t) !== -1 ? "abwählen" : "als gelesen";
+      btn.addEventListener("click", function () { toggleRead(t); });
+      row.appendChild(nm); row.appendChild(st); row.appendChild(btn);
+      box.appendChild(row);
+    });
+
+    var bl = document.getElementById("bookmarkList");
+    if (!bl) { return; }
+    bl.innerHTML = "";
+    if (!marks.length) {
+      var p = document.createElement("div");
+      p.className = "no-hits";
+      p.textContent = "Noch nichts gemerkt. Auf eine Nachricht zeigen und ★ klicken.";
+      bl.appendChild(p);
+      return;
+    }
+    marks.forEach(function (m) {
+      var d = document.createElement("div");
+      d.className = "bookmark";
+      var a = document.createElement("a");
+      a.href = "#" + encodeURIComponent(m.chan);
+      a.textContent = "#" + m.chan + " · " + m.author;
+      var q = document.createElement("div");
+      q.textContent = m.text;
+      d.appendChild(a);
+      d.appendChild(q);
+      bl.appendChild(d);
+    });
+  }
+
+  function toggleRead(id) {
+    var i = read.indexOf(id);
+    if (i === -1) { read.push(id); } else { read.splice(i, 1); }
+    save(KEY_READ, read);
+    updateProgress();
+    syncReadBtn();
+  }
+
+  function syncReadBtn() {
+    var btn = document.getElementById("readBtn");
+    if (!btn || !current) { return; }
+    var on = read.indexOf(current) !== -1;
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "gelesen ✓" : "als gelesen markieren";
+    btn.hidden = !isChapter(current);
+  }
+
+  /* ---------- Routing ---------- */
+  function paint(id) {
+    var v = viewById(id);
+    if (!v) { return false; }
+    views.forEach(function (s) { s.hidden = (s !== v); });
+    current = id;
+    chans.forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-target") === id);
+    });
+    var title = document.getElementById("chanTitle");
+    var topic = document.getElementById("chanTopic");
+    if (title) { title.textContent = v.getAttribute("data-name"); }
+    if (topic) { topic.textContent = v.getAttribute("data-topic") || ""; }
+    var sc = document.getElementById("scroll");
+    if (sc) { sc.scrollTop = 0; }
+    document.body.classList.remove("drawer");
+    syncReadBtn();
+    applyFilter();
+    if (thOpenId) {
+      var thCur = thFind(thOpenId);
+      if (!thCur || thCur.chan !== id) {
+        thCommit();
+        thOpenId = null;
+        thShow(false);
+      }
+    }
+    thSyncBtn();
+    thRenderCards();
+    setTimeout(checkBottom, 160);
+    var i = order.indexOf(id);
+    var prev = document.getElementById("prevBtn");
+    var next = document.getElementById("nextBtn");
+    if (prev) { prev.disabled = i <= 0; }
+    if (next) { next.disabled = i === -1 || i >= order.length - 1; }
+    document.title = "#" + id + " · Projektplanung Data Analytics";
+    return true;
+  }
+
+  function go(id, push) {
+    if (!viewById(id)) { id = "willkommen"; }
+    if (push !== false) {
+      var h = "#" + encodeURIComponent(id);
+      if (location.hash !== h) { location.hash = h; return; }
+    }
+    paint(id);
+  }
+
+  function fromHash() {
+    var raw = location.hash.replace(/^#/, "");
+    if (!raw) { return "willkommen"; }
+    try { return decodeURIComponent(raw); } catch (e) { return raw; }
+  }
+
+  window.addEventListener("hashchange", function () { paint(fromHash()); });
+
+  chans.forEach(function (b) {
+    b.addEventListener("click", function () { go(b.getAttribute("data-target")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-target]:not(.chan)"), function (b) {
+    b.addEventListener("click", function () { go(b.getAttribute("data-target")); });
+  });
+
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  if (prevBtn) { prevBtn.addEventListener("click", function () { step(-1); }); }
+  if (nextBtn) { nextBtn.addEventListener("click", function () { step(1); }); }
+  function step(d) {
+    var i = order.indexOf(current);
+    var j = i + d;
+    if (i === -1 || j < 0 || j >= order.length) { return; }
+    go(order[j]);
+  }
+
+  var readBtn = document.getElementById("readBtn");
+  if (readBtn) { readBtn.addEventListener("click", function () { if (current) { toggleRead(current); } }); }
+
+  /* ---------- Drawer ---------- */
+  var menuBtn = document.getElementById("menuBtn");
+  if (menuBtn) { menuBtn.addEventListener("click", function () { document.body.classList.toggle("drawer"); }); }
+  var chClose = document.getElementById("channelsClose");
+  if (chClose) { chClose.addEventListener("click", function () { document.body.classList.remove("drawer"); }); }
+
+  /* ---------- Profile filter ---------- */
+  function applyFilter() {
+    var msgs = document.querySelectorAll(".msg");
+    var shown = 0;
+    Array.prototype.forEach.call(msgs, function (m) {
+      var ok = (filter === "all") || (m.getAttribute("data-author") === filter);
+      if (m.parentElement && !m.parentElement.hidden) {
+        m.hidden = !ok;
+        if (ok) { shown++; }
+      } else {
+        m.hidden = !ok;
+      }
+    });
+    var bar = document.getElementById("filterBar");
+    var txt = document.getElementById("filterTxt");
+    if (bar) { bar.classList.toggle("on", filter !== "all"); }
+    if (txt) {
+      txt.textContent = filter === "all" ? "" : "Nur Nachrichten von " + authorName(filter) + " · " + shown + " in diesem Kanal";
+    }
+  }
+  function authorName(code) {
+    var map = { TD: "Trung", LB: "Lernbot", KB: "Kursarchiv" };
+    return map[code] || code;
+  }
+  var mems = Array.prototype.slice.call(document.querySelectorAll(".mem"));
+  mems.forEach(function (b) {
+    b.addEventListener("click", function () {
+      mems.forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      filter = b.getAttribute("data-author");
+      applyFilter();
+    });
+  });
+  var fc = document.getElementById("filterClear");
+  if (fc) {
+    fc.addEventListener("click", function () {
+      filter = "all";
+      mems.forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-author") === "all"); });
+      applyFilter();
+    });
+  }
+
+  /* Counts per author, once */
+  (function () {
+    var all = document.querySelectorAll(".msg");
+    var counts = {};
+    Array.prototype.forEach.call(all, function (m) {
+      var a = m.getAttribute("data-author");
+      counts[a] = (counts[a] || 0) + 1;
+    });
+    var total = document.getElementById("cntAll");
+    if (total) { total.textContent = all.length; }
+    Object.keys(counts).forEach(function (k) {
+      var el = document.querySelector('[data-cnt="' + k + '"]');
+      if (el) { el.textContent = counts[k]; }
+    });
+  })();
+
+  /* ---------- Sprache pro Nachricht: Deutsch und Vietnamesisch ---------- */
+  var KEY_LANG = "pda.lang.v1";
+  var langState = load(KEY_LANG, {});
+  var langStage = document.getElementById("i18n");
+  var LANG_NAMES = { de: "Deutsch", vi: "Tiếng Việt" };
+
+  function langApply(msg, lang) {
+    var panes = msg.querySelectorAll(".text > .lang");
+    Array.prototype.forEach.call(panes, function (p) {
+      p.hidden = p.getAttribute("data-lang") !== lang;
+    });
+    var tabs = msg.querySelector(".lang-tabs");
+    if (!tabs) { return; }
+    Array.prototype.forEach.call(tabs.querySelectorAll(".lt"), function (b) {
+      var on = b.getAttribute("data-l") === lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  (function initLanguages() {
+    Array.prototype.forEach.call(document.querySelectorAll(".msg"), function (msg) {
+      var text = msg.querySelector(".text");
+      if (!text || !msg.id) { return; }
+
+      var de = document.createElement("div");
+      de.className = "lang";
+      de.setAttribute("data-lang", "de");
+      de.lang = "de";
+      while (text.firstChild) { de.appendChild(text.firstChild); }
+      text.appendChild(de);
+
+      var vi = langStage ? langStage.querySelector('[data-msg="' + msg.id + '"]') : null;
+      if (!vi) { langApply(msg, "de"); return; }
+
+      vi.className = "lang";
+      vi.setAttribute("data-lang", "vi");
+      vi.lang = "vi";
+      vi.removeAttribute("hidden");
+      text.appendChild(vi);
+
+      var tabs = document.createElement("span");
+      tabs.className = "lang-tabs";
+      tabs.setAttribute("role", "group");
+      tabs.setAttribute("aria-label", "Sprache dieser Nachricht");
+      ["de", "vi"].forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "lt";
+        b.setAttribute("data-l", l);
+        b.textContent = l === "de" ? "DE" : "VI";
+        b.title = LANG_NAMES[l] + (l === "vi" ? " · Übersetzung derselben Nachricht" : " · Originalfassung");
+        b.addEventListener("click", function () {
+          langState[msg.id] = l;
+          save(KEY_LANG, langState);
+          langApply(msg, l);
+        });
+        tabs.appendChild(b);
+      });
+
+      var head = msg.querySelector(".head");
+      var time = head ? head.querySelector(".time") : null;
+      if (head) {
+        if (time && time.parentNode === head) { head.insertBefore(tabs, time.nextSibling); }
+        else { head.appendChild(tabs); }
+      }
+      langApply(msg, langState[msg.id] === "vi" ? "vi" : "de");
+    });
+    if (langStage) { langStage.innerHTML = ""; }
+  })();
+
+  /* ---------- Gelesen erst am Ende des Kanals ---------- */
+  var scrollBox = document.getElementById("scroll");
+  var bottomQueued = false;
+  function checkBottom() {
+    if (!scrollBox || !current || !isChapter(current)) { return; }
+    if (read.indexOf(current) !== -1) { return; }
+    var scrollable = scrollBox.scrollHeight > scrollBox.clientHeight + 32;
+    if (scrollBox.scrollTop + scrollBox.clientHeight < scrollBox.scrollHeight - 32) { return; }
+    if (scrollable && scrollBox.scrollTop < 8) { return; }
+    if (!scrollable && filter !== "all") { return; }
+    read.push(current);
+    save(KEY_READ, read);
+    updateProgress();
+    syncReadBtn();
+  }
+  if (scrollBox) {
+    scrollBox.addEventListener("scroll", function () {
+      if (bottomQueued) { return; }
+      bottomQueued = true;
+      setTimeout(function () { bottomQueued = false; checkBottom(); }, 120);
+    }, { passive: true });
+  }
+
+  /* ---------- Bookmarks ---------- */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".star") : null;
+    if (!b) { return; }
+    var msg = b.closest(".msg");
+    if (!msg || !msg.id) { return; }
+    var idx = -1;
+    for (var i = 0; i < marks.length; i++) { if (marks[i].id === msg.id) { idx = i; break; } }
+    if (idx === -1) {
+      var textEl = msg.querySelector(".text");
+      var txt = textEl ? textEl.innerText.replace(/\s+/g, " ").trim() : "";
+      marks.push({
+        id: msg.id,
+        chan: current || "willkommen",
+        author: authorName(msg.getAttribute("data-author")),
+        text: txt.length > 170 ? txt.slice(0, 170) + "…" : txt
+      });
+      b.classList.add("on");
+      b.textContent = "★";
+    } else {
+      marks.splice(idx, 1);
+      b.classList.remove("on");
+    }
+    save(KEY_MARK, marks);
+    updateProgress();
+  });
+
+  function syncStars() {
+    Array.prototype.forEach.call(document.querySelectorAll(".msg"), function (m) {
+      var st = m.querySelector(".star");
+      if (!st) { return; }
+      var on = marks.some(function (x) { return x.id === m.id; });
+      st.classList.toggle("on", on);
+    });
+  }
+
+  var bmReset = document.getElementById("bmReset");
+  if (bmReset) {
+    bmReset.addEventListener("click", function () {
+      marks = [];
+      save(KEY_MARK, marks);
+      syncStars();
+      updateProgress();
+    });
+  }
+  var pAll = document.getElementById("progAll");
+  if (pAll) {
+    pAll.addEventListener("click", function () {
+      read = CHAPTERS.slice();
+      save(KEY_READ, read);
+      updateProgress();
+      syncReadBtn();
+    });
+  }
+  var pReset = document.getElementById("progReset");
+  if (pReset) {
+    pReset.addEventListener("click", function () {
+      read = [];
+      save(KEY_READ, read);
+      updateProgress();
+      syncReadBtn();
+    });
+  }
+
+  /* ---------- Tabs ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (t) {
+    t.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (x) { x.classList.remove("active"); });
+      t.classList.add("active");
+      var pane = t.getAttribute("data-pane");
+      Array.prototype.forEach.call(document.querySelectorAll(".pane"), function (p) { p.hidden = (p.id !== pane); });
+    });
+  });
+
+  /* ---------- Glossar ---------- */
+  var glossInput = document.getElementById("glossSearch");
+  function glossFilter() {
+    if (!glossInput) { return; }
+    var q = glossInput.value.trim().toLowerCase();
+    var items = document.querySelectorAll("#glossList .gitem");
+    var hits = 0;
+    Array.prototype.forEach.call(items, function (it) {
+      var ok = !q || it.textContent.toLowerCase().indexOf(q) !== -1;
+      it.style.display = ok ? "" : "none";
+      if (ok) { hits++; }
+    });
+    var letters = document.querySelectorAll("#glossList .glett");
+    Array.prototype.forEach.call(letters, function (l) {
+      var n = l.nextElementSibling, any = false;
+      while (n && !n.classList.contains("glett")) {
+        if (n.classList.contains("gitem") && n.style.display !== "none") { any = true; break; }
+        n = n.nextElementSibling;
+      }
+      l.style.display = any ? "" : "none";
+    });
+    var c = document.getElementById("glossCount");
+    if (c) { c.textContent = hits + (hits === 1 ? " Eintrag" : " Einträge"); }
+  }
+  if (glossInput) {
+    glossInput.addEventListener("input", glossFilter);
+    glossFilter();
+  }
+
+  /* ---------- Quiz ---------- */
+  var quizState = quiz;
+  function quizScore() {
+    var n = 0;
+    Object.keys(quizState).forEach(function (k) { if (quizState[k] === 1) { n++; } });
+    var el = document.getElementById("quizScore");
+    if (el) { el.textContent = n + " richtig"; }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".quiz"), function (block) {
+    var qn = block.getAttribute("data-q");
+    var opts = Array.prototype.slice.call(block.querySelectorAll(".opt"));
+    var expl = block.querySelector(".expl");
+    if (quizState[qn]) {
+      opts.forEach(function (o) {
+        o.disabled = true;
+        if (o.getAttribute("data-ok") === "1") { o.classList.add("ok"); }
+      });
+      if (expl) { expl.hidden = false; }
+    }
+    opts.forEach(function (o) {
+      o.addEventListener("click", function () {
+        if (quizState[qn]) { return; }
+        var right = o.getAttribute("data-ok") === "1";
+        o.classList.add(right ? "ok" : "no");
+        if (!right) {
+          opts.forEach(function (x) {
+            if (x.getAttribute("data-ok") === "1") { x.classList.add("ok"); }
+          });
+        }
+        opts.forEach(function (x) { x.disabled = true; });
+        if (expl) { expl.hidden = false; }
+        quizState[qn] = right ? 1 : 0;
+        save(KEY_QUIZ, quizState);
+        quizScore();
+      });
+    });
+  });
+  quizScore();
+  var qr = document.getElementById("quizReset");
+  if (qr) {
+    qr.addEventListener("click", function () {
+      quizState = {};
+      save(KEY_QUIZ, quizState);
+      Array.prototype.forEach.call(document.querySelectorAll(".quiz"), function (block) {
+        Array.prototype.forEach.call(block.querySelectorAll(".opt"), function (o) {
+          o.disabled = false;
+          o.classList.remove("ok", "no");
+        });
+        var expl = block.querySelector(".expl");
+        if (expl) { expl.hidden = true; }
+      });
+      quizScore();
+    });
+  }
+
+  /* ---------- Search ---------- */
+  var idx = [];
+  Array.prototype.forEach.call(document.querySelectorAll(".view"), function (v) {
+    var chan = v.id;
+    Array.prototype.forEach.call(v.querySelectorAll(".msg"), function (m) {
+      var de = m.querySelector('.text > .lang[data-lang="de"]');
+      var vi = m.querySelector('.text > .lang[data-lang="vi"]');
+      var txt = de ? de.innerText.replace(/\s+/g, " ").trim() : "";
+      var txtVi = vi ? vi.innerText.replace(/\s+/g, " ").trim() : "";
+      idx.push({
+        id: m.id,
+        chan: chan,
+        author: authorName(m.getAttribute("data-author")),
+        text: txt,
+        textVi: txtVi,
+        low: (txt + " " + txtVi).toLowerCase() + " " + chan.toLowerCase()
+      });
+    });
+  });
+
+  var overlay = document.getElementById("overlay");
+  var input = document.getElementById("searchInput");
+  var results = document.getElementById("searchResults");
+  var sel = 0;
+  var hits = [];
+
+  function openSearch() {
+    if (!overlay) { return; }
+    overlay.classList.add("on");
+    if (input) { input.value = ""; input.focus(); }
+    renderResults("");
+  }
+  function closeSearch() {
+    if (overlay) { overlay.classList.remove("on"); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open-search]"), function (b) {
+    b.addEventListener("click", openSearch);
+  });
+  if (overlay) {
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) { closeSearch(); } });
+  }
+
+  function renderResults(q) {
+    if (!results) { return; }
+    results.innerHTML = "";
+    sel = 0;
+    var query = q.trim().toLowerCase();
+    hits = query ? idx.filter(function (e) { return e.low.indexOf(query) !== -1; }) : idx.slice(0, 12);
+    if (!hits.length) {
+      var em = document.createElement("div");
+      em.className = "empty";
+      em.textContent = "Nichts gefunden. Anderer Begriff, etwa „Kopplung“ oder „Bausteine“?";
+      results.appendChild(em);
+      return;
+    }
+    hits.slice(0, 24).forEach(function (h, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "res" + (i === 0 ? " sel" : "");
+      var ch = document.createElement("span");
+      ch.className = "ch";
+      ch.textContent = "#" + h.chan + " · " + h.author;
+      var sn = document.createElement("span");
+      sn.className = "sn";
+      var base = h.text;
+      if (query && base.toLowerCase().indexOf(query) === -1 && h.textVi && h.textVi.toLowerCase().indexOf(query) !== -1) {
+        base = h.textVi;
+      }
+      var at = query ? base.toLowerCase().indexOf(query) : 0;
+      var from = Math.max(0, at - 40);
+      sn.textContent = (from > 0 ? "…" : "") + base.slice(from, from + 150);
+      b.appendChild(ch);
+      b.appendChild(sn);
+      b.addEventListener("click", function () { jump(h); });
+      results.appendChild(b);
+    });
+  }
+
+  function jump(h) {
+    closeSearch();
+    filter = "all";
+    var allMem = document.querySelector('.mem[data-author="all"]');
+    if (allMem) { allMem.click(); }
+    var target = h.chan;
+    if (current !== target) {
+      if (location.hash === "#" + encodeURIComponent(target)) { paint(target); } else { location.hash = "#" + encodeURIComponent(target); }
+    }
+    setTimeout(function () {
+      var el = document.getElementById(h.id);
+      if (!el) { return; }
+      el.hidden = false;
+      el.scrollIntoView({ block: "center" });
+      el.classList.remove("hit");
+      void el.offsetWidth;
+      el.classList.add("hit");
+    }, 90);
+  }
+
+  if (input) {
+    input.addEventListener("input", function () { renderResults(input.value); });
+    input.addEventListener("keydown", function (e) {
+      var items = results ? results.querySelectorAll(".res") : [];
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (!items.length) { return; }
+        sel = Math.min(items.length - 1, sel + 1);
+        items.forEach(function (x) { x.classList.remove("sel"); });
+        items[sel].classList.add("sel");
+        items[sel].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!items.length) { return; }
+        sel = Math.max(0, sel - 1);
+        items.forEach(function (x) { x.classList.remove("sel"); });
+        items[sel].classList.add("sel");
+        items[sel].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (hits[sel]) { jump(hits[sel]); }
+      }
+    });
+  }
+
+  /* ---------- Keyboard ---------- */
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    var typing = tag === "input" || tag === "textarea";
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if (e.key === "Escape") {
+      closeSearch();
+      document.body.classList.remove("drawer");
+      thShow(false);
+      return;
+    }
+    if (typing) { return; }
+    if (e.key === "/") { e.preventDefault(); openSearch(); return; }
+    if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); step(-1); return; }
+    if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); step(1); return; }
+    if (e.key === "j") { step(1); return; }
+    if (e.key === "k") { step(-1); }
+  });
+
+  /* ---------- Threads und Notizen ---------- */
+  var KEY_TH = "pda.threads.v1";
+  var threadStore = load(KEY_TH, {});
+  var thPanel = document.getElementById("threadPanel");
+  var thListWrap = document.getElementById("thListWrap");
+  var thListView = document.getElementById("thList");
+  var thThreadView = document.getElementById("thView");
+  var thNotes = document.getElementById("thNotes");
+  var thMeta = document.getElementById("thMeta");
+  var thPanelTitle = document.getElementById("thPanelTitle");
+  var thChanEl = document.getElementById("thChan");
+  var thCreateInput = document.getElementById("thCreate");
+  var thCreateBtn = document.getElementById("thCreateBtn");
+  var thInput = document.getElementById("thInput");
+  var thSend = document.getElementById("thSend");
+  var thBackBtn = document.getElementById("thBack");
+  var thOpenId = null;
+  var thPending = null;
+  var thDraftTimer = null;
+
+  function thStore() {
+    if (!threadStore || typeof threadStore !== "object" || Array.isArray(threadStore)) { threadStore = {}; }
+    return threadStore;
+  }
+  function thList(chan) {
+    var s = thStore();
+    if (!Array.isArray(s[chan])) { s[chan] = []; }
+    return s[chan];
+  }
+  function thSave() { save(KEY_TH, threadStore); }
+  function thFind(id) {
+    var s = thStore();
+    for (var c in s) {
+      if (!Object.prototype.hasOwnProperty.call(s, c) || !Array.isArray(s[c])) { continue; }
+      for (var i = 0; i < s[c].length; i++) { if (s[c][i].id === id) { return { t: s[c][i], chan: c }; } }
+    }
+    return null;
+  }
+  function thChanNow() { return current || "willkommen"; }
+  function thNewId() { return "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function thDay(iso) {
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? "" : d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+  }
+  function thClock(iso) {
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? "" : d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  }
+  function thAgo(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return ""; }
+    var s = (Date.now() - d.getTime()) / 1000;
+    if (s < 60) { return "gerade eben"; }
+    if (s < 3600) { return "vor " + Math.floor(s / 60) + " Min."; }
+    if (s < 86400) { return "vor " + Math.floor(s / 3600) + " Std."; }
+    if (s < 172800) { return "gestern"; }
+    return thDay(iso);
+  }
+  function thMake(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (txt !== undefined) { n.textContent = txt; }
+    return n;
+  }
+  function thCount(t) { return t && t.posts ? t.posts.length : 0; }
+  function thPlural(n) { return n === 1 ? "1 Nachricht" : n + " Nachrichten"; }
+  function thNotesLabel(n) { return n === 1 ? "1 Notiz" : n + " Notizen"; }
+
+  function thSyncBtn() {
+    var b = document.getElementById("threadBtn");
+    if (!b) { return; }
+    var n = thList(thChanNow()).length;
+    b.textContent = n ? "Threads (" + n + ")" : "Threads";
+  }
+
+  /* --- Karte im Kanal: unter der Nachricht, sonst am Kanalende --- */
+  function thRenderCards() {
+    Array.prototype.forEach.call(document.querySelectorAll(".th-card"), function (c) { c.remove(); });
+    var s = thStore();
+    Object.keys(s).forEach(function (chan) {
+      var view = document.getElementById(chan);
+      if (!view || !Array.isArray(s[chan])) { return; }
+      s[chan].forEach(function (t) {
+        var card = thMake("div", "th-card");
+        card.setAttribute("data-thread", t.id);
+        var head = thMake("div", "th-card-head");
+        head.innerHTML = '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.1 9.1 0 0 1-3.8-.9L4 20l1-4.1A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>';
+        head.appendChild(thMake("b", "", t.title));
+        head.appendChild(thMake("span", "th-card-count", thPlural(thCount(t)) + " ›"));
+        card.appendChild(head);
+
+        var last = thCount(t) ? t.posts[t.posts.length - 1] : null;
+        var prev = thMake("div", "th-card-prev");
+        prev.appendChild(thMake("span", "av", "TD"));
+        prev.appendChild(thMake("span", "who", "Trung Do"));
+        prev.appendChild(thMake("span", "txt", last ? last.text : (t.draft ? t.draft : "Noch keine Notiz")));
+        prev.appendChild(thMake("time", "", thAgo(last ? last.at : t.at)));
+        card.appendChild(prev);
+
+        card.addEventListener("click", function () { thOpenThread(t.id); });
+        if (t.msgId) {
+          var anchor = document.getElementById(t.msgId);
+          if (anchor && view.contains(anchor)) { anchor.insertAdjacentElement("afterend", card); return; }
+        }
+        view.appendChild(card);
+      });
+    });
+  }
+
+  /* --- Threads unter dem Kanal in der Seitenleiste --- */
+  function thRenderSidebar() {
+    Array.prototype.forEach.call(document.querySelectorAll(".chan"), function (b) {
+      var id = b.getAttribute("data-target");
+      var box = b.nextElementSibling;
+      if (!box || !box.classList || !box.classList.contains("chan-threads")) {
+        box = document.createElement("div");
+        box.className = "chan-threads";
+        b.parentNode.insertBefore(box, b.nextSibling);
+      }
+      box.innerHTML = "";
+      var arr = thList(id);
+      if (!arr.length) { box.hidden = true; return; }
+      box.hidden = false;
+      arr.forEach(function (t) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "th-side" + (t.id === thOpenId ? " active" : "");
+        btn.title = t.title;
+        btn.appendChild(thMake("span", "g", "└"));
+        btn.appendChild(thMake("span", "nm", t.title));
+        if (thCount(t)) { btn.appendChild(thMake("span", "num", String(thCount(t)))); }
+        btn.addEventListener("click", function () { thOpenThread(t.id); });
+        box.appendChild(btn);
+      });
+    });
+  }
+
+  /* --- Panel --- */
+  function thPaintList(chan) {
+    if (!thListView) { return; }
+    thListView.innerHTML = "";
+    var arr = thList(chan);
+    if (!arr.length) {
+      thListView.appendChild(thMake("div", "th-hint", "Noch kein Thread in diesem Kanal. Ein Thread sammelt Notizen zu einer Frage, einer Aufgabe oder einer Nachricht. Alles bleibt lokal im Browser."));
+      return;
+    }
+    arr.forEach(function (t) {
+      var row = thMake("div", "th-row");
+      var open = thMake("button", "th-open");
+      open.type = "button";
+      open.appendChild(thMake("b", "", t.title));
+      var meta = thNotesLabel(thCount(t));
+      if (t.draft) { meta += " · Entwurf"; }
+      meta += " · " + thDay(t.at) + ", " + thClock(t.at);
+      open.appendChild(thMake("span", "", meta));
+      open.addEventListener("click", function () { thOpenThread(t.id); });
+      var del = thMake("button", "th-del", "löschen");
+      del.type = "button";
+      del.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (!window.confirm("Thread „" + t.title + "“ mit allen Notizen löschen?")) { return; }
+        var list = thList(chan);
+        var idx = list.indexOf(t);
+        if (idx !== -1) { list.splice(idx, 1); }
+        if (thOpenId === t.id) { thOpenId = null; }
+        thSave();
+        thRenderPanel();
+        thRenderCards();
+        thSyncBtn();
+      });
+      row.appendChild(open);
+      row.appendChild(del);
+      thListView.appendChild(row);
+    });
+  }
+
+  function thPaintThread(t, chan) {
+    if (!thNotes) { return; }
+    thNotes.innerHTML = "";
+    if (thMeta) {
+      thMeta.textContent = "Gestartet am " + thDay(t.at) + " von Trung Do · #" + chan;
+    }
+    var fresh = thCount(t) > 0 && !t.seen;
+    var day = thMake("div", "th-day");
+    day.appendChild(thMake("span", "", thDay(t.at)));
+    if (fresh) { day.appendChild(thMake("i", "", "NEU")); }
+    thNotes.appendChild(day);
+
+    (t.posts || []).forEach(function (post) {
+      var row = thMake("div", "th-msg");
+      row.appendChild(thMake("span", "av", "TD"));
+      var body = document.createElement("div");
+      var who = thMake("div", "who");
+      who.appendChild(document.createTextNode("Trung Do"));
+      who.appendChild(thMake("time", "", thClock(post.at)));
+      body.appendChild(who);
+      body.appendChild(thMake("div", "tx", post.text));
+      row.appendChild(body);
+      var delNote = thMake("button", "th-note-del", "löschen");
+      delNote.type = "button";
+      delNote.title = "Diese Notiz löschen";
+      delNote.setAttribute("aria-label", "Diese Notiz löschen");
+      delNote.addEventListener("click", function () {
+        var i = t.posts.indexOf(post);
+        if (i !== -1) { t.posts.splice(i, 1); }
+        if (t.lastPost === post.text) { t.lastPost = ""; }
+        thSave();
+        thRenderPanel();
+        thRenderCards();
+        thSyncBtn();
+      });
+      row.appendChild(delNote);
+      thNotes.appendChild(row);
+    });
+    if (!thCount(t)) {
+      thNotes.appendChild(thMake("div", "th-hint", "Noch keine Notiz. Unten schreiben, Enter schickt ab."));
+    }
+    if (thInput) {
+      thInput.value = t.draft || "";
+      thInput.placeholder = "Nachricht an „" + t.title + "“";
+    }
+    t.seen = new Date().toISOString();
+    thSave();
+    thNotes.scrollTop = thNotes.scrollHeight;
+  }
+
+  function thRenderPanel() {
+    var chan = thChanNow();
+    if (thChanEl) { thChanEl.textContent = "#" + chan; }
+    var found = thOpenId ? thFind(thOpenId) : null;
+    if (thOpenId && !found) { thOpenId = null; }
+    var open = !!found;
+    if (thListWrap) { thListWrap.hidden = open; }
+    if (thThreadView) { thThreadView.hidden = !open; }
+    if (thBackBtn) { thBackBtn.hidden = !open; }
+    if (thPanelTitle) { thPanelTitle.textContent = open ? found.t.title : "Threads"; }
+    if (open) { thPaintThread(found.t, found.chan); }
+    else { thPaintList(chan); }
+    thRenderSidebar();
+  }
+
+  function thCommit() {
+    if (!thOpenId || !thInput) { return; }
+    var f = thFind(thOpenId);
+    if (!f) { return; }
+    var t = f.t;
+    var v = thInput.value.trim();
+    if (!v) {
+      if (t.draft) { t.draft = ""; thSave(); }
+      return;
+    }
+    if (t.lastPost === v) { return; }
+    if (!Array.isArray(t.posts)) { t.posts = []; }
+    t.posts.push({ at: new Date().toISOString(), text: v });
+    t.lastPost = v;
+    t.draft = "";
+    t.seen = new Date().toISOString();
+    thInput.value = "";
+    thSave();
+    thRenderPanel();
+    thRenderCards();
+    thSyncBtn();
+  }
+
+  function thCreateThread() {
+    if (!thCreateInput) { return; }
+    var v = thCreateInput.value.trim();
+    if (!v) { thCreateInput.focus(); return; }
+    var chan = thChanNow();
+    var t = {
+      id: thNewId(),
+      msgId: (thPending && thPending.chan === chan) ? thPending.id : null,
+      title: v,
+      at: new Date().toISOString(),
+      posts: [],
+      draft: "",
+      seen: null
+    };
+    thList(chan).unshift(t);
+    thPending = null;
+    thCreateInput.value = "";
+    thOpenId = t.id;
+    thSave();
+    thRenderPanel();
+    thRenderCards();
+    thSyncBtn();
+  }
+
+  function thOpenThread(id) {
+    var f = thFind(id);
+    if (!f) { return; }
+    thPending = null;
+    if (current !== f.chan) { go(f.chan); }
+    thOpenId = id;
+    if (thPanel) {
+      thPanel.classList.add("on");
+      document.body.classList.add("th-panel-on");
+      thPanel.setAttribute("aria-hidden", "false");
+    }
+    thRenderPanel();
+    thSyncBtn();
+  }
+
+  function thStartFromMessage(msg) {
+    if (!msg || !msg.id) { return; }
+    thPending = { id: msg.id, chan: thChanNow() };
+    thOpenId = null;
+    if (thPanel) {
+      thPanel.classList.add("on");
+      document.body.classList.add("th-panel-on");
+      thPanel.setAttribute("aria-hidden", "false");
+    }
+    thRenderPanel();
+    thSyncBtn();
+    var src = msg.querySelector('.text > .lang[data-lang="de"]') || msg.querySelector(".text");
+    var txt = src ? src.innerText.replace(/\s+/g, " ").trim() : "";
+    var title = txt.length > 48 ? txt.slice(0, 48).replace(/\s+\S*$/, "") + "…" : txt;
+    if (thCreateInput) {
+      thCreateInput.value = title || "Notizen zu dieser Nachricht";
+      thCreateInput.focus();
+      thCreateInput.select();
+    }
+  }
+
+  function thShow(on) {
+    if (!thPanel) { return; }
+    if (!on) {
+      thCommit();
+      thOpenId = null;
+      thRenderSidebar();
+    }
+    thPanel.classList.toggle("on", on);
+    document.body.classList.toggle("th-panel-on", on);
+    thPanel.setAttribute("aria-hidden", on ? "false" : "true");
+    if (!on) { return; }
+    thRenderPanel();
+    thSyncBtn();
+  }
+
+  if (thBackBtn) {
+    thBackBtn.addEventListener("click", function () {
+      thCommit();
+      thOpenId = null;
+      thRenderPanel();
+      thSyncBtn();
+    });
+  }
+  if (thCreateBtn) { thCreateBtn.addEventListener("click", thCreateThread); }
+  if (thCreateInput) {
+    thCreateInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); thCreateThread(); }
+    });
+  }
+  if (thSend) { thSend.addEventListener("click", function () { thCommit(); }); }
+  if (thInput) {
+    thInput.addEventListener("input", function () {
+      var f = thOpenId ? thFind(thOpenId) : null;
+      if (!f) { return; }
+      f.t.draft = thInput.value;
+      clearTimeout(thDraftTimer);
+      thDraftTimer = setTimeout(function () { thSave(); thRenderSidebar(); }, 320);
+    });
+    thInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); thCommit(); }
+    });
+    thInput.addEventListener("blur", function () { thCommit(); });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".th-start") : null;
+    if (!b) { return; }
+    thStartFromMessage(b.closest(".msg"));
+  });
+  var thBtn = document.getElementById("threadBtn");
+  if (thBtn) {
+    thBtn.addEventListener("click", function () {
+      if (thPanel && thPanel.classList.contains("on")) { thShow(false); return; }
+      thOpenId = null;
+      thPending = null;
+      thShow(true);
+    });
+  }
+  var thCloseBtn = document.getElementById("thClose");
+  if (thCloseBtn) { thCloseBtn.addEventListener("click", function () { thShow(false); }); }
+
+  /* ---------- Boot ---------- */
+  updateProgress();
+  syncStars();
+  thRenderSidebar();
+  thRenderCards();
+  thSyncBtn();
+  paint(fromHash());
+  if (!location.hash) {
+    try { history.replaceState(null, "", "#" + encodeURIComponent("willkommen")); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V01 — Einführung in die Softwaretechnik — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Foliennotizen</div>
+    <h1>V01 — Einführung in die Softwaretechnik</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="./">Zu den Folien</a> · <a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<h2 id="folie-3"><a href="./#/3">Folie 3</a> — Darstellungskonventionen</h2>
+<p>Dies ist eine Foliennotiz — so sehen die Detailinformationen aus, auf die der Hinweis am Folienfuß verweist.</p>
+<p>Nicht jede Folie hat eine. Wo eine steht, enthält sie, was auf der Folie keinen Platz hat: Erläuterungen, Belege und Zahlen, Begriffserklärungen und Hinweise zur Einordnung.</p>
+<p>Die Notizen ersetzen weder die Vorlesung noch die Literatur. Sie sollen helfen, den Gedankengang einer Folie bei der Nachbereitung nachzuvollziehen.</p>
+
+<h2 id="folie-34"><a href="./#/34">Folie 34</a> — Zunehmende Qualitätsanforderungen</h2>
+<p>Quintessenz: Qualität ist keine Zugabe mehr, sondern Voraussetzung für den Markterfolg — und sie lässt sich nicht nachträglich in ein Produkt hineinprüfen. Sie entsteht im Prozess, der es hervorbringt.</p>
+<p>Das Zitat enthält zwei Aussagen:</p>
+<ul>
+<li><strong>»Produktionstechnik des 21. Jahrhunderts«:</strong> Software steckt in nahezu jedem Produkt und jeder Dienstleistung. Wer Software nicht beherrscht, beherrscht seine Wertschöpfung nicht — Softwaretechnik steht damit dort, wo im 20. Jahrhundert die Fertigungstechnik stand.</li>
+<li><strong>»qualitätsorientierte Entwicklungs- und Produktionsprozesse«:</strong> Je mehr vom Produkt Software ist, desto mehr hängen Sicherheit, Zuverlässigkeit und Haftung an ihr. Testen am Ende findet Fehler, verhindert sie aber nicht; deshalb richtet sich der Blick auf das Vorgehen — das Thema dieser Veranstaltung.</li>
+</ul>
+<p>Zusammenhang mit den übrigen Veränderungen: Die Anforderungen steigen (Veränderung 3), während der Umfang wächst (Veränderung 2) und die Fachleute fehlen (Veränderung 4).</p>
+
+<h2 id="folie-36"><a href="./#/36">Folie 36</a> — Nachfragestau und Engpassfaktor</h2>
+<p>Vollzitat [BJN+06, S. 215 f.]: »Es gibt einen geschätzten Bedarf von 385.000 Softwareentwicklern in Deutschland [Zahlen von 2002]. Auch bei vorsichtiger Bewertung dieser Zahl ergibt sich daraus, dass ein weiterer Ausbau der Softwaretechnik an deutschen Universitäten dringend erforderlich ist [...] Durch den schnellen technologischen Wandel besteht ein wachsender Bedarf an kontinuierlicher Weiterbildung und auch eine steigende Nachfrage nach der Zertifizierung von Software-Engineering-Kompetenzen«</p>
+
+<h2 id="folie-38"><a href="./#/38">Folie 38</a> — Mehr Standardsoftware</h2>
+<p>Trenduntersuchungen prognostizieren, dass der Anteil der Individualsoftware bis auf fünf Prozent sinken wird und dass sich solche Individualsoftware nur große Firmen leisten können. Aus diesem Trend ergibt sich, dass der Anteil vollständig neu geschriebener Software abnimmt. Zunehmend wichtiger werden Anpassungen.</p>
+
+<h2 id="folie-44"><a href="./#/44">Folie 44</a> — Was gilt noch — mit KI und Coding Agents?</h2>
+<p>Der Merksatz »KI ist ein Verstärker« erklärt die drei Urteile »gilt« — was schon galt, gilt verschärft. Die vier anderen Urteile haben einen gemeinsamen Nenner (eigene Deutung): Das Schreiben von Code verliert seinen Preis — bei den Fachleuten (4), bei der Eigenentwicklung (5), bei der Ablösung alter Systeme (6) und beim Lohnvorteil (7). Knapp bleibt, den Code zu verstehen und für ihn einzustehen.</p>
+<p>Belege zur Bilanz (Stand September 2026):<br>
+1 Bedeutung — gilt: Software/KI als Basistechnologie; neue Abhängigkeit von wenigen Modellanbietern.<br>
+2 Komplexität — gilt: GitClear 2025 (211 Mio. geänderte Zeilen): achtmal mehr duplizierte Codeblöcke, ca. 40 % weniger Refactoring (2024). Branchenschätzung ~46 % KI-Anteil am Code auf GitHub.<br>
+3 Qualität — gilt: Cyber Resilience Act (VO 2024/2847) — Meldepflichten seit 11.09.2026, volle Anforderungen ab 11.12.2027 (Security by Design, SBOM); dazu AI Act, neue Produkthaftungsrichtlinie. DORA 2025: 30 % vertrauen KI-Ergebnissen wenig/gar nicht.<br>
+4 Nachfragestau — verschoben: Bitkom 2025: 109.000 offene IT-Stellen (2023: 149.000), 85 % beklagen Mangel; 27 % erwarten Abbau durch KI, 42 % zusätzlichen Bedarf. Stanford „Canaries in the Coal Mine“ (2026): Beschäftigung 22–25-Jähriger in KI-exponierten Berufen 19 % unter Trend.<br>
+5 Standardsoftware — überholt: Balzerts Begründung (Individualsoftware unbezahlbar) trägt nicht mehr; Retool 2026 (Herstellerumfrage): 35 % der Teams haben ein SaaS-Werkzeug durch Eigenbau ersetzt. Aber: Wartung und Betrieb bleiben — für Massengeschäft und Compliance weiter Standardsoftware.<br>
+6 Altlasten — verschoben: Die Quelle wandert. Balzerts Altlast ist das alte System, das sich nicht ersetzen lässt und deshalb eingepackt wird (Wrapping); genau diese Ablösung wird mit KI-gestützter Migration bezahlbar (Morgan Stanley 17 Mio. Zeilen, Toyota NA &gt; 40 Mio. Zeilen COBOL → Java). Die neue Altlast entsteht aus schnell erzeugtem Code, den niemand verstanden hat — sie altert nicht über 20 Jahre, sondern ist es womöglich vom ersten Tag an. Offen ist, ob das ein Problem bleibt: Werden die Werkzeuge gut genug, unverstandenen Code zuverlässig zu warten, verliert die Altlast ihren Schrecken. Das weiß heute niemand.<br>
+7 Außer-Haus — verschoben: Indische IT-Dienstleister mit mehr Umsatz bei weniger Personal, Abrechnung zunehmend ergebnisbasiert (HBR 06/2026).<br>
+Gegenpol zur Euphorie: METR 2025 — erfahrene Entwickler mit KI 19 % langsamer; sie hatten 24 % Beschleunigung erwartet und glaubten danach, 20 % schneller gewesen zu sein. Von METR selbst relativiert (Folgestudie, 02/2026): 18 % schneller bei den ursprünglichen Teilnehmern, 4 % schneller bei neuen — beides nicht signifikant. METR hält die Daten für unzuverlässig, weil viele Entwickler nicht mehr ohne KI arbeiten wollten, und vermutet, dass die Beschleunigung inzwischen größer ist.</p>
+
+<h2 id="folie-48"><a href="./#/48">Folie 48</a> — Softwaretechnik — Geschichtlicher Kurzüberblick 1968–1998</h2>
+<p>Leitgedanke der Epoche: Software soll nicht länger als Kunststück Einzelner entstehen, sondern ingenieurmäßig — mit Methoden, Modellen und geplantem Vorgehen. Jede Marke nennt zum Nachlesen eine weiterführende Quelle.</p>
+<ul>
+<li><strong>1968 — NATO-Konferenz:</strong> 7.–11. Oktober 1968 in Garmisch, veranstaltet vom NATO Science Committee, rund 50 Fachleute aus Industrie und Hochschule. Der Titel „Software Engineering“ war bewusst provokant gewählt (maßgeblich von Friedrich L. Bauer): Software solle so verlässlich gebaut werden wie Brücken. Der Tagungsbericht von Naur und Randell (1969) prägte auch den Begriff „Softwarekrise“; 1969 folgte eine zweite Konferenz in Rom. <a href="http://homepages.cs.ncl.ac.uk/brian.randell/NATO/">Tagungsberichte bei Brian Randell</a></li>
+<li><strong>1968 — Dijkstra und GOTO:</strong> Leserbrief in den Communications of the ACM (März 1968). Die Überschrift „Go To Statement Considered Harmful“ stammt vom Herausgeber Niklaus Wirth, Dijkstras eigener Titel lautete „A Case against the GO TO Statement“. Kernaussage: Sprünge zerreißen den Zusammenhang zwischen Programmtext und Ablauf. Daraus entsteht die strukturierte Programmierung mit Sequenz, Verzweigung und Schleife. <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD215.html">Dijkstras Manuskript EWD 215</a></li>
+<li><strong>1970 — Wasserfallmodell:</strong> Winston W. Royce, „Managing the Development of Large Software Systems“. Royce verwendet das Wort „Wasserfall“ nicht und hält die rein sequenzielle Abfolge sogar für riskant; er empfiehlt Rückkopplungen und einen Vorab-Durchlauf („do it twice“). Der Name kam erst 1976 auf — bekannt wurde ausgerechnet die Form, vor der Royce warnte. <a href="https://de.wikipedia.org/wiki/Wasserfallmodell">Wikipedia: Wasserfallmodell</a></li>
+<li><strong>1971 — Information Hiding:</strong> David L. Parnas, zunächst als Bericht der Carnegie Mellon University, 1972 in den Communications of the ACM als „On the Criteria To Be Used in Decomposing Systems into Modules“. Ein Modul verbirgt eine Entwurfsentscheidung, die sich ändern kann, hinter einer Schnittstelle. Darauf beruhen Kapselung, Schnittstellen und später die Objektorientierung. <a href="https://doi.org/10.1145/361598.361623">Parnas 1972 (ACM)</a></li>
+<li><strong>1978 — Strukturierte Analyse:</strong> Tom DeMarco, „Structured Analysis and System Specification“. Die Anforderungen werden als Modell beschrieben, nicht als Prosa: Datenflussdiagramme, Data Dictionary und Mini-Spezifikationen, schrittweise verfeinert. Die Methode beherrschte die Analyse bis zur Objektorientierung der 1990er Jahre. <a href="https://de.wikipedia.org/wiki/Strukturierte_Analyse">Wikipedia: Strukturierte Analyse</a></li>
+<li><strong>1988 — Spiralmodell:</strong> Barry W. Boehm, „A Spiral Model of Software Development and Enhancement“ (IEEE Computer, Mai 1988). Entwickelt wird in Umläufen; jeder beginnt mit Zielen und Alternativen, bewertet die Risiken und entscheidet erst dann über den nächsten Schritt. Das Risiko steuert das Vorgehen — der Übergang von den sequenziellen zu den iterativen Modellen. <a href="https://de.wikipedia.org/wiki/Spiralmodell">Wikipedia: Spiralmodell</a></li>
+<li><strong>1993 — Komponentenbasierte Entwicklung:</strong> Software wird aus vorgefertigten Bausteinen mit festgelegten Schnittstellen zusammengesetzt. 1993 erscheint Microsofts Component Object Model (COM), 1991 bereits CORBA, 1997 folgen die JavaBeans. Die Idee ist so alt wie die Disziplin: Doug McIlroy forderte „Mass Produced Software Components“ schon auf der NATO-Konferenz 1968. <a href="https://de.wikipedia.org/wiki/Komponentenbasierte_Entwicklung">Wikipedia: Komponentenbasierte Entwicklung</a></li>
+<li><strong>1994 — Design Patterns:</strong> Gamma, Helm, Johnson und Vlissides („Gang of Four“), „Design Patterns: Elements of Reusable Object-Oriented Software“. 23 Entwurfsmuster in drei Gruppen — Erzeugung, Struktur, Verhalten. Wichtiger als die einzelnen Muster ist das gemeinsame Vokabular: Wer „Observer“ sagt, muss den Entwurf nicht mehr erklären. <a href="https://de.wikipedia.org/wiki/Entwurfsmuster_(Buch)">Wikipedia: Entwurfsmuster (Buch)</a></li>
+<li><strong>1997 — UML:</strong> Grady Booch, James Rumbaugh und Ivar Jacobson führen bei Rational ihre drei Methoden zusammen; im November 1997 nimmt die Object Management Group UML 1.1 als Standard an. UML 2.0 folgt 2005, aktuell ist Version 2.5.1 (2017). UML ist eine Notation, kein Vorgehen. <a href="https://www.omg.org/spec/UML/">UML-Spezifikation der OMG</a></li>
+</ul>
+
+<h2 id="folie-50"><a href="./#/50">Folie 50</a> — Softwaretechnik — Geschichtlicher Kurzüberblick 1999–2016</h2>
+<p>Die Marken setzen dort an, wo Balzert (2009) aufhört. Leitgedanke der Epoche: nicht mehr der große Plan, sondern kurze Rückkopplungsschleifen — erst im Team (agil), dann bis in den Betrieb (DevOps, Continuous Delivery). Jede Marke nennt zum Nachlesen eine weiterführende Quelle.</p>
+<ul>
+<li><strong>1999 — Extreme Programming:</strong> Kent Beck, „Extreme Programming Explained“, hervorgegangen aus dem Chrysler-Projekt C3 (ab 1996). Bewährte Praktiken werden „ins Extreme“ getrieben: Tests vor dem Code, Programmieren zu zweit, fortlaufende Integration, Refactoring, kleine Releases. Viele dieser Praktiken sind heute Alltag, auch wo niemand mehr von XP spricht. <a href="http://www.extremeprogramming.org/">extremeprogramming.org</a></li>
+<li><strong>2001 — Agiles Manifest:</strong> 11.–13. Februar in Snowbird (Utah), 17 Unterzeichner; vier Wertepaare, zwölf Prinzipien. Die Wertepaare: Individuen und Interaktionen vor Prozessen und Werkzeugen, funktionierende Software vor umfassender Dokumentation, Zusammenarbeit mit dem Kunden vor Vertragsverhandlung, Reagieren auf Veränderung vor dem Befolgen eines Plans. Scrum selbst ist älter (Schwaber/Sutherland, OOPSLA 1995). <a href="https://agilemanifesto.org/iso/de/manifesto.html">Manifest in deutscher Fassung</a></li>
+<li><strong>2003 — Domain-Driven Design:</strong> Eric Evans, „Domain-Driven Design: Tackling Complexity in the Heart of Software“. Fachsprache und Modell bilden den Kern des Entwurfs: Fachleute und Entwickler sprechen dieselbe Sprache („Ubiquitous Language“), und sie gilt jeweils in einem abgegrenzten Bereich („Bounded Context“). Dieser Zuschnitt wird später zur Vorlage für Microservices. <a href="https://martinfowler.com/bliki/DomainDrivenDesign.html">Martin Fowler: Domain-Driven Design</a></li>
+<li><strong>2005 — Git:</strong> Linus Torvalds schreibt Git im April 2005 für die Entwicklung des Linux-Kerns, nachdem das bis dahin genutzte BitKeeper nicht mehr kostenlos zur Verfügung stand. Verteilt heißt: Jeder Klon enthält die vollständige Historie. GitHub (2008) macht Pull Requests und Code Review zum Standard — siehe Übung 1. <a href="https://git-scm.com/book/de/v2/Erste-Schritte-Kurzer-%C3%9Cberblick-%C3%BCber-die-Historie-von-Git">Pro Git: Kurzer Überblick über die Historie von Git</a></li>
+<li><strong>2006 — Amazon Web Services:</strong> Im März 2006 startet der Speicherdienst S3, im August EC2 mit Rechenleistung zur Miete. Infrastruktur wird per API bestellt und nach Verbrauch bezahlt, statt gekauft und aufgestellt. Das ist die Voraussetzung für DevOps und Continuous Delivery: Erst programmierbare Infrastruktur lässt sich automatisieren. <a href="https://press.aboutamazon.com/2006/3/amazon-web-services-launches">Pressemitteilung zum Start von S3</a></li>
+<li><strong>2009 — DevOps:</strong> John Allspaw und Paul Hammond (Flickr) zeigen im Juni auf der Velocity-Konferenz „10+ Deploys per Day“ — Entwicklung und Betrieb arbeiten zusammen statt gegeneinander. Im Oktober veranstaltet Patrick Debois die ersten DevOpsDays in Gent; aus dem Namen der Tagung wird der Begriff. <a href="https://legacy.devopsdays.org/events/2009-ghent/">DevOpsDays Gent 2009</a></li>
+<li><strong>2010 — Continuous Delivery und Scrum Guide:</strong> Jez Humble und David Farley, „Continuous Delivery“: Jede Änderung durchläuft eine automatisierte Deployment-Pipeline aus Bauen, Testen und Ausliefern; die Software ist jederzeit auslieferbar. Im selben Jahr legen Schwaber und Sutherland den ersten Scrum Guide vor (aktuelle Fassung 2020). <a href="https://continuousdelivery.com/">continuousdelivery.com</a> · <a href="https://scrumguides.org/">Scrum Guide</a></li>
+<li><strong>2013 — Docker, ab 2014 Kubernetes:</strong> Docker (vorgestellt im März 2013) verpackt eine Anwendung samt ihrer Abhängigkeiten in einen Container, der überall gleich läuft — das Ende von „bei mir funktioniert es“. Kubernetes (Google, Juni 2014) verteilt und überwacht viele Container über viele Rechner. <a href="https://docs.docker.com/get-started/docker-overview/">Docker: Überblick</a> · <a href="https://kubernetes.io/de/docs/concepts/overview/">Kubernetes: Überblick</a></li>
+<li><strong>2014 — Microservices:</strong> James Lewis und Martin Fowler beschreiben im März 2014 den Architekturstil: eine Anwendung als Verbund kleiner Dienste, jeder für sich auslieferbar und entlang einer fachlichen Fähigkeit geschnitten. Der Preis ist die Komplexität eines verteilten Systems. <a href="https://martinfowler.com/articles/microservices.html">Lewis/Fowler: Microservices</a></li>
+</ul>
+
+<h2 id="folie-51"><a href="./#/51">Folie 51</a> — Softwaretechnik — Geschichtlicher Kurzüberblick 2017–2026</h2>
+<p>Leitgedanke der Epoche: Die Maschine vervollständigt erst Zeilen (2021), beantwortet dann Fragen (2022) und bearbeitet schließlich ganze Aufgaben selbstständig (ab 2024/25). Jede Marke nennt zum Nachlesen eine weiterführende Quelle.</p>
+<ul>
+<li><strong>2017 — Transformer:</strong> Vaswani et al. (Google), „Attention Is All You Need“, NeurIPS 2017. Die Architektur verarbeitet eine Eingabe nicht mehr Wort für Wort, sondern gewichtet über den Attention-Mechanismus alle Teile zugleich; dadurch lässt sie sich auf sehr großen Textmengen trainieren. Auf ihr beruhen alle heutigen Large Language Models. <a href="https://arxiv.org/abs/1706.03762">Vaswani et al. 2017 (arXiv)</a></li>
+<li><strong>2021 — GitHub Copilot:</strong> Technical Preview im Juni 2021, allgemein verfügbar seit Juni 2022; anfangs auf Grundlage des Modells OpenAI Codex. Das Sprachmodell schlägt im Editor die nächsten Zeilen vor — der Mensch schreibt weiter und nimmt an oder verwirft. <a href="https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/">Ankündigung im GitHub-Blog</a></li>
+<li><strong>2022 — ChatGPT:</strong> erscheint am 30. November 2022. Aus dem Vervollständigen wird ein Dialog: Man beschreibt die Aufgabe in natürlicher Sprache, lässt sich Code erzeugen, erklären und korrigieren. Damit erreicht generative KI ein Publikum weit über die Entwickler hinaus. <a href="https://openai.com/index/chatgpt/">Ankündigung von OpenAI</a></li>
+<li><strong>2023 — SWE-bench:</strong> Jimenez et al., Oktober 2023. Der Benchmark stellt keine Programmierrätsel, sondern echte Issues aus Open-Source-Repositories; gelöst ist eine Aufgabe, wenn die Tests des Projekts durchlaufen. Das beste Modell löste anfangs 1,96 % der Aufgaben. Im September 2026 liegen die Spitzenwerte der Variante „SWE-bench Verified“ bei über 95 %; der Benchmark gilt als gesättigt, schwierigere Nachfolger (SWE-bench Pro) lösen ihn ab. <a href="https://www.swebench.com/">swebench.com</a></li>
+<li><strong>2024 — Autonome Coding Agents, MCP:</strong> Devin (Cognition) im März, SWE-agent (Princeton) im April. Ein Agent plant selbst, liest Dateien, führt Befehle aus und prüft das Ergebnis in einer Schleife. Im November veröffentlicht Anthropic das Model Context Protocol (MCP) als Schnittstelle zwischen Modellen und Werkzeugen. <a href="https://arxiv.org/abs/2405.15793">SWE-agent (arXiv)</a> · <a href="https://modelcontextprotocol.io/">Model Context Protocol</a></li>
+<li><strong>2025 — Agenten im Terminal und Repository, Vibe Coding:</strong> Claude Code (Preview Februar, allgemein verfügbar Mai), OpenAI Codex als Cloud-Agent (Mai), Copilot Coding Agent. „Vibe Coding“ prägt Andrej Karpathy im Februar 2025: programmieren, ohne den Code noch zu lesen — für Wegwerfprojekte gemeint, als Arbeitsweise für Produktivsoftware umstritten. <a href="https://de.wikipedia.org/wiki/Vibe_Coding">Wikipedia: Vibe Coding</a> · <a href="https://code.claude.com/docs/en/overview">Claude Code: Überblick</a></li>
+<li><strong>Dezember 2025 — Agentic AI Foundation:</strong> gegründet unter dem Dach der Linux Foundation. Anthropic stiftet MCP, OpenAI <a href="http://AGENTS.md">AGENTS.md</a>, Block „goose“. Die Schnittstellen der Agenten gehören damit keinem einzelnen Hersteller mehr. <a href="https://aaif.io/">Agentic AI Foundation</a> · <a href="https://agents.md/">AGENTS.md</a></li>
+<li><strong>2026 — Stundenlange Selbstständigkeit, Spec-Driven Development:</strong> METR misst die Länge der Aufgaben, die Modelle mit 50 % Erfolgsquote selbstständig lösen — sie verdoppelt sich seit 2019 etwa alle sieben Monate und liegt Anfang 2026 im Bereich vieler Stunden. Spec-Driven Development (GitHub Spec Kit, Kiro): erst die Spezifikation, dann der Agent — die Gegenbewegung zum Vibe Coding. Dazu „Context Engineering“: dem Agenten gezielt den Kontext bereitstellen, den er für die Aufgabe braucht. <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">METR: Measuring AI Ability to Complete Long Tasks</a> · <a href="https://github.com/github/spec-kit">GitHub Spec Kit</a></li>
+<li><strong>2026 — Agenten rekonstruieren vorhandene Software:</strong> Zwei verschiedene Dinge, die man auseinanderhalten muss. (1) <em>Dekompilierung:</em> Chris Lewis führt das Nintendo-64-Spiel „Snowboard Kids“ mit parallel laufenden Coding Agents in 84 Tagen vollständig in lesbares C zurück (2.145 Funktionen, Bericht vom 26. August 2026); für den Nachfolger brauchte er von Hand geführt 596 Tage. Das Verfahren heißt „Matching Decompilation“: Der zurückgewonnene Code muss mit dem Original-Compiler Byte für Byte dasselbe Maschinenprogramm ergeben — eine Maschine kann also prüfen, ob eine Funktion stimmt, und der Agent arbeitet stundenlang gegen diese Prüfung. Ganz ohne Menschen ging es nicht: Bei rund 4,8 % der Commits griffen Experten ein. (2) <em>Nachbau:</em> Das Projekt ArtCraft (Brandon Thomas, erster Commit am 30. September 2026) veröffentlicht sieben Open-Source-Programme in Rust als Gegenstücke zu Photoshop, Illustrator, Premiere und weiteren Adobe-Programmen; rund 77 % der Commits nennen ein Sprachmodell als Mitautor. Das Projekt bezeichnet sich als Clean-Room-Implementierung; dass dabei dekompiliert wurde, ist eine öffentliche Vermutung, kein Beleg. Stand Oktober 2026 ist es eine frühe Alpha, und die Rechtslage (Urheberrecht an der Oberfläche, Patente) ist offen. Gemeinsamer Nenner: Agenten sind dort am stärksten, wo ein maschinell prüfbares Ziel vorliegt — ein vorhandenes Programm ist seine eigene Spezifikation. <a href="https://blog.chrislewis.au/decompiling-a-nintendo-64-game-in-84-days/">Lewis: Decompiling a Nintendo 64 Game in 84 Days</a> · <a href="https://github.com/storytold/photocraft">ArtCraft: PhotoCraft auf GitHub</a> · <a href="https://t3n.de/news/von-adobe-genervt-dieser-entwickler-hat-mit-ki-eine-open-source-alternative-gebaut-1767514/">t3n zu ArtCraft</a></li>
+<li><strong>Begriff Clean-Room-Implementierung</strong> (auf der Folie als Infotafel hinter dem Wort „nachgebaut“ in der letzten Marke): Nachbau einer Software, ohne ihren Quellcode zu kennen oder zu übernehmen. Ein Team beschreibt allein, was das Original tut — aus Dokumentation, Dateiformaten und beobachtetem Verhalten; ein zweites, davon getrenntes Team implementiert nur nach dieser Spezifikation. So entsteht gleiches Verhalten ohne kopierten Code: Das Urheberrecht schützt den Programmtext, nicht die Idee dahinter; Patente bleiben davon unberührt. Bekanntes Beispiel ist der Nachbau des IBM-PC-BIOS (Compaq 1982, Phoenix 1984). Dekompilieren ist das Gegenteil davon: Wer den Code des Originals gelesen hat, arbeitet nicht mehr im „Clean Room“. <a href="https://en.wikipedia.org/wiki/Clean-room_design">Wikipedia (englisch): Clean-room design</a></li>
+</ul>
+<p>Hinweis: Produktnamen stehen als Beispiele ihrer Gattung; der Markt ändert sich im Monatsrhythmus.</p>
+
+<h2 id="folie-52"><a href="./#/52">Folie 52</a> — Status Quo der Disziplin Softwaretechnik</h2>
+<p>Obere Reihe: der Stand der Disziplin nach Balzert (2009, S. 18) — das Fundament, das weiter gilt.<br>
+Untere Reihe: was sich gerade verschiebt.</p>
+<ul>
+<li>Tempo: GitHub Copilot als Technical Preview im Juni 2021 (Vervollständigung einzelner Zeilen), ChatGPT Ende 2022, erste autonome Agenten 2024, 2025 Agenten im Terminal und Repository als Alltagswerkzeug. Zum Vergleich: Vom Wasserfallmodell (1970) zum Agilen Manifest (2001) vergingen drei Jahrzehnte.</li>
+<li>Coding Agents: Der Agent plant, ändert mehrere Dateien, führt Tests aus und korrigiert sich selbst. Stack Overflow 2025: 84 % der Entwickler nutzen KI-Werkzeuge oder planen es, 31 % setzten 2025 bereits Agenten ein — zugleich misstrauen 46 % der Genauigkeit der Ergebnisse.</li>
+<li>Prüfbares Ziel: Die auffälligsten Erfolge des Jahres 2026 haben eines gemeinsam — der Agent kann sein Ergebnis selbst kontrollieren. Beim Dekompilieren alter Spiele muss der Code Byte für Byte das Original ergeben („Snowboard Kids“ in 84 statt 596 Tagen); beim Nachbau der Adobe-Programme (ArtCraft) dient das Verhalten des Originals als Maßstab. Wo eine solche Prüfung fehlt, muss sie jemand liefern: als Spezifikation und als Test. Einzelheiten und Quellen in der Notiz zum Zeitstrahl 2017–2026.</li>
+<li>Grundlagen: DORA 2025 — KI wirkt als Verstärker vorhandener Stärken und Schwächen. Wer nicht beurteilen kann, was der Agent liefert, verstärkt die Schwächen. Das ist die Begründung für diese Vorlesung.</li>
+</ul>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

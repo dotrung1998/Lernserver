@@ -1,0 +1,1 @@
+function e(e){return e.startsWith(`/`)?`/thm_wk-1208_softwaretechnik/v03-systemspezifikation/`+e.slice(1):e}function t(t){return!t||t.startsWith(`//`)?t:e(t)}export{t};

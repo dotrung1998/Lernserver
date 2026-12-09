@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WK_1208 Softwaretechnik — Veranstaltungsunterlagen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen">
+    <img class="lockup hell" src="thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Veranstaltungsunterlagen</div>
+    <h1>Softwaretechnik</h1>
+    <div class="balken"></div>
+    <p class="einordnung"><span class="modul">WK_1208</span> · Studiengang Wirtschaftsinformatik B.Sc.</p>
+    <p class="dozent">Prof. Dr. Carsten Lucke</p>
+  </div>
+</header>
+
+<main>
+  <div class="innen">
+    
+
+    <!-- Je Woche eine Zeile: Vorlesung und Übung nebeneinander, dazu das
+         Übungsblatt, wo eine Übung neben den Folien eines hat. Eine
+         Vorlesung über mehrere Termine reicht über ihre Zeilen hinweg; dort
+         steht statt ihrer Zelle der Verweis »wird fortgesetzt« (nur schmal sichtbar).
+         Die Zellen bleiben ohne Leerraum, damit leere als :empty gelten. -->
+    <div class="zeitleiste" style="--zl-spalten: 2">
+      <div class="zl-kopf" aria-hidden="true"><span>Woche</span><span>Vorlesung</span><span>Übung</span></div>
+      <ol class="wochen">
+        
+        <li class="woche" role="listitem" style="--zeile: 1">
+          <span class="marke">1</span>
+          <div class="zelle vorlesung" style="--spanne: 1"><a class="karte" href="v01-einfuehrung/"><span class="nummer">V01</span><span class="karte-text"><span class="art">Vorlesung</span><span class="titel">Einführung in die Softwaretechnik</span></span></a><a class="nebenweg" href="v01-einfuehrung/notizen.html">Foliennotizen zu V01</a><a class="nebenweg" href="v01-einfuehrung/v01-einfuehrung.pdf">Folien zu V01 als PDF</a></div>
+          <div class="zelle uebungszelle"><a class="karte uebung" href="ue01-git-github/"><span class="nummer">Ü01</span><span class="karte-text"><span class="art">Übung</span><span class="titel">Erste Schritte mit Git und GitHub</span><span class="beschreibung">Commit, Branch, Push, Pull und Pull Request — so viel, wie man benötigt, um zu einem Repository beizutragen.</span></span></a></div>
+          
+        </li>
+        
+        <li class="woche" role="listitem" style="--zeile: 2">
+          <span class="marke">2</span>
+          <div class="zelle vorlesung" style="--spanne: 1"><a class="karte" href="v02-projektmodell/"><span class="nummer">V02</span><span class="karte-text"><span class="art">Vorlesung</span><span class="titel">Ein Projektmodell für Softwareprojekte</span></span></a><a class="nebenweg" href="v02-projektmodell/notizen.html">Foliennotizen zu V02</a><a class="nebenweg" href="v02-projektmodell/v02-projektmodell.pdf">Folien zu V02 als PDF</a></div>
+          <div class="zelle uebungszelle"><a class="karte uebung" href="ue02-projektmodell/"><span class="nummer">Ü02</span><span class="karte-text"><span class="art">Übung</span><span class="titel">Das Projektmodell am konkreten Fall</span><span class="beschreibung">Markdown schreiben, Tätigkeiten den Phasen des Projektmodells zuordnen und eine Spezifikation erstmals selbst gliedern — am Beispiel eines Terminplaners für die THM.</span></span></a></div>
+          
+        </li>
+        
+        <li class="woche" role="listitem" style="--zeile: 3">
+          <span class="marke">3</span>
+          <div class="zelle vorlesung" style="--spanne: 2"><a class="karte" href="v03-systemspezifikation/"><span class="nummer">V03</span><span class="karte-text"><span class="art">Vorlesung</span><span class="titel">Systemspezifikation und Bausteine der Spezifikation</span><span class="dauer">Termine 3 und 4</span></span></a><a class="nebenweg" href="v03-systemspezifikation/notizen.html">Foliennotizen zu V03</a><a class="nebenweg" href="v03-systemspezifikation/v03-systemspezifikation.pdf">Folien zu V03 als PDF</a></div>
+          <div class="zelle uebungszelle"><a class="karte uebung" href="ue03-anforderungen/"><span class="nummer">Ü03</span><span class="karte-text"><span class="art">Übung</span><span class="titel">Anforderungen an den Terminplaner</span><span class="beschreibung">Stakeholder und Systemkontext bestimmen, Anforderungen von Lösungen unterscheiden und eigene Anforderungen formulieren — am Terminplaner aus Übung 2.</span></span></a></div>
+          
+        </li>
+        
+        <li class="woche" role="listitem" style="--zeile: 4">
+          <span class="marke">4</span>
+          <div class="zelle weiter"><a class="nebenweg" href="v03-systemspezifikation/">V03 wird fortgesetzt</a></div>
+          <div class="zelle uebungszelle"></div>
+          
+        </li>
+        
+        <li class="woche" role="listitem" style="--zeile: 5">
+          <span class="marke">5</span>
+          <div class="zelle vorlesung" style="--spanne: 1"><a class="karte" href="v90-ki-agenten/"><span class="nummer">V90</span><span class="karte-text"><span class="art">Vorlesung</span><span class="titel">KI-Agenten und Coding Agents</span><span class="beschreibung">Exkurs vom Sprachmodell über den Chatbot zum KI-Agenten und zum Coding Agent, mit Live-Demos</span></span></a><a class="nebenweg" href="v90-ki-agenten/notizen.html">Foliennotizen zu V90</a><a class="nebenweg" href="v90-ki-agenten/v90-ki-agenten.pdf">Folien zu V90 als PDF</a></div>
+          <div class="zelle uebungszelle"><a class="karte uebung" href="ue04-coding-agent/"><span class="nummer">Ü04</span><span class="karte-text"><span class="art">Übung</span><span class="titel">Einen Coding Agent einrichten</span><span class="beschreibung">Einen Coding Agent installieren, mit einem Sprachmodell verbinden und im eigenen Repository zum ersten Mal einsetzen — als Vorbereitung auf die Arbeit mit dem Agenten in Übung 5.</span></span></a><a class="karte uebung" href="ue05-skills-werkzeuge/"><span class="nummer">Ü05</span><span class="karte-text"><span class="art">Übung</span><span class="titel">Skills und Werkzeuge für Agenten</span><span class="beschreibung">Einen Skill für das Corporate Design der THM entwickeln und damit das Steckbrief-Verzeichnis aus der Vorlesung nachbauen, in opencode einen eigenen Agenten schreiben und ihm ein Werkzeug geben.</span></span></a></div>
+          
+        </li>
+        
+        <li class="woche" role="listitem" style="--zeile: 6">
+          <span class="marke">6</span>
+          <div class="zelle vorlesung" style="--spanne: 2"><a class="karte" href="v04-modellierung-uml/"><span class="nummer">V04</span><span class="karte-text"><span class="art">Vorlesung</span><span class="titel">Modellierung mittels Unified Modeling Language (UML)</span><span class="dauer">Termine 6 und 7</span></span></a><a class="nebenweg" href="v04-modellierung-uml/notizen.html">Foliennotizen zu V04</a><a class="nebenweg" href="v04-modellierung-uml/v04-modellierung-uml.pdf">Folien zu V04 als PDF</a></div>
+          <div class="zelle uebungszelle"><a class="karte uebung" href="ue06-modellierung/"><span class="nummer">Ü06</span><span class="karte-text"><span class="art">Übung</span><span class="titel">Modellieren von Hand und mit dem Agenten</span><span class="beschreibung">Use-Case-, Aktivitäts-, Klassen- und Zustandsdiagramm des Terminplaners erst mit Bleistift auf Papier zeichnen, dann mit opencode in PlantUML und Mermaid — der Agent zeichnet ab, ändert, folgt Regeln und prüft.</span></span></a></div>
+          
+        </li>
+        
+        <li class="woche" role="listitem" style="--zeile: 7">
+          <span class="marke">7</span>
+          <div class="zelle weiter"><a class="nebenweg" href="v04-modellierung-uml/">V04 wird fortgesetzt</a></div>
+          <div class="zelle uebungszelle"></div>
+          
+        </li>
+        
+        <li class="woche" role="listitem" style="--zeile: 8">
+          <span class="marke">8</span>
+          <div class="zelle vorlesung" style="--spanne: 1"><a class="karte" href="v05-softwarearchitektur/"><span class="nummer">V05</span><span class="karte-text"><span class="art">Vorlesung</span><span class="titel">Systemkonstruktion (Softwarearchitektur)</span></span></a><a class="nebenweg" href="v05-softwarearchitektur/notizen.html">Foliennotizen zu V05</a><a class="nebenweg" href="v05-softwarearchitektur/v05-softwarearchitektur.pdf">Folien zu V05 als PDF</a></div>
+          <div class="zelle uebungszelle"></div>
+          
+        </li>
+        
+      </ol>
+    </div>
+  </div>
+</main>
+
+<footer class="fuss">
+  <div class="innen">WK_1208 Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+</body>
+</html>

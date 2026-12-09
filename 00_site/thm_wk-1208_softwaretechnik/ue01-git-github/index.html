@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übung 1 — Erste Schritte mit Git und GitHub — Softwaretechnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../git-szene.css">
+<link rel="stylesheet" href="../karten-zuordnung.css">
+<!-- Ohne JavaScript startet <git-szene> nie: Die Anleitung in den Abbildungen bleibt dann als Text lesbar -->
+<noscript><style>git-szene:not(:defined) > * { display: revert; }</style></noscript>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen schmal">
+    <img class="lockup hell" src="../thm-lockup-white.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <img class="lockup druck" src="../thm-lockup.png" alt="Technische Hochschule Mittelhessen · Campus Friedberg · Fachbereich MND">
+    <div class="rubrik">Übung</div>
+    <h1>Übung 1 — Erste Schritte mit Git und GitHub</h1>
+    <div class="balken"></div>
+    <p class="wege"><a href="../">Zur Übersicht</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="innen schmal blatt">
+<p>Softwaretechnik · THM, Campus Friedberg, Fachbereich MND · Prof. Dr. Carsten Lucke</p>
+<!-- Der Name des Übungsrepositorys steht hier, in Aufgabe 1 und in Aufgabe 2.
+     Ändert er sich, an allen Stellen anpassen. -->
+<p><strong>Übungsrepository:</strong> <code>https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen</code> <a class="extern" href="https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen" target="_blank" rel="noopener" title="In neuem Fenster öffnen">↗</a></p>
+<p class="nur-github"><em>Diese Datei ist die Quelle des Übungsblatts. Die
+animierten Abbildungen erscheinen nur in der veröffentlichten Fassung auf der
+Seite der Veranstaltung.</em></p>
+<h2 id="worum-es-geht">Worum es geht</h2>
+<p>Am Ende dieser Übung haben Sie eine eigene Änderung in ein fremdes
+Repository eingebracht. Hierfür gehen Sie den üblichen Weg einmal
+vollständig, d.h. Repository lesen, kopieren, lokal ändern, Änderung
+festhalten, übertragen und als Pull Request einreichen.</p>
+<p>Das Übungsrepository begleitet Sie durch das gesamte Semester; auch die
+Ergebnisse späterer Übungen reichen Sie dort ein, jeweils in einem eigenen
+Verzeichnis.</p>
+<aside class="wichtig"><p class="wichtig-kopf">Wichtig</p>
+<p><strong>Bonuspunkte.</strong> Für diese Übung gibt es <strong>2 Bonuspunkte</strong> (2 Prozentpunkte
+auf das Klausurergebnis). Diese zählen, wenn Ihr Pull Request mit dem
+Steckbrief aus <a href="#aufgabe-4--einen-pull-request-stellen">Aufgabe 4</a> <strong>bis
+zur Frist im Moodle-Kurs</strong> gestellt ist. Damit ich ihn Ihnen zuordnen
+kann, tragen Sie Ihren GitHub-Benutzernamen einmalig im Moodle-Kurs
+ein. Wie Bonuspunkte angerechnet werden, steht dort im
+Kursüberblick.</p>
+</aside>
+<p>Die Übung greift der Vorlesung 7 (Versionskontrolle mit Git) nicht vor. Sie
+lernen heute die Handgriffe; was dabei in Git im Einzelnen geschieht — etwa
+Index, Zeiger, Zurücksetzen, Konflikte und SSH —, behandelt erst die
+Vorlesung.</p>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Inhalt</th>
+<th>Wo</th>
+<th>Zeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#aufgabe-0--einrichten">Aufgabe 0</a></td>
+<td>Einrichten: Konto, Git, Visual Studio Code</td>
+<td>Rechner</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-1--ein-repository-lesen">Aufgabe 1</a></td>
+<td>Ein Repository lesen, Fork anlegen</td>
+<td>Browser</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-2--klonen-branch-anlegen-erster-commit">Aufgabe 2</a></td>
+<td>Klonen, Branch anlegen, erster Commit</td>
+<td>Rechner</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-3--push-und-pull">Aufgabe 3</a></td>
+<td>Push und Pull</td>
+<td>Rechner und Browser</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-4--einen-pull-request-stellen">Aufgabe 4</a></td>
+<td>Pull Request stellen</td>
+<td>Rechner und Browser</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><a href="#aufgabe-5--zugabe-einen-pull-request-pr%C3%BCfen">Aufgabe 5</a></td>
+<td>Zugabe: einen Pull Request prüfen</td>
+<td>Browser</td>
+<td>nach Bedarf</td>
+</tr>
+<tr>
+<td><a href="#vor-der-n%C3%A4chsten-%C3%BCbung--auf-den-neuen-stand-kommen">Vor der nächsten Übung</a></td>
+<td>Fork und Rechner auf den neuen Stand bringen</td>
+<td>Rechner und Browser</td>
+<td>5 min, vor Übung 2</td>
+</tr>
+<tr>
+<td><a href="#zu-hause-vertiefen--learn-git-branching">Zu Hause vertiefen</a></td>
+<td>Commits, Branches, Push und Pull im Graphen nachspielen</td>
+<td>Browser</td>
+<td>zu Hause</td>
+</tr>
+</tbody>
+</table>
+<p>Jeder Schritt ist sowohl im Terminal als auch in Visual Studio Code beschrieben.
+Beide Wege führen zum selben Ergebnis; wählen Sie je Schritt den, der Ihnen
+liegt. Die Bezeichnungen in VS Code stehen auf Englisch, wie das Programm sie
+ohne Sprachpaket anzeigt.</p>
+<p>Jede Aufgabe schließt mit Kontrollfragen. Diese dienen der Selbstkontrolle:
+Wer sie beantworten kann, ohne nachzusehen, hat verstanden, worauf es in der
+Aufgabe ankam. Andernfalls hilft i.d.R. die Abbildung der Aufgabe weiter;
+die Musterantworten unter den Fragen schlagen Sie erst danach auf.</p>
+<p>Die Abbildungen dieses Blatts laufen Schritt für Schritt ab: <strong>Weiter</strong> zeigt
+den nächsten Schritt, <strong>Abspielen</strong> lässt alle nacheinander laufen, und die
+Schaltfläche ganz links springt zurück an den Anfang. In den Aufgaben führt
+die Abbildung zugleich durch die Arbeit, d.h. unter dem Bild steht, was im
+jeweiligen Schritt zu tun ist und was dabei geschieht. Führen Sie den Schritt
+aus und klicken Sie erst dann weiter. Die Abbildungen zeigen stets dasselbe
+Bild — die beteiligten Repositories als Streifen untereinander, darin die
+Commits als Kästchen. Gleiche Commits stehen in allen Streifen an derselben
+Stelle; was ein Repository bereits hat und was ihm noch fehlt, lesen Sie
+daher senkrecht ab.</p>
+<h2 id="grundlagen-in-kürze">Grundlagen in Kürze</h2>
+<h3 id="wozu-versionsverwaltung">Wozu Versionsverwaltung?</h3>
+<p>Eine Versionsverwaltung hält fest, wie ein Projekt zu jedem Zeitpunkt
+aussah, wer es geändert hat und warum. Daraus ergeben sich vier Dinge, die
+ohne sie mühsam oder unmöglich sind: eine lückenlose Historie, das
+Zurückgehen auf einen früheren Stand, die Zusammenarbeit mehrerer Personen an
+denselben Dateien und die Nachvollziehbarkeit jeder einzelnen Änderung.</p>
+<h3 id="git-und-github">Git und GitHub</h3>
+<p>Git ist das Werkzeug, d.h. ein Programm zur Versionsverwaltung, welches
+lokal auf Ihrem Rechner läuft und auch ohne Netzverbindung arbeitet. GitHub
+ist eine Plattform, die Git-Repositories im Netz bereithält und um das
+ergänzt, was man für die Zusammenarbeit benötigt — vor allem den Pull
+Request. GitHub ist dabei ein Anbieter unter mehreren; GitLab und andere
+arbeiten nach demselben Muster.</p>
+<h3 id="vier-begriffe">Vier Begriffe</h3>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repository</strong></td>
+<td>Das Projektverzeichnis samt seiner gesamten Historie.</td>
+</tr>
+<tr>
+<td><strong>Commit</strong></td>
+<td>Ein festgehaltener Stand des Projekts mit Nachricht, Urheber und Zeitpunkt. Jeder Commit kennt seinen Vorgänger; so entsteht eine Kette.</td>
+</tr>
+<tr>
+<td><strong>Branch</strong></td>
+<td>Eine Abzweigung, auf der Sie arbeiten, ohne den Hauptstand zu berühren. Der Hauptstand heißt <code>main</code>.</td>
+</tr>
+<tr>
+<td><strong>Remote</strong></td>
+<td>Die Gegenstelle eines lokalen Repositorys im Netz. Die Gegenstelle, von der Sie geklont haben, heißt <code>origin</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="der-weg-eines-beitrags">Der Weg eines Beitrags</h3>
+<p>In ein fremdes Repository dürfen Sie nicht schreiben. Beiträge laufen daher
+über eine eigene Kopie, den Fork:</p>
+<git-szene orte="original fork lokal" titel="Der Weg eines Beitrags: vom Fork bis zum Pull Request">
+<script type="text/plain">
+original init main 1d1adde abf1145
+= Das Originalrepository liegt auf GitHub. Sie dürfen es lesen, jedoch nicht hineinschreiben. Die Kästchen sind Commits, `main` markiert den Hauptstand.
+> Browser: Fork
+fork von original
+> $ git clone …
+lokal clone fork
+> $ git commit …
+lokal switch -c steckbrief-mmustermann
+lokal commit 3f9a2c1
+> $ git push
+lokal push
+> Browser: Pull Request
+pr open steckbrief-mmustermann
+> Browser: Merge (durch die Betreuung)
+pr merge d2f7a90
+</script>
+<h3 id="1-fork">1. Fork</h3>
+<p>Der Fork ist Ihre eigene Kopie auf GitHub, samt der gesamten Historie. In
+diese Kopie dürfen Sie schreiben.</p>
+<h3 id="2-clone">2. Clone</h3>
+<p>Der Clone holt den Fork auf Ihren Rechner; dort entsteht das lokale
+Repository. <code>HEAD</code> zeigt, auf welchem Branch Sie stehen. Mit einem Pull holen
+Sie später, was im Fork neu hinzugekommen ist.</p>
+<h3 id="3-commit">3. Commit</h3>
+<p>Commits entstehen lokal, hier auf einem eigenen Branch. Weder der Fork
+noch das Originalrepository wissen davon.</p>
+<h3 id="4-push">4. Push</h3>
+<p>Erst der Push überträgt Branch und Commit in Ihren Fork.</p>
+<h3 id="5-pull-request">5. Pull Request</h3>
+<p>Mit dem Pull Request bitten Sie darum, die Commits Ihres Branches in das
+Originalrepository zu übernehmen. Noch liegen sie jedoch nur im Fork.</p>
+<h3 id="6-merge">6. Merge</h3>
+<p>Wird der Pull Request angenommen, führt ein Merge Ihren Branch im
+Originalrepository mit <code>main</code> zusammen; dabei entsteht ein weiterer Commit.
+Darüber entscheidet die Betreuung.</p>
+</git-szene>
+<h2 id="aufgabe-0--einrichten">Aufgabe 0 — Einrichten</h2>
+<p class="angabe">Auf Ihrem Rechner, 15 Minuten</p>
+<p>Für die Übung benötigen Sie ein Konto bei GitHub, Git und einen Editor. Wer
+bereits alles eingerichtet hat, prüft mit Schritt 4, ob Git richtig
+konfiguriert ist.</p>
+<h3 id="1-konto-bei-github-anlegen">1. Konto bei GitHub anlegen</h3>
+<aside class="info"><p class="info-kopf">Hinweis</p>
+<p>Haben Sie bereits ein Konto bei GitHub, nehmen Sie dieses — gleich, wie
+lange es besteht, und auch dann, wenn es nicht mit der THM-E-Mail-Adresse
+angelegt ist. Ein zweites Konto für die Veranstaltung ist nicht nötig. Es
+kommt allein darauf an, dass ich Ihren GitHub-Benutzernamen kenne; diesen
+tragen Sie im Moodle-Kurs ein. Überspringen Sie
+in diesem Fall den Schritt und fahren Sie mit
+<a href="#2-git-installieren">Schritt 2</a> fort.</p>
+</aside>
+<p>Ohne bestehendes Konto gehen Sie wie folgt vor:</p>
+<ol>
+<li>Öffnen Sie <a href="https://github.com">https://github.com</a> und klicken Sie auf <strong>Sign up</strong>.</li>
+<li>Geben Sie E-Mail-Adresse, Passwort und Benutzernamen an. Nehmen Sie am
+besten Ihre THM-E-Mail-Adresse; diese dient als Nachweis, falls Sie
+später GitHub Education beantragen. Der Benutzername ist öffentlich
+sichtbar und Teil der Adresse Ihrer Repositories.</li>
+<li>Bestätigen Sie die E-Mail-Adresse über den Code, den GitHub Ihnen schickt.</li>
+</ol>
+<blockquote>
+<p><strong>GitHub Education — freiwillig, kostenlos für Studierende.</strong> Wer
+eingeschrieben ist, erhält GitHub Pro ohne Kosten, dazu GitHub Copilot im
+Studierendentarif und die Partnerangebote des Student Developer Pack. Ob
+Sie sich anmelden, entscheiden Sie selbst; für die Übungen und die
+Bonuspunkte ist es nicht nötig, da das kostenlose Konto genügt.</p>
+<ul>
+<li><strong>Antrag:</strong> nach der Registrierung über <a href="https://github.com/education">https://github.com/education</a>
+oder in den Einstellungen Ihres Kontos unter <strong>Education benefits</strong> →
+<strong>Start an application</strong>.</li>
+<li><strong>Nachweis:</strong> die bestätigte THM-E-Mail-Adresse im Konto. GitHub kann
+zusätzlich einen datierten Beleg verlangen, z.B. den Studierendenausweis
+oder die Immatrikulationsbescheinigung.</li>
+<li><strong>Beim Antrag:</strong> die Standortabfrage des Browsers zulassen und kein VPN
+verwenden.</li>
+<li><strong>Dauer:</strong> Die Prüfung dauert i.d.R. einige Tage; die Freischaltung
+erfolgt innerhalb von 72 Stunden nach der Bewilligung.</li>
+</ul>
+<p>Möchten Sie GitHub Education mit einem bestehenden Konto beantragen, das
+auf eine private Adresse läuft, ergänzen Sie dort die THM-Adresse unter
+<strong>Settings → Emails</strong>. Die Angebote können sich ändern; maßgeblich ist,
+was GitHub beim Antrag nennt (Stand: Oktober 2026).</p>
+</blockquote>
+<h3 id="2-git-installieren">2. Git installieren</h3>
+<ul>
+<li><strong>Windows:</strong> Laden Sie das Installationsprogramm von
+<a href="https://gitforwindows.org">https://gitforwindows.org</a> und führen Sie es aus. Die vorgeschlagenen
+Einstellungen können Sie auf allen Seiten übernehmen. Mitinstalliert wird
+der Git Credential Manager, der die Anmeldung bei GitHub über den Browser
+erledigt.</li>
+<li><strong>macOS:</strong> Öffnen Sie das Programm „Terminal“ und geben Sie
+<code>xcode-select --install</code> ein. Bestätigen Sie den Dialog; die Installation
+dauert einige Minuten.</li>
+<li><strong>Linux:</strong> Installieren Sie Git über die Paketverwaltung, z.B. unter Ubuntu
+und Debian mit <code>sudo apt install git</code>.</li>
+</ul>
+<h3 id="3-visual-studio-code-installieren">3. Visual Studio Code installieren</h3>
+<p>Laden Sie Visual Studio Code von <a href="https://code.visualstudio.com">https://code.visualstudio.com</a> und
+installieren Sie es. VS Code ist Editor, Git-Oberfläche und Terminal in
+einem. Das Terminal öffnen Sie über <strong>Terminal → New Terminal</strong>. War VS Code
+bereits geöffnet, als Sie Git installiert haben, starten Sie es einmal neu.</p>
+<h3 id="4-git-prüfen-und-einrichten">4. Git prüfen und einrichten</h3>
+<p>Geben Sie im Terminal von VS Code Folgendes ein, jeweils mit Ihrem Namen und
+Ihrer Adresse:</p>
+<pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git --version</span>
+<span class="ausgabe">git version 2.51.0</span>
+<span class="eingabe"><span class="prompt">$ </span>git config --global user.name &quot;Max Mustermann&quot;</span>
+<span class="eingabe"><span class="prompt">$ </span>git config --global user.email &quot;max@example.org&quot;</span>
+<span class="eingabe"><span class="prompt">$ </span>git config --global --list</span>
+<span class="ausgabe">user.name=Max Mustermann</span>
+<span class="ausgabe">user.email=max@example.org</span></code></pre>
+<p>Die Versionsnummer darf abweichen. Die letzte Ausgabe muss Ihren Namen und
+Ihre Adresse zeigen; weitere Zeilen sind unbedenklich.</p>
+<p>Name und E-Mail-Adresse stehen in jedem Commit, den Sie anlegen, und sind in
+öffentlichen Repositories für alle lesbar. Möchten Sie Ihre Adresse nicht
+veröffentlichen, stellt GitHub unter <strong>Settings → Emails</strong> eine Ersatzadresse
+der Form <code>…@users.noreply.github.com</code> bereit; tragen Sie dann diese als
+<code>user.email</code> ein. Setzen Sie dort zudem den Haken bei <strong>Keep my email
+addresses private</strong>, denn Commits, welche Sie im Browser anlegen (Aufgabe 3),
+tragen sonst die Adresse Ihres GitHub-Kontos.</p>
+<blockquote>
+<p>Neuere Git-Versionen kennen zusätzlich die Schreibweise
+<code>git config set --global …</code>. Vorlesung 7 verwendet sie; die oben gezeigte
+Form funktioniert in allen Versionen.</p>
+</blockquote>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfrage</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-1" id="rk-1-1" value="Frage" checked><label for="rk-1-1">Frage</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-1" id="rk-1-2" value="Musterantwort"><label for="rk-1-2">Musterantwort</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Wozu braucht Git Ihren Namen und Ihre E-Mail-Adresse — und wo sind beide
+später zu sehen?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Wozu braucht Git Ihren Namen und Ihre E-Mail-Adresse — und wo sind beide
+später zu sehen?</div>Git trägt beide als Autor in jeden Commit ein, den Sie anlegen. Damit
+bleibt nachvollziehbar, wer welche Änderung vorgenommen hat. Zu sehen sind
+sie in der Historie, d.h. lokal mit <code>git log</code> und auf GitHub an jedem
+Commit — in einem öffentlichen Repository für alle. Daher kann sich die
+Ersatzadresse <code>…@users.noreply.github.com</code> empfehlen.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-1--ein-repository-lesen">Aufgabe 1 — Ein Repository lesen</h2>
+<p class="angabe">Im Browser, 10 Minuten</p>
+<ol>
+<li>Öffnen Sie das Übungsrepository:
+<code>https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen</code> <a class="extern" href="https://github.com/carstenlucke/thm_wk-1208_softwaretechnik-uebungen" target="_blank" rel="noopener" title="In neuem Fenster öffnen">↗</a></li>
+<li>Lesen Sie die <code>README.md</code>; GitHub zeigt sie unterhalb der Dateiliste an.
+Öffnen Sie danach den Ordner <code>ue01</code> und lesen Sie dessen <code>README.md</code>.</li>
+<li>Klicken Sie oberhalb der Dateiliste auf <strong>Commits</strong>. Sie sehen die
+Historie, den neuesten Commit zuoberst.</li>
+<li>Öffnen Sie den Commit „Spielregeln präzisieren, Abgleich vor jeder Übung
+beschreiben“. Hinzugefügte Zeilen sind grün hinterlegt und beginnen mit
+<code>+</code>, entfernte sind rot und beginnen mit <code>-</code>.</li>
+<li>Kehren Sie zur Startseite des Repositorys zurück und klicken Sie oben
+rechts auf <strong>Fork</strong>, danach auf <strong>Create fork</strong>.</li>
+</ol>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-2" id="rk-2-1" value="Fragen" checked><label for="rk-2-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-2" id="rk-2-2" value="Musterantworten"><label for="rk-2-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Was hält ein Commit fest?</li>
+<li>Woran erkennen Sie, welche Zeilen ein Commit hinzugefügt und welche er
+entfernt hat?</li>
+<li>Was unterscheidet Ihren Fork vom Originalrepository — und warum brauchen
+Sie ihn?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Was hält ein Commit fest?</div>Einen vollständigen Stand der Dateien, dazu Autor, Zeitpunkt, eine
+Nachricht und den Verweis auf seinen Vorgänger. Die Änderung, welche
+GitHub zum Commit zeigt, ergibt sich aus dem Vergleich mit diesem
+Vorgänger. Über diese Verweise bilden die Commits die Historie.</li><li><div class="frage-wdh">Woran erkennen Sie, welche Zeilen ein Commit hinzugefügt und welche er
+entfernt hat?</div>An der Darstellung der Änderung: Hinzugefügte Zeilen sind grün hinterlegt
+und beginnen mit <code>+</code>, entfernte sind rot und beginnen mit <code>-</code>. Eine
+geänderte Zeile erscheint als entfernte alte und hinzugefügte neue Zeile.</li><li><div class="frage-wdh">Was unterscheidet Ihren Fork vom Originalrepository — und warum brauchen
+Sie ihn?</div>Der Fork ist eine Kopie des Originalrepositorys samt aller Commits; sie
+gehört Ihrem Konto. Im Originalrepository dürfen Sie nur lesen, in den Fork
+dürfen Sie schreiben. Daher übertragen Sie Ihre Arbeit in den Fork und
+schlagen sie von dort per Pull Request für das Original vor.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-2--klonen-branch-anlegen-erster-commit">Aufgabe 2 — Klonen, Branch anlegen, erster Commit</h2>
+<p class="angabe">Auf Ihrem Rechner, 15 Minuten</p>
+<p>Ihr Steckbrief wird unter Ihrem GitHub-Benutzernamen abgelegt, und zwar in
+Kleinbuchstaben: Aus <code>MMustermann</code> wird <code>mmustermann</code>. Der Benutzername ist
+eindeutig und steht ohnehin an jedem Pull Request; er wird in dieser und
+allen weiteren Übungen Teil von Datei- und Branchnamen. Ihren Benutzernamen
+sehen Sie auf GitHub, wenn Sie oben rechts auf Ihr Profilbild klicken. Da
+das Übungsrepository öffentlich ist, schreiben Sie nichts in den Steckbrief,
+was nicht alle lesen dürfen. In den weiteren Schritten steht <code>mmustermann</code>
+für den Benutzernamen von <strong>Max Mustermann</strong>; setzen Sie überall Ihren
+eigenen ein.</p>
+<git-szene orte="fork lokal dateien" titel="Aufgabe 2: vom Fork zum ersten Commit">
+<script type="text/plain">
+fork init main 1d1adde abf1145
+= Ihr Fork liegt auf GitHub. Auf Ihrem Rechner gibt es noch kein Repository.
+> $ git clone …
+lokal clone fork
+> $ git switch -c steckbrief-mmustermann
+lokal switch -c steckbrief-mmustermann
+> Editor: mmustermann.md speichern
+lokal edit mmustermann.md neu
+> $ git add ue01/steckbriefe/mmustermann.md
+lokal add mmustermann.md
+> $ git commit -m "Steckbrief für mmustermann anlegen"
+lokal commit 3f9a2c1
+> $ git log --oneline
+</script>
+<p>Die Abbildung führt Sie durch die Aufgabe: Mit <strong>Weiter</strong> erscheint der
+nächste Schritt. Führen Sie ihn aus, bevor Sie weiterklicken.</p>
+<h3 id="1-fork-klonen">1. Fork klonen</h3>
+<p>Der Clone holt den Fork auf Ihren Rechner; das lokale Repository enthält
+dieselben Commits wie der Fork. Sie stehen auf <code>main</code>, das zeigt die Marke
+<code>HEAD</code>.</p>
+<p>Die Adresse Ihres Forks finden Sie auf dessen Startseite unter
+<strong>Code → HTTPS</strong>.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-8" id="rk-8-1" value="Terminal" checked><label for="rk-8-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-8" id="rk-8-2" value="Visual Studio Code"><label for="rk-8-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git clone https://github.com/&lt;ihr-konto&gt;/thm_wk-1208_softwaretechnik-uebungen.git</span>
+<span class="eingabe"><span class="prompt">$ </span>cd thm_wk-1208_softwaretechnik-uebungen</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>Befehlspalette öffnen (<code>Strg+Umschalt+P</code>, auf dem Mac
+<code>Cmd+Umschalt+P</code>), <strong>Git: Clone</strong> wählen, die Adresse einfügen, einen
+Zielordner angeben und das Repository öffnen.</p></div></div></div>
+<p>Fragt VS Code oder ein Browserfenster nach der Anmeldung bei GitHub,
+bestätigen Sie diese. Arbeiten Sie im Terminal von VS Code, übernimmt VS Code
+die Anmeldung auch für die Befehle, welche Sie dort eingeben.</p>
+<h3 id="2-branch-anlegen">2. Branch anlegen</h3>
+<p>Der neue Branch beginnt dort, wo <code>main</code> steht. <code>HEAD</code> wechselt auf ihn, d.h.
+ab jetzt arbeiten Sie auf <code>steckbrief-mmustermann</code>.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-9" id="rk-9-1" value="Terminal" checked><label for="rk-9-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-9" id="rk-9-2" value="Visual Studio Code"><label for="rk-9-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git switch -c steckbrief-mmustermann</span>
+<span class="ausgabe">Switched to a new branch 'steckbrief-mmustermann'</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>unten links auf den Branchnamen <code>main</code> klicken, <strong>Create new
+branch…</strong> wählen und <code>steckbrief-mmustermann</code> eingeben.</p></div></div></div>
+<h3 id="3-steckbrief-anlegen">3. Steckbrief anlegen</h3>
+<p>Die neue Datei liegt im Arbeitsverzeichnis. Git kennt sie noch nicht;
+<code>git status</code> führt sie rot unter <em>Untracked files</em>.</p>
+<p>Kopieren Sie <code>ue01/steckbriefe/_vorlage.md</code> nach
+<code>ue01/steckbriefe/mmustermann.md</code>, ersetzen Sie in der Überschrift
+<code>&lt;benutzername&gt;</code> durch Ihren Benutzernamen und füllen Sie den ersten
+Abschnitt (Studiengang und Semester) aus. Die Vorlage selbst bleibt unverändert. Speichern Sie anschließend die
+Datei.</p>
+<h3 id="4-änderung-vormerken">4. Änderung vormerken</h3>
+<p><code>add</code> merkt die Datei für den nächsten Commit vor. <code>git status</code> führt sie
+nun grün unter <em>Changes to be committed</em>.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-10" id="rk-10-1" value="Terminal" checked><label for="rk-10-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-10" id="rk-10-2" value="Visual Studio Code"><label for="rk-10-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git status</span>
+<span class="ausgabe">On branch steckbrief-mmustermann</span>
+<span class="ausgabe">Untracked files:</span>
+<span class="ausgabe rot">        ue01/steckbriefe/mmustermann.md</span>
+<span class="ausgabe"></span>
+<span class="eingabe"><span class="prompt">$ </span>git add ue01/steckbriefe/mmustermann.md</span>
+<span class="eingabe"><span class="prompt">$ </span>git status</span>
+<span class="ausgabe">On branch steckbrief-mmustermann</span>
+<span class="ausgabe">Changes to be committed:</span>
+<span class="ausgabe gruen">        new file:   ue01/steckbriefe/mmustermann.md</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in der Seitenleiste die Ansicht <strong>Source Control</strong> öffnen. Die
+neue Datei steht unter <strong>Changes</strong>. Mit dem <strong>+</strong> neben der Datei merken Sie
+sie vor (Stage Changes); sie steht danach unter <strong>Staged Changes</strong>.</p></div></div></div>
+<h3 id="5-commit-anlegen">5. Commit anlegen</h3>
+<p><code>commit</code> hält das Vorgemerkte als neuen Commit fest. Dabei rückt
+<code>steckbrief-mmustermann</code> mit, während <code>main</code> stehen bleibt. Der Fork erfährt davon
+nichts.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-11" id="rk-11-1" value="Terminal" checked><label for="rk-11-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-11" id="rk-11-2" value="Visual Studio Code"><label for="rk-11-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Steckbrief für mmustermann anlegen&quot;</span>
+<span class="ausgabe">[steckbrief-mmustermann 3f9a2c1] Steckbrief für mmustermann anlegen</span>
+<span class="ausgabe"> 1 file changed, 13 insertions(+)</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in der Ansicht Source Control oben die Nachricht eintragen und
+auf <strong>Commit</strong> klicken.</p></div></div></div>
+<p>Der Commit entsteht also in zwei Schritten: <code>add</code> merkt vor, was in den
+nächsten Commit gehört, und <code>commit</code> hält es fest. Warum Git das trennt,
+erklärt Vorlesung 7.</p>
+<h3 id="6-ergebnis-ansehen">6. Ergebnis ansehen</h3>
+<p>Am Bild ändert sich nichts mehr, denn <code>git log</code> liest die Historie nur und
+zeigt dieselbe Kette, den neuesten Commit zuoberst.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-12" id="rk-12-1" value="Terminal" checked><label for="rk-12-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-12" id="rk-12-2" value="Visual Studio Code"><label for="rk-12-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git log --oneline</span>
+<span class="ausgabe">3f9a2c1 (HEAD -&gt; steckbrief-mmustermann) Steckbrief für mmustermann anlegen</span>
+<span class="ausgabe">…</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>Bereich <strong>Graph</strong> in der Ansicht Source Control.</p></div></div></div>
+<p>Unter Ihrem Commit folgen die Commits, welche bereits im Repository lagen.
+Der oberste von ihnen trägt <code>origin/main</code> und <code>main</code>: Dort steht der
+Hauptstand, im Fork wie auf Ihrem Rechner.</p>
+</git-szene>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-3" id="rk-3-1" value="Fragen" checked><label for="rk-3-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-3" id="rk-3-2" value="Musterantworten"><label for="rk-3-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Warum arbeiten Sie auf einem eigenen Branch und nicht auf <code>main</code>?</li>
+<li>Was bewirkt <code>git add</code>, was <code>git commit</code>?</li>
+<li>Wo liegt Ihr Commit jetzt — und wer außer Ihnen kann ihn sehen?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Warum arbeiten Sie auf einem eigenen Branch und nicht auf <code>main</code>?</div>Auf einem eigenen Branch bleibt <code>main</code> unverändert und zeigt weiter den
+Hauptstand. Ihre Änderung lässt sich so für sich übertragen, als Pull
+Request vorschlagen und prüfen, ohne sich mit anderer Arbeit zu vermischen;
+wird sie verworfen, bleibt <code>main</code> davon unberührt.</li><li><div class="frage-wdh">Was bewirkt <code>git add</code>, was <code>git commit</code>?</div><code>git add</code> merkt eine Änderung für den nächsten Commit vor; festgehalten ist
+damit noch nichts. <code>git commit</code> hält alles Vorgemerkte als neuen Commit
+fest, und der aktuelle Branch rückt auf diesen vor.</li><li><div class="frage-wdh">Wo liegt Ihr Commit jetzt — und wer außer Ihnen kann ihn sehen?</div>Nur im lokalen Repository auf Ihrem Rechner, auf dem Branch
+<code>steckbrief-mmustermann</code>. Niemand außer Ihnen kann ihn sehen; Fork und
+Originalrepository erfahren erst durch einen Push davon.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-3--push-und-pull">Aufgabe 3 — Push und Pull</h2>
+<p class="angabe">Rechner und Browser, 10 Minuten</p>
+<git-szene orte="fork lokal" titel="Aufgabe 3: Push und Pull">
+<script type="text/plain">
+fork init main 1d1adde abf1145
+lokal clone fork
+lokal switch -c steckbrief-mmustermann
+lokal commit 3f9a2c1
+= Nach Aufgabe 2: Ihr Commit liegt nur im lokalen Repository. Der Fork kennt weder den Commit noch den Branch.
+> $ git push -u origin steckbrief-mmustermann
+lokal push
+> Browser: Commit changes…
+fork commit e8d51b7 steckbrief-mmustermann
+> $ git pull
+lokal pull
+</script>
+<h3 id="1-branch-in-den-fork-übertragen">1. Branch in den Fork übertragen</h3>
+<p>Der Push überträgt den Branch samt Commit in den Fork. Erst jetzt ist Ihre
+Arbeit auf GitHub zu sehen.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-13" id="rk-13-1" value="Terminal" checked><label for="rk-13-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-13" id="rk-13-2" value="Visual Studio Code"><label for="rk-13-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git push -u origin steckbrief-mmustermann</span>
+<span class="ausgabe"> * [new branch]      steckbrief-mmustermann -&gt; steckbrief-mmustermann</span>
+<span class="ausgabe">branch 'steckbrief-mmustermann' set up to track 'origin/steckbrief-mmustermann'.</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in der Ansicht Source Control auf <strong>Publish Branch</strong> klicken.</p></div></div></div>
+<p><code>origin</code> ist der Name der Gegenstelle, d.h. Ihres Forks. <code>-u</code> verknüpft den
+lokalen Branch einmalig mit seinem Gegenstück dort; danach genügt <code>git push</code>.</p>
+<h3 id="2-im-browser-ändern">2. Im Browser ändern</h3>
+<p>Der Commit aus dem Browser entsteht unmittelbar im Fork. Ihr Rechner erfährt
+davon nichts; das lokale Repository ist damit einen Commit zurück.</p>
+<ol>
+<li>Öffnen Sie Ihren Fork im Browser.</li>
+<li>Wechseln Sie über das Branch-Menü oben links von <code>main</code> auf
+<code>steckbrief-mmustermann</code>.</li>
+<li>Öffnen Sie <code>ue01/steckbriefe/mmustermann.md</code> und klicken Sie auf das Stift-Symbol.</li>
+<li>Füllen Sie den zweiten Abschnitt (Erfahrung mit Softwareentwicklung) aus.</li>
+<li>Klicken Sie auf <strong>Commit changes…</strong>, geben Sie eine Nachricht an und
+bestätigen Sie. Die Vorgabe „Commit directly to the <code>steckbrief-mmustermann</code>
+branch“ bleibt stehen.</li>
+</ol>
+<p>Damit gibt es auf GitHub einen Commit, den Ihr Rechner noch nicht kennt.</p>
+<h3 id="3-den-neuen-commit-holen">3. Den neuen Commit holen</h3>
+<p>Der Pull holt den fehlenden Commit und führt ihn in Ihren Branch ein. Beide
+Seiten sind danach wieder auf demselben Stand.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-14" id="rk-14-1" value="Terminal" checked><label for="rk-14-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-14" id="rk-14-2" value="Visual Studio Code"><label for="rk-14-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git pull</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in der Ansicht Source Control auf <strong>Sync Changes</strong> klicken oder
+im Menü <strong>…</strong> den Eintrag <strong>Pull</strong> wählen.</p></div></div></div>
+</git-szene>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-4" id="rk-4-1" value="Fragen" checked><label for="rk-4-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-4" id="rk-4-2" value="Musterantworten"><label for="rk-4-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Was überträgt <code>git push</code>, was holt <code>git pull</code> — jeweils von wo nach wo?</li>
+<li>Warum kannte Ihr Rechner den Commit aus dem Browser nicht?</li>
+<li>Wofür steht <code>origin</code>?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Was überträgt <code>git push</code>, was holt <code>git pull</code> — jeweils von wo nach wo?</div><code>git push</code> überträgt die Commits des aktuellen Branches, welche dem Fork
+noch fehlen, vom lokalen Repository in den Fork. <code>git pull</code> holt die
+Commits, welche lokal fehlen, aus dem Fork und führt sie in den aktuellen
+Branch ein. Beide sprechen mit dem Fork, nicht mit dem Originalrepository.</li><li><div class="frage-wdh">Warum kannte Ihr Rechner den Commit aus dem Browser nicht?</div>Git gleicht nicht von selbst ab. Der Commit entstand unmittelbar im Fork
+auf GitHub; das lokale Repository erfährt davon erst, wenn Sie ihn mit
+<code>git pull</code> holen.</li><li><div class="frage-wdh">Wofür steht <code>origin</code>?</div><code>origin</code> ist der Name der Gegenstelle, von welcher Sie geklont haben, d.h.
+Ihres Forks. <code>git clone</code> legt ihn an, und <code>git push</code> sowie <code>git pull</code>
+verwenden ihn, solange keine andere Gegenstelle genannt ist.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-4--einen-pull-request-stellen">Aufgabe 4 — Einen Pull Request stellen</h2>
+<p class="angabe">Rechner und Browser, 15 Minuten</p>
+<git-szene orte="original fork lokal" titel="Aufgabe 4: der Pull Request">
+<script type="text/plain">
+original init main 1d1adde abf1145
+fork von original
+lokal clone fork
+lokal switch -c steckbrief-mmustermann
+lokal commit 3f9a2c1
+lokal push
+fork commit e8d51b7 steckbrief-mmustermann
+lokal pull
+= Nach Aufgabe 3: Fork und lokales Repository sind gleichauf. Das Originalrepository kennt Ihren Branch nicht.
+> $ git commit -m "Erwartungen im Steckbrief ergänzen"
+lokal commit 9a4c6f0
+> $ git push
+lokal push
+> Browser: Compare & pull request
+pr open steckbrief-mmustermann
+</script>
+<h3 id="1-steckbrief-ergänzen-commit-anlegen">1. Steckbrief ergänzen, Commit anlegen</h3>
+<p>Der dritte Commit entsteht wieder lokal.</p>
+<p>Füllen Sie lokal den dritten Abschnitt Ihres Steckbriefs aus (Erwartungen an
+die Veranstaltung), speichern Sie die Datei und halten Sie die Änderung als
+Commit fest.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-15" id="rk-15-1" value="Terminal" checked><label for="rk-15-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-15" id="rk-15-2" value="Visual Studio Code"><label for="rk-15-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git add ue01/steckbriefe/mmustermann.md</span>
+<span class="eingabe"><span class="prompt">$ </span>git commit -m &quot;Erwartungen im Steckbrief ergänzen&quot;</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in der Ansicht Source Control die Datei mit dem <strong>+</strong>
+vormerken, die Nachricht eintragen und auf <strong>Commit</strong> klicken.</p></div></div></div>
+<h3 id="2-commit-übertragen">2. Commit übertragen</h3>
+<p>Da der Branch bereits mit dem Fork verknüpft ist, genügt <code>git push</code>.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-16" id="rk-16-1" value="Terminal" checked><label for="rk-16-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-16" id="rk-16-2" value="Visual Studio Code"><label for="rk-16-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git push</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in der Ansicht Source Control auf <strong>Sync Changes</strong> klicken.</p></div></div></div>
+<h3 id="3-pull-request-stellen">3. Pull Request stellen</h3>
+<p>Der Pull Request schlägt vor, <code>steckbrief-mmustermann</code> aus Ihrem Fork (compare) in
+<code>main</code> des Originalrepositorys (base) zu übernehmen. Die Commits selbst
+bleiben vorerst im Fork.</p>
+<ol>
+<li>Öffnen Sie Ihren Fork im Browser. GitHub zeigt einen Hinweis auf den
+frisch übertragenen Branch; klicken Sie dort auf <strong>Compare &amp; pull
+request</strong>. Fehlt der Hinweis, wählen Sie <strong>Pull requests → New pull
+request</strong>.</li>
+<li>Prüfen Sie die Richtung in der Kopfzeile: links das Originalrepository mit
+<code>main</code> (base), rechts Ihr Fork mit <code>steckbrief-mmustermann</code> (compare).</li>
+<li>Geben Sie einen Titel und eine kurze Beschreibung an. Der Titel sagt, was
+sich ändert, die Beschreibung, warum.</li>
+<li>Klicken Sie auf <strong>Create pull request</strong>.</li>
+</ol>
+</git-szene>
+<p>Ein guter Pull Request behandelt genau ein Anliegen und ist so klein, dass
+man ihn in wenigen Minuten prüfen kann. Kommen Rückfragen, bessern Sie mit
+weiteren Commits auf demselben Branch nach; der Pull Request nimmt diese von
+selbst auf.</p>
+<p>Mit dem gestellten Pull Request ist auch die Leistung für die Bonuspunkte
+dieser Übung erbracht — sofern er bis zur Frist steht und Ihr
+GitHub-Benutzername im Moodle-Kurs eingetragen ist. Die Frist nennt ebenfalls der Moodle-Kurs.</p>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-5" id="rk-5-1" value="Fragen" checked><label for="rk-5-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-5" id="rk-5-2" value="Musterantworten"><label for="rk-5-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Worum bitten Sie mit einem Pull Request — und wer entscheidet darüber?</li>
+<li>Was legen <em>base</em> und <em>compare</em> fest?</li>
+<li>Was geschieht mit dem Pull Request, wenn Sie danach einen weiteren Commit
+auf denselben Branch übertragen?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Worum bitten Sie mit einem Pull Request — und wer entscheidet darüber?</div>Sie bitten darum, die Commits Ihres Branches in einen Branch eines anderen
+Repositorys zu übernehmen, hier in <code>main</code> des Originalrepositorys.
+Entscheiden können nur Personen mit Schreibrecht auf dieses Repository, in
+der Übung also die Betreuung. Sie selbst können nur vorschlagen.</li><li><div class="frage-wdh">Was legen <em>base</em> und <em>compare</em> fest?</div><em>base</em> ist das Ziel, d.h. Repository und Branch, in welche übernommen
+werden soll (das Originalrepository mit <code>main</code>). <em>compare</em> ist die Quelle,
+d.h. der Branch mit Ihren Änderungen (Ihr Fork mit <code>steckbrief-mmustermann</code>). Der
+Pull Request zeigt, was <em>compare</em> gegenüber <em>base</em> zusätzlich enthält.</li><li><div class="frage-wdh">Was geschieht mit dem Pull Request, wenn Sie danach einen weiteren Commit
+auf denselben Branch übertragen?</div>Er nimmt den Commit von selbst auf, denn er verweist auf den Branch und
+nicht auf einzelne Commits. Unter <strong>Commits</strong> und <strong>Files changed</strong>
+erscheint die Änderung sofort; ein neuer Pull Request ist nicht nötig.</li></ul></div></div>
+</aside>
+<h2 id="aufgabe-5--zugabe-einen-pull-request-prüfen">Aufgabe 5 — Zugabe: einen Pull Request prüfen</h2>
+<p class="angabe">Im Browser, nach Bedarf</p>
+<ol>
+<li>Öffnen Sie im Originalrepository unter <strong>Pull requests</strong> den Pull Request
+Ihrer Sitznachbarin oder Ihres Sitznachbarn.</li>
+<li>Sehen Sie unter <strong>Files changed</strong> nach, was sich ändert.</li>
+<li>Fahren Sie mit der Maus über eine Zeile, klicken Sie auf das blaue <strong>+</strong>
+und hinterlassen Sie einen Kommentar.</li>
+</ol>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfrage</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-6" id="rk-6-1" value="Frage" checked><label for="rk-6-1">Frage</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-6" id="rk-6-2" value="Musterantwort"><label for="rk-6-2">Musterantwort</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Worauf achten Sie, wenn Sie einen fremden Pull Request prüfen — und wem
+nützt Ihr Kommentar?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Worauf achten Sie, wenn Sie einen fremden Pull Request prüfen — und wem
+nützt Ihr Kommentar?</div>Darauf, ob die Änderung tut, was Titel und Beschreibung ankündigen, ob sie
+genau ein Anliegen behandelt und nur die Dateien ändert, welche dazu
+gehören (z.B. den eigenen Steckbrief, nicht die Vorlage), und ob sie
+verständlich ist. Der Kommentar nützt zuerst der Person, welche den Pull
+Request gestellt hat, denn sie kann mit einem weiteren Commit nachbessern.
+Zudem nützt er der Person, welche über den Merge entscheidet, und Ihnen
+selbst: Beim Prüfen lernen Sie, fremde Änderungen zu lesen.</li></ul></div></div>
+</aside>
+<h2 id="vor-der-nächsten-übung--auf-den-neuen-stand-kommen">Vor der nächsten Übung — auf den neuen Stand kommen</h2>
+<p class="angabe">Rechner und Browser, 5 Minuten</p>
+<p>Sobald Pull Requests übernommen sind, ist das Originalrepository weiter als
+Ihr Fork; zudem kommt dort mit jeder Übung ein Verzeichnis hinzu. Bringen Sie
+daher vor der Übung 2 und vor jeder weiteren Übung Fork und Rechner auf den
+neuen Stand.</p>
+<git-szene orte="original fork lokal" titel="Vor der nächsten Übung: nach dem Merge auf den neuen Stand kommen">
+<script type="text/plain">
+original init main 1d1adde abf1145
+fork von original
+lokal clone fork
+lokal switch -c steckbrief-mmustermann
+lokal commit 3f9a2c1
+lokal push
+fork commit e8d51b7 steckbrief-mmustermann
+lokal pull
+lokal commit 9a4c6f0
+lokal push
+pr open steckbrief-mmustermann
+= Ihr Pull Request ist gestellt. In allen drei Repositories steht `main` noch auf demselben Commit.
+> Browser: Merge pull request (durch die Betreuung)
+pr merge d2f7a90
+> Browser: Sync fork → Update branch
+fork sync
+> $ git switch main
+lokal switch main
+> $ git pull
+lokal pull
+</script>
+<h3 id="1-den-merge-abwarten">1. Den Merge abwarten</h3>
+<p>Das Originalrepository übernimmt Ihre Commits und führt sie mit einem weiteren
+Commit in <code>main</code> zusammen. Ihr Fork und Ihr Rechner sind damit zurück.</p>
+<p>Hier tun Sie nichts, denn über den Pull Request entscheidet die Betreuung.
+Ist er übernommen, trägt er auf GitHub die Marke <strong>Merged</strong>.</p>
+<h3 id="2-fork-abgleichen">2. Fork abgleichen</h3>
+<p><strong>Sync fork</strong> bringt <code>main</code> Ihres Forks auf den Stand des Originalrepositorys.</p>
+<p>Öffnen Sie Ihren Fork im Browser und klicken Sie auf <strong>Sync fork → Update
+branch</strong>.</p>
+<h3 id="3-auf-den-hauptstand-wechseln">3. Auf den Hauptstand wechseln</h3>
+<p>Lokal wechselt <code>HEAD</code> auf <code>main</code>, das noch auf dem alten Stand steht.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-17" id="rk-17-1" value="Terminal" checked><label for="rk-17-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-17" id="rk-17-2" value="Visual Studio Code"><label for="rk-17-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git switch main</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>unten links auf den Branchnamen klicken und <code>main</code> wählen.</p></div></div></div>
+<h3 id="4-neuen-stand-holen">4. Neuen Stand holen</h3>
+<p>Der Pull holt den neuen Stand aus dem Fork. Alle drei Repositories sind wieder
+gleichauf.</p>
+<div class="reiterkasten" data-gruppe="befehl"><div class="rk-kopf"><input type="radio" class="rk-wahl rk-wahl-1" name="rk-18" id="rk-18-1" value="Terminal" checked><label for="rk-18-1">Terminal</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-18" id="rk-18-2" value="Visual Studio Code"><label for="rk-18-2">Visual Studio Code</label></div><div class="rk-feld rk-feld-1 rk-terminal"><pre class="terminal"><code><span class="eingabe"><span class="prompt">$ </span>git pull</span></code></pre></div><div class="rk-feld rk-feld-2 rk-vscode"><div class="vscode"><p class="vscode-kopf">Visual Studio Code</p><p>in der Ansicht Source Control auf <strong>Sync Changes</strong> klicken.</p></div></div></div>
+</git-szene>
+<aside class="fragen mit-antworten">
+<div class="reiterkasten"><div class="rk-kopf"><span class="rk-titel">Kontrollfragen</span><input type="radio" class="rk-wahl rk-wahl-1" name="rk-7" id="rk-7-1" value="Fragen" checked><label for="rk-7-1">Fragen</label><input type="radio" class="rk-wahl rk-wahl-2" name="rk-7" id="rk-7-2" value="Musterantworten"><label for="rk-7-2">Musterantworten</label></div><div class="rk-feld rk-feld-1 rk-fragen"><ul>
+<li>Warum ist Ihr Fork nach dem Merge zurück, obwohl die übernommenen Commits
+von Ihnen stammen?</li>
+<li>In welcher Reihenfolge kommt der neue Stand vom Originalrepository auf
+Ihren Rechner — und warum genügt <code>git pull</code> allein nicht?</li>
+</ul>
+</div><div class="rk-feld rk-feld-2 rk-antworten"><ul class="antworten"><li><div class="frage-wdh">Warum ist Ihr Fork nach dem Merge zurück, obwohl die übernommenen Commits
+von Ihnen stammen?</div>Der Merge erzeugt im Originalrepository einen neuen Commit auf <code>main</code>,
+welcher Ihre Commits zusammenführt. Diesen Commit kennt Ihr Fork nicht, und
+dort steht <code>main</code> noch auf dem alten Stand — Ihre Commits liegen im Fork
+nur auf <code>steckbrief-mmustermann</code>. Ein Fork gleicht sich nicht von selbst mit dem
+Original ab.</li><li><div class="frage-wdh">In welcher Reihenfolge kommt der neue Stand vom Originalrepository auf
+Ihren Rechner — und warum genügt <code>git pull</code> allein nicht?</div>Zuerst vom Originalrepository in den Fork (<strong>Sync fork</strong>), danach vom Fork
+auf Ihren Rechner (<code>git switch main</code>, dann <code>git pull</code>). <code>git pull</code> allein
+genügt nicht, denn er holt aus <code>origin</code>, d.h. aus Ihrem Fork, und dieser
+kennt den neuen Stand erst nach dem Abgleich. Zudem holt <code>git pull</code> nur in
+den aktuellen Branch; daher zuerst der Wechsel auf <code>main</code>.</li></ul></div></div>
+</aside>
+<h2 id="zu-hause-vertiefen--learn-git-branching">Zu Hause vertiefen — Learn Git Branching</h2>
+<p class="angabe">Im Browser, zu Hause</p>
+<p><a href="https://learngitbranching.js.org/?locale=de_DE" target="_blank" rel="noopener">Learn Git Branching</a> <a class="extern" href="https://learngitbranching.js.org/?locale=de_DE" target="_blank" rel="noopener" title="In neuem Fenster öffnen">↗</a>
+zeigt ein Repository als Graph und führt jeden Befehl sichtbar aus. Sie
+benötigen dafür keine Installation, und es kann nichts kaputtgehen. Was Sie in
+der Übung einmal am eigenen Repository getan haben, spielen Sie dort in
+kleinen Levels noch einmal durch.</p>
+<p>Empfohlen sind zwei Levelreihen; die Levelauswahl öffnen Sie jederzeit mit
+dem Befehl <code>levels</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Levelreihe</th>
+<th>Level</th>
+<th>Inhalt</th>
+<th>Festigt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>„Einführung“</strong> (Reiter Main)</td>
+<td>1 bis 3</td>
+<td>Commits, Branches, Merge</td>
+<td>Aufgabe 2 und 4</td>
+</tr>
+<tr>
+<td><strong>„Push &amp; Pull“</strong> (Reiter Remote)</td>
+<td>1 bis 6</td>
+<td>Clone, Branches der Gegenstelle, Fetch, Pull, Push</td>
+<td>Aufgabe 3 und „Vor der nächsten Übung“</td>
+</tr>
+</tbody>
+</table>
+<p>Beobachten Sie nach jedem Befehl, wie sich der Graph verändert.</p>
+<p>Noch nicht an der Reihe sind Rebase (Level 4 der „Einführung“), die Level 7
+und 8 von „Push &amp; Pull“ und alle übrigen Levelreihen. Diese gehören zu dem,
+was erst Vorlesung 7 behandelt.</p>
+<p>Drei Unterschiede zu dem, was Sie in der Übung gesehen haben:</p>
+<ul>
+<li>Die Seite simuliert nur den Graphen; es gibt dort keine Dateien und daher
+auch kein <code>git add</code>.</li>
+<li>Sie wechselt den Branch mit <code>git checkout &lt;branch&gt;</code>; auf Ihrem Rechner
+verwenden Sie dafür <code>git switch &lt;branch&gt;</code>. Beides bewirkt dasselbe.</li>
+<li>Der Zeiger <code>o/main</code> steht für den Stand der Gegenstelle, wie Ihr lokales
+Repository ihn zuletzt gesehen hat. Auf Ihrem Rechner heißt er
+<code>origin/main</code>.</li>
+</ul>
+<p>In der Reihe „Push &amp; Pull“ begegnet Ihnen <code>git fetch</code>: <code>git pull</code> ist die
+Kurzform für zwei Schritte — Neues holen (<code>fetch</code>) und in den eigenen Branch
+einführen (<code>merge</code>).</p>
+<h2 id="spickzettel">Spickzettel</h2>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Wirkung</th>
+<th>VS Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git clone &lt;adresse&gt;</code></td>
+<td>Repository von GitHub auf den Rechner kopieren</td>
+<td><strong>Git: Clone</strong> in der Befehlspalette</td>
+</tr>
+<tr>
+<td><code>git status</code></td>
+<td>zeigen, was sich seit dem letzten Commit geändert hat</td>
+<td>Ansicht <strong>Source Control</strong></td>
+</tr>
+<tr>
+<td><code>git switch -c &lt;name&gt;</code></td>
+<td>Branch anlegen und dorthin wechseln</td>
+<td>Branchname unten links → <strong>Create new branch…</strong></td>
+</tr>
+<tr>
+<td><code>git switch &lt;name&gt;</code></td>
+<td>auf einen vorhandenen Branch wechseln</td>
+<td>Branchname unten links → Branch wählen</td>
+</tr>
+<tr>
+<td><code>git add &lt;datei&gt;</code></td>
+<td>Änderung für den nächsten Commit vormerken</td>
+<td><strong>+</strong> neben der Datei</td>
+</tr>
+<tr>
+<td><code>git commit -m &quot;&lt;nachricht&gt;&quot;</code></td>
+<td>vorgemerkte Änderungen als Commit festhalten</td>
+<td>Nachricht eintragen → <strong>Commit</strong></td>
+</tr>
+<tr>
+<td><code>git log --oneline</code></td>
+<td>Historie in Kurzform ansehen</td>
+<td>Bereich <strong>Graph</strong></td>
+</tr>
+<tr>
+<td><code>git push -u origin &lt;name&gt;</code></td>
+<td>Branch erstmals nach GitHub übertragen</td>
+<td><strong>Publish Branch</strong></td>
+</tr>
+<tr>
+<td><code>git push</code></td>
+<td>weitere Commits übertragen</td>
+<td><strong>Sync Changes</strong></td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>neue Commits von GitHub holen und einführen</td>
+<td><strong>Sync Changes</strong> oder <strong>… → Pull</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="wenn-etwas-nicht-klappt">Wenn etwas nicht klappt</h2>
+<table>
+<thead>
+<tr>
+<th>Meldung oder Beobachtung</th>
+<th>Ursache und Abhilfe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git: command not found</code></td>
+<td>Git ist nicht installiert oder VS Code wurde vor der Installation geöffnet. VS Code neu starten.</td>
+</tr>
+<tr>
+<td><code>Author identity unknown</code> beim Commit</td>
+<td>Name und E-Mail-Adresse fehlen. Die beiden <code>git config</code>-Befehle aus Aufgabe 0 ausführen.</td>
+</tr>
+<tr>
+<td><code>fatal: not a git repository</code></td>
+<td>Sie stehen nicht im Verzeichnis des Repositorys. Mit <code>cd</code> hineinwechseln oder den Ordner in VS Code öffnen.</td>
+</tr>
+<tr>
+<td><code>Permission denied</code> oder Fehler 403 beim Push</td>
+<td>Sie haben das Originalrepository geklont statt Ihres Forks. <code>git remote -v</code> zeigt, wohin <code>origin</code> weist.</td>
+</tr>
+<tr>
+<td>Der Push fragt nach einem Passwort</td>
+<td>GitHub nimmt kein Kontopasswort an. Im Terminal von VS Code arbeiten und die Anmeldung im Browser bestätigen.</td>
+</tr>
+<tr>
+<td>Der Pull Request enthält fremde Dateien</td>
+<td>Der Branch wurde nicht von <code>main</code> abgezweigt oder base und compare sind vertauscht. Richtung prüfen.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="zum-weiterlesen">Zum Weiterlesen</h2>
+<ul>
+<li>Chacon, S. &amp; Straub, B. 2014. <em>Pro Git</em>, 2. Auflage, Apress. Frei
+verfügbar, auch auf Deutsch: <a href="https://git-scm.com/book/de/v2">https://git-scm.com/book/de/v2</a>. Für diese
+Übung genügen die Kapitel 1 bis 3.</li>
+<li>GitHub Docs. <em>Beitragen zu einem Projekt.</em>
+<a href="https://docs.github.com/de/get-started/exploring-projects-on-github/contributing-to-a-project">https://docs.github.com/de/get-started/exploring-projects-on-github/contributing-to-a-project</a></li>
+</ul>
+
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="innen schmal">Softwaretechnik · Prof. Dr. Carsten Lucke</div>
+</footer>
+
+<script src="../git-szene.js"></script>
+<script src="../karten-zuordnung.js"></script>
+<script src="../reiterkasten.js"></script>
+<script src="../kopieren.js"></script>
+</body>
+</html>

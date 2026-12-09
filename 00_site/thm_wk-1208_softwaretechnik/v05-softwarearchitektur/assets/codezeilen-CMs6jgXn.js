@@ -1,0 +1,2 @@
+function e(e){if(e.trimStart().startsWith(`//`))return[{text:e,art:`k`}];let t=[],n=/«([^»]+)»|‹([^›]+)›/g,r=0;for(let i of e.matchAll(n))i.index>r&&t.push({text:e.slice(r,i.index)}),t.push(i[1]?{text:i[1],art:`a`}:{text:i[2],art:`t`}),r=i.index+i[0].length;return(r<e.length||t.length===0)&&t.push({text:e.slice(r)||` `}),t}function t(t){return(t??``).replace(/\n+$/,``).split(`
+`).map(e)}export{e as n,t};
