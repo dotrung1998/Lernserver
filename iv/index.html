@@ -627,8 +627,8 @@
   .ch-head .course-select{
     flex:1 1 auto;min-width:0;max-width:100%;
     -webkit-appearance:none;-moz-appearance:none;appearance:none;
-    background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23949ba4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center/14px 14px;
-    border:0;margin:0;padding:2px 22px 2px 0;
+    background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23949ba4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0 center/14px 14px;
+    border:0;margin:0;padding:2px 18px 2px 0;
     font:inherit;font-weight:600;line-height:1.25;
     color:inherit;text-overflow:ellipsis;cursor:pointer;
   }
@@ -664,13 +664,12 @@
       <select class="course-select" aria-label="Fach wählen" onchange="if(this.value){location.href=this.value}">
         <option value="../">Start · alle Fächer</option>
         <option value="../iv/" selected>Informationsvisualisierung</option>
-        <option value="../projektplanung/">Projektplanung Data Analytics</option>
+        <option value="../projektplanung/">Projektplanung</option>
         <option value="../thm/">Softwaretechnik (THM)</option>
       </select>
       <button class="icon-btn ch-close" id="channelsClose" type="button" aria-label="Kanäle schließen" title="Kanäle schließen">
         <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
-      <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
     </div>
     <div class="ch-scroll">
       <div class="cat"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Start</div>
